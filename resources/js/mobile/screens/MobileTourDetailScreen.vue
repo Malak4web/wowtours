@@ -1,0 +1,189 @@
+<script setup>
+import { computed, onUnmounted, ref, watch } from 'vue';
+import { RouterLink, useRoute, useRouter } from 'vue-router';
+import BrandIcon from '../../components/BrandIcon.vue';
+import InquiryForm from '../../components/InquiryForm.vue';
+import { CATEGORY_LABELS, lang, siteStore } from '../../store/siteStore';
+import { UI_COPY } from '../../data/uiCopy';
+import { trackEvent } from '../../utils/tracking';
+
+const route = useRoute();
+const router = useRouter();
+const activeTab = ref('overview'); // overview | included | itinerary
+const bookingOpen = ref(false);
+
+const tour = computed(() => siteStore.tours.find((t) => t.slug === route.params.slug));
+
+const relatedTours = computed(() => {
+  if (!tour.value) return [];
+  return siteStore.tours
+    .filter((t) => t.category === tour.value.category && t.slug !== tour.value.slug)
+    .slice(0, 4);
+});
+
+watch(tour, (val) => {
+  activeTab.value = 'overview';
+  if (!val) return;
+  trackEvent('view_item', {
+    currency: 'EUR',
+    value: val.price_eur,
+    items: [{ item_id: val.slug, item_name: val.title.de, item_category: val.category, price: val.price_eur }],
+  });
+}, { immediate: true });
+
+watch(bookingOpen, (val) => {
+  document.body.style.overflow = val ? 'hidden' : '';
+});
+
+onUnmounted(() => {
+  document.body.style.overflow = '';
+});
+
+const goBack = () => {
+  if (window.history.length > 1) router.back();
+  else router.push('/ausfluege');
+};
+</script>
+
+<template>
+  <div v-if="tour" class="ma-detail">
+    <!-- Edge-to-Edge Hero Image with Floating Glass Controls -->
+    <div class="ma-detail-hero">
+      <img :src="tour.image" :alt="tour.title[lang]" class="ma-detail-hero-img" />
+      <div class="ma-detail-hero-scrim" />
+
+      <div class="ma-detail-float-bar">
+        <button type="button" class="ma-float-circle" :aria-label="lang === 'ar' ? 'رجوع' : 'Back'" @click="goBack">
+          <svg class="ma-rtl-flip" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+
+        <a
+          :href="`https://wa.me/${siteStore.contact.whatsappEgDigits}`"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ma-float-circle ma-float-circle--wa"
+          aria-label="WhatsApp"
+          @click="trackEvent('contact_whatsapp', { placement: 'mobile_tour_hero' })"
+        >
+          <BrandIcon name="whatsapp" :size="20" />
+        </a>
+      </div>
+
+      <span class="ma-detail-hero-badge">{{ tour.badge[lang] }}</span>
+    </div>
+
+    <!-- Overlapping Rounded Native Content Sheet -->
+    <div class="ma-detail-sheet">
+      <h1 class="ma-detail-title">{{ tour.title[lang] }}</h1>
+
+      <div class="ma-spec-pills">
+        <span class="ma-spec-pill">
+          <BrandIcon name="on-time" :size="15" />
+          {{ tour.duration[lang] }}
+        </span>
+        <span class="ma-spec-pill">
+          <BrandIcon name="small-groups" :size="15" />
+          {{ tour.group_type[lang] }}
+        </span>
+        <span class="ma-spec-pill">
+          <BrandIcon name="destination" :size="15" />
+          {{ tour.pickup[lang] }}
+        </span>
+      </div>
+
+      <!-- Native 3-Tab Segmented Switcher -->
+      <div class="ma-seg-3" role="tablist">
+        <button type="button" role="tab" :aria-selected="activeTab === 'overview'" class="ma-seg-btn" @click="activeTab = 'overview'">
+          {{ lang === 'de' ? 'Überblick' : lang === 'ar' ? 'نظرة عامة' : 'Overview' }}
+        </button>
+        <button type="button" role="tab" :aria-selected="activeTab === 'included'" class="ma-seg-btn" @click="activeTab = 'included'">
+          {{ lang === 'de' ? 'Inklusive' : lang === 'ar' ? 'يشمل' : 'Included' }}
+        </button>
+        <button type="button" role="tab" :aria-selected="activeTab === 'itinerary'" class="ma-seg-btn" @click="activeTab = 'itinerary'">
+          {{ lang === 'de' ? 'Ablauf' : lang === 'ar' ? 'البرنامج' : 'Itinerary' }}
+        </button>
+      </div>
+
+      <div v-if="activeTab === 'overview'" class="ma-tab-pane">
+        <p class="ma-detail-prose">{{ tour.summary[lang] }}</p>
+        <div class="ma-guarantee-box">
+          <BrandIcon name="no-shopping" :size="18" />
+          <span>
+            {{
+              lang === 'de'
+                ? 'Garantiert 0 Verkaufsstopps · Barzahlung erst bei Abholung'
+                : lang === 'ar'
+                  ? 'ضمان 0 وقفات تسوّق · الدفع نقداً عند الاستلام فقط'
+                  : 'Guaranteed 0 shopping stops · Pay cash upon pick-up'
+            }}
+          </span>
+        </div>
+      </div>
+
+      <div v-else-if="activeTab === 'included'" class="ma-tab-pane">
+        <div v-for="(inc, idx) in tour.inclusions[lang]" :key="idx" class="ma-check-item">
+          <span class="ma-check-ico"><BrandIcon name="all-inclusive" :size="17" /></span>
+          <span>{{ inc }}</span>
+        </div>
+      </div>
+
+      <div v-else class="ma-tab-pane">
+        <ol class="ma-timeline">
+          <li v-for="(step, idx) in tour.itinerary[lang]" :key="idx" class="ma-timeline-row">
+            <span class="ma-timeline-dot tabular">{{ idx + 1 }}</span>
+            <span>{{ step }}</span>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Related Tours Mini-Deck -->
+      <div v-if="relatedTours.length" class="ma-detail-related">
+        <h2 class="ma-sec-title" style="margin-bottom: 12px">
+          {{ lang === 'de' ? `Ähnliche Touren` : lang === 'ar' ? 'رحلات مشابهة' : 'Similar Tours' }}
+        </h2>
+        <div class="ma-deck ma-deck--flush">
+          <RouterLink v-for="rel in relatedTours" :key="rel.slug" :to="`/ausfluege/${rel.slug}`" class="ma-mini-tour">
+            <img :src="rel.image" :alt="rel.title[lang]" loading="lazy" />
+            <span class="ma-mini-tour-price tabular">€{{ rel.price_eur }}</span>
+            <span class="ma-mini-tour-name">{{ rel.title[lang] }}</span>
+          </RouterLink>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dedicated Fixed Bottom Booking Dock (Replaces 5-tab dock cleanly) -->
+    <div class="ma-book-dock">
+      <div class="ma-book-dock-price">
+        <span class="ma-book-dock-lbl">{{ UI_COPY.catalog.fromPrefix[lang] }}</span>
+        <strong class="tabular">€{{ tour.price_eur }}</strong>
+        <span class="ma-book-dock-note">{{ tour.price_note[lang] }}</span>
+      </div>
+      <button type="button" class="ma-book-dock-cta" @click="bookingOpen = true">
+        {{ lang === 'de' ? 'Jetzt anfragen' : lang === 'ar' ? 'احجز الآن' : 'Book / Inquire' }}
+      </button>
+    </div>
+
+    <!-- Native Booking Bottom Sheet -->
+    <Teleport to="body">
+      <div class="app-sheet-backdrop" :class="{ 'is-open': bookingOpen }" :aria-hidden="!bookingOpen" @click.self="bookingOpen = false">
+        <div class="app-sheet" role="dialog" aria-modal="true" :aria-label="tour.title[lang]">
+          <div class="app-sheet-handle-wrap" @click="bookingOpen = false"><span class="app-sheet-handle" /></div>
+          <div class="app-sheet-header">
+            <div>
+              <div class="app-sheet-title">{{ tour.title[lang] }}</div>
+              <div class="app-sheet-sub tabular">{{ UI_COPY.catalog.fromPrefix[lang] }} €{{ tour.price_eur }} · {{ tour.price_note[lang] }}</div>
+            </div>
+            <button type="button" class="app-sheet-close" aria-label="Close" @click="bookingOpen = false">×</button>
+          </div>
+          <InquiryForm :initial-item="tour.title[lang]" :unit-price-eur="tour.price_eur" compact />
+        </div>
+      </div>
+    </Teleport>
+  </div>
+
+  <div v-else class="ma-pad" style="padding-top: 80px; text-align: center">
+    {{ siteStore.loading ? UI_COPY.catalog.loading[lang] : 'Tour nicht gefunden.' }}
+  </div>
+</template>

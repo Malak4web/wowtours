@@ -1,0 +1,223 @@
+<script setup>
+import { computed, onUnmounted, ref, watch } from 'vue';
+import { RouterLink, useRoute } from 'vue-router';
+import BrandIcon from '../components/BrandIcon.vue';
+import InquiryForm from '../components/InquiryForm.vue';
+import { CATEGORY_LABELS, lang, siteStore } from '../store/siteStore';
+import { UI_COPY } from '../data/uiCopy';
+import { trackEvent } from '../utils/tracking';
+
+const route = useRoute();
+const bookingSheetOpen = ref(false);
+
+watch(bookingSheetOpen, (val) => {
+  document.body.style.overflow = val ? 'hidden' : '';
+});
+
+onUnmounted(() => {
+  document.body.style.overflow = '';
+});
+
+const tour = computed(() => siteStore.tours.find((t) => t.slug === route.params.slug));
+
+watch(
+  tour,
+  (val) => {
+    if (!val) return;
+    trackEvent('view_item', {
+      currency: 'EUR',
+      value: val.price_eur,
+      items: [{ item_id: val.slug, item_name: val.title.de, item_category: val.category, price: val.price_eur }],
+    });
+  },
+  { immediate: true }
+);
+
+const relatedTours = computed(() => {
+  if (!tour.value) return [];
+  return siteStore.tours
+    .filter((t) => t.category === tour.value.category && t.slug !== tour.value.slug)
+    .slice(0, 3);
+});
+</script>
+
+<template>
+  <div v-if="tour">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumbs">
+          <RouterLink to="/">Home</RouterLink>
+          <span>/</span>
+          <RouterLink to="/ausfluege">{{ UI_COPY.nav.excursions[lang] }}</RouterLink>
+          <span>/</span>
+          <span>{{ tour.title[lang] }}</span>
+        </div>
+        <span class="horizon-rule horizon-rule--sun" style="margin-bottom: 16px" />
+        <h1>{{ tour.title[lang] }}</h1>
+        <div class="hero-trust-strip tabular" style="margin-top: 18px">
+          <span class="hero-trust-item">
+            <BrandIcon name="on-time" :size="18" />
+            {{ tour.duration[lang] }}
+          </span>
+          <span class="hero-trust-item">
+            <BrandIcon name="small-groups" :size="18" />
+            {{ tour.group_type[lang] }}
+          </span>
+          <span class="hero-trust-item">
+            <BrandIcon name="destination" :size="18" />
+            {{ tour.pickup[lang] }}
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="tour-detail-layout">
+          <div style="display: grid; gap: 32px">
+            <div style="border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-subtle)">
+              <img :src="tour.image" :alt="tour.image_alt[lang]" style="width: 100%; aspect-ratio: 16/9; object-fit: cover" />
+            </div>
+
+            <div>
+              <h2 style="font-size: 1.6rem; margin-bottom: 12px">
+                {{ lang === 'de' ? 'Überblick & Besonderheiten' : lang === 'ar' ? 'نظرة عامة ومميزات الرحلة' : 'Overview & Highlights' }}
+              </h2>
+              <p style="font-size: 1.08rem; color: var(--ink-secondary); line-height: 1.65">
+                {{ tour.summary[lang] }}
+              </p>
+            </div>
+
+            <div class="drawer-inclusions">
+              <h3 style="margin-bottom: 10px">{{ UI_COPY.drawer.includedTitle[lang] }}</h3>
+              <div v-for="(inc, idx) in tour.inclusions[lang]" :key="idx" class="drawer-check-row">
+                <span style="color: var(--nile-green); flex-shrink: 0; margin-top: 2px">
+                  <BrandIcon name="all-inclusive" :size="18" />
+                </span>
+                <span>{{ inc }}</span>
+              </div>
+            </div>
+
+            <div>
+              <h2 style="font-size: 1.6rem; margin-bottom: 18px">
+                {{ UI_COPY.drawer.itineraryTitle[lang] }}
+              </h2>
+              <ol class="itinerary-timeline">
+                <li v-for="(step, idx) in tour.itinerary[lang]" :key="idx" class="itinerary-step">
+                  <span class="itinerary-num tabular">{{ idx + 1 }}</span>
+                  <span style="color: var(--night-ink)">{{ step }}</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <aside class="tour-detail-sticky">
+            <div class="drawer-price-bar" style="margin-bottom: 18px">
+              <div>
+                <div class="tabular" style="font-size: 1.85rem; font-weight: 800">
+                  {{ UI_COPY.catalog.fromPrefix[lang] }} €{{ tour.price_eur }}
+                </div>
+                <div style="font-size: 0.9rem; color: rgba(244, 238, 227, 0.92)">
+                  {{ tour.price_note[lang] }}
+                </div>
+              </div>
+              <span style="font-weight: 700; color: var(--morning-sun); font-size: 0.9rem">
+                We do with love
+              </span>
+            </div>
+
+            <InquiryForm :initial-item="tour.title[lang]" :unit-price-eur="tour.price_eur" compact />
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section v-if="relatedTours.length" class="section section--sand-light">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="horizon-rule" />
+            <h2>
+              {{
+                lang === 'de'
+                  ? `Weitere Ausflüge: ${CATEGORY_LABELS[tour.category]?.de}`
+                  : lang === 'ar'
+                    ? `رحلات أخرى في قسم: ${CATEGORY_LABELS[tour.category]?.ar}`
+                    : `More in ${CATEGORY_LABELS[tour.category]?.en}`
+              }}
+            </h2>
+          </div>
+        </div>
+
+        <div class="tours-grid">
+          <article v-for="rel in relatedTours" :key="rel.slug" class="tour-card">
+            <div class="tour-media">
+              <img :src="rel.image" :alt="rel.image_alt[lang]" loading="lazy" decoding="async" />
+              <span class="tour-badge">{{ rel.badge[lang] }}</span>
+            </div>
+            <div class="tour-body">
+              <h3 class="tour-title">{{ rel.title[lang] }}</h3>
+              <p class="tour-summary">{{ rel.summary[lang] }}</p>
+              <div class="tour-footer">
+                <div class="tour-price-value tabular">
+                  {{ UI_COPY.catalog.fromPrefix[lang] }} €{{ rel.price_eur }}
+                </div>
+                <RouterLink :to="`/ausfluege/${rel.slug}`" class="btn btn-nile">
+                  {{ UI_COPY.catalog.detailsBtn[lang] }}
+                </RouterLink>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Native Mobile Sticky Booking Action Bar (< 768px) -->
+    <div class="mobile-book-bar">
+      <div class="mobile-book-price">
+        <span class="mobile-book-from">{{ UI_COPY.catalog.fromPrefix[lang] }}</span>
+        <strong class="tabular">€{{ tour.price_eur }}</strong>
+        <span class="mobile-book-note">{{ tour.price_note[lang] }}</span>
+      </div>
+      <button type="button" class="btn btn-primary mobile-book-btn" @click="bookingSheetOpen = true">
+        {{ lang === 'de' ? 'Jetzt anfragen' : lang === 'ar' ? 'احجز الآن' : 'Inquire Now' }}
+      </button>
+    </div>
+
+    <!-- Native Mobile Booking Bottom Sheet -->
+    <Teleport to="body">
+      <div
+        class="app-sheet-backdrop"
+        :class="{ 'is-open': bookingSheetOpen }"
+        :aria-hidden="!bookingSheetOpen"
+        @click.self="bookingSheetOpen = false"
+      >
+        <div class="app-sheet app-sheet--booking" role="dialog" aria-modal="true" :aria-label="tour.title[lang]">
+          <div class="app-sheet-handle-wrap" @click="bookingSheetOpen = false">
+            <span class="app-sheet-handle" />
+          </div>
+          <div class="app-sheet-header">
+            <div>
+              <div class="app-sheet-title">{{ tour.title[lang] }}</div>
+              <div class="app-sheet-sub tabular">{{ UI_COPY.catalog.fromPrefix[lang] }} €{{ tour.price_eur }} · {{ tour.price_note[lang] }}</div>
+            </div>
+            <button type="button" class="app-sheet-close" :aria-label="lang === 'ar' ? 'إغلاق' : 'Close'" @click="bookingSheetOpen = false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="app-sheet-booking-body">
+            <InquiryForm :initial-item="tour.title[lang]" :unit-price-eur="tour.price_eur" compact />
+          </div>
+        </div>
+      </div>
+    </Teleport>
+  </div>
+
+  <div v-else class="container section">
+    <div class="loading-banner">
+      {{ siteStore.loading ? UI_COPY.catalog.loading[lang] : 'Tour nicht gefunden.' }}
+    </div>
+  </div>
+</template>

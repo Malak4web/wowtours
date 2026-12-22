@@ -1,0 +1,68 @@
+import { reactive, ref } from 'vue';
+
+const urlLang = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('lang') : null;
+export const lang = ref(['de', 'en', 'ar'].includes(urlLang) ? urlLang : 'de');
+
+export const siteStore = reactive({
+  loaded: false,
+  loading: false,
+  contact: {
+    whatsappDe: '+49 176 87338564',
+    whatsappDeDigits: '4917687338564',
+    whatsappEg: '+20 102 238 8594',
+    whatsappEgDigits: '201022388594',
+    phoneOffice: '+20 109 921 1918',
+    email: 'kontakt@wow-tour.de',
+    emailAlt: 'kontakt@wow-ausfluege.de',
+    domain: 'wow-tour.de',
+    address: '16 Makadi Resort, Makadi Bay, Red Sea, Ägypten',
+    register: 'Registernr. 47425 · Steuernr. 5/11039/555/3/2',
+    slogan: 'We do with love',
+  },
+  pickupRegions: [],
+  tours: [],
+  destinations: [],
+  transfers: [],
+  reviews: [],
+  faqs: [],
+  guides: [],
+  preselectedItem: '',
+});
+
+// The twelve brand photos also exist as light WebP copies; anything else is served as is.
+const withLightImage = (item) => ({
+  ...item,
+  image: item.image?.replace(/^\/assets\/images\/(WowTour-(?:0\d|1[0-2])-[\w-]+)\.jpg$/, '/assets/images/w/$1.webp'),
+});
+
+export async function loadSiteData() {
+  if (siteStore.loaded || siteStore.loading) return;
+  siteStore.loading = true;
+  try {
+    const res = await fetch('/api/site-data');
+    if (res.ok) {
+      const data = await res.json();
+      siteStore.contact = data.contact;
+      siteStore.pickupRegions = data.pickupRegions || [];
+      siteStore.tours = (data.tours || []).map(withLightImage);
+      siteStore.destinations = (data.destinations || []).map(withLightImage);
+      siteStore.transfers = data.transfers || [];
+      siteStore.reviews = data.reviews || [];
+      siteStore.faqs = data.faqs || [];
+      siteStore.guides = (data.guides || []).map(withLightImage);
+      siteStore.loaded = true;
+    }
+  } finally {
+    siteStore.loading = false;
+  }
+}
+
+export const CATEGORY_LABELS = {
+  all: { de: 'Alle Ausflüge', en: 'All Excursions', ar: 'جميع الرحلات' },
+  cairo: { de: 'Kairo & Pyramiden', en: 'Cairo & Pyramids', ar: 'القاهرة والأهرامات' },
+  luxor: { de: 'Luxor, Dendera & Assuan', en: 'Luxor, Dendera & Aswan', ar: 'الأقصر ودندرة وأسوان' },
+  sea: { de: 'Rotes Meer & Schnorcheln', en: 'Red Sea & Snorkeling', ar: 'البحر الأحمر والسنوركلينج' },
+  desert: { de: 'Wüste & Quad', en: 'Desert & Quad', ar: 'الصحراء والكواد' },
+  city: { de: 'Hurghada & El Gouna', en: 'Hurghada & El Gouna', ar: 'الغردقة والجونة' },
+  multiday: { de: 'Rundreisen (3–11 Tage)', en: 'Roundtrips (3–11 Days)', ar: 'جولات متعددة الأيام' },
+};

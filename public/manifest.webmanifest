@@ -1,0 +1,23 @@
+{
+  "name": "Wow Tour Hurghada — Private Ausflüge & Transfers",
+  "short_name": "Wow Tour",
+  "description": "Private Ausflüge in Ägypten & Hurghada ab €25 — We do with love. 5,0 ★ Google, ohne Verkaufsstopps.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#201613",
+  "theme_color": "#26A4A6",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/assets/icons/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/favicon-16.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
