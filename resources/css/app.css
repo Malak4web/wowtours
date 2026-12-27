@@ -4937,12 +4937,31 @@ html[dir='rtl'] .app-sheet-chevron svg {
 
 @media (prefers-reduced-motion: reduce) {
   html {
+    scroll-behavior: auto !important;
   }
 
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .sky-photo img,
+  .hero-founder-card,
+  .hero-trust-dot::after,
+  .horizon-rule::after,
+  .icon-anim,
+  .section--nile::before,
+  .section--nile::after,
+  .section--nile > .flow,
+  .page-hero::before,
+  .cta-banner-overlay::before,
+  .calc-price-box::before,
+  .drawer-price-bar::before {
+    animation: none !important;
   }
 }

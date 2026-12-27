@@ -69,6 +69,25 @@
     <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
     @endforeach
 
+    <!-- Prevent FOUC of pre-rendered SEO fallback HTML until Vue mounts (crawlers without JS still see full SSR HTML) -->
+    <script>
+      document.documentElement.classList.add('js-loading');
+      window.__wowRevealTimer = setTimeout(function () {
+        document.documentElement.classList.remove('js-loading');
+      }, 5000);
+    </script>
+    <style>
+      html.js-loading,
+      html.js-loading body {
+        margin: 0;
+        background-color: #ffffff;
+      }
+      html.js-loading #app {
+        opacity: 0;
+        visibility: hidden;
+      }
+    </style>
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
   </head>
   <body>

@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { RouterLink } from 'vue-router';
 import BrandIcon from '../components/BrandIcon.vue';
 import LivingSky from '../components/LivingSky.vue';
@@ -40,15 +40,49 @@ const heroSlides = [
   },
 ];
 
+const SLIDE_DURATION = 6500;
 const slideIdx = ref(0);
 const activeCat = ref('all');
 const heroImages = heroSlides.map((slide) => slide.image);
 const paused = ref(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const tabHidden = ref(typeof document !== 'undefined' ? document.hidden : false);
 
-// The progress bar is the clock: when its animation ends, the next scene starts.
-const nextSlide = () => {
-  if (!paused.value) slideIdx.value = (slideIdx.value + 1) % heroSlides.length;
+let slideTimer = null;
+
+const clearSlideTimer = () => {
+  if (slideTimer !== null) {
+    clearTimeout(slideTimer);
+    slideTimer = null;
+  }
 };
+
+const scheduleNextSlide = () => {
+  clearSlideTimer();
+  if (paused.value || tabHidden.value) return;
+  slideTimer = setTimeout(() => {
+    slideIdx.value = (slideIdx.value + 1) % heroSlides.length;
+  }, SLIDE_DURATION);
+};
+
+const selectSlide = (index) => {
+  slideIdx.value = index;
+  scheduleNextSlide();
+};
+
+const onVisibilityChange = () => {
+  tabHidden.value = document.hidden;
+};
+
+watch([slideIdx, paused, tabHidden], scheduleNextSlide, { immediate: true });
+
+onMounted(() => {
+  document.addEventListener('visibilitychange', onVisibilityChange);
+});
+
+onBeforeUnmount(() => {
+  clearSlideTimer();
+  document.removeEventListener('visibilitychange', onVisibilityChange);
+});
 
 const displayedTours = computed(() => {
   if (activeCat.value === 'all') {
@@ -137,13 +171,12 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
           class="hero-tick"
           :aria-label="slide.line1[lang]"
           :aria-current="slideIdx === i"
-          @click="slideIdx = i"
+          @click="selectSlide(i)"
         >
           <span
             v-if="slideIdx === i"
             class="hero-tick-fill"
-            :style="paused ? { animationPlayState: 'paused' } : undefined"
-            @animationend="nextSlide"
+            :style="paused || tabHidden ? { animationPlayState: 'paused' } : undefined"
           />
         </button>
         <button type="button" class="hero-pause" :aria-label="paused ? 'Play' : 'Pause'" @click="paused = !paused">
