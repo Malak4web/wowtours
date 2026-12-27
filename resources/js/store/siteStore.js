@@ -19,6 +19,31 @@ export const siteStore = reactive({
     register: 'Registernr. 47425 · Steuernr. 5/11039/555/3/2',
     slogan: 'We do with love',
   },
+  reviewProfiles: {
+    totalCount: 646,
+    averageRating: '5,0',
+    facebook: {
+      name: 'Facebook',
+      score: '100 %',
+      count: 407,
+      url: 'https://www.facebook.com/WowTourAegypten/reviews/',
+      writeUrl: 'https://www.facebook.com/WowTourAegypten/reviews/#write-review',
+    },
+    google: {
+      name: 'Google',
+      score: '5,0 ★',
+      count: 171,
+      url: 'https://g.co/kgs/gTukmx',
+      writeUrl: 'https://g.co/kgs/gTukmx',
+    },
+    tripadvisor: {
+      name: 'TripAdvisor',
+      score: '4,9 ★',
+      count: 68,
+      url: 'https://www.tripadvisor.com/Search?q=Wow+Tour+Hurghada',
+      writeUrl: 'https://www.tripadvisor.com/Search?q=Wow+Tour+Hurghada',
+    },
+  },
   pickupRegions: [],
   tours: [],
   destinations: [],
@@ -43,6 +68,7 @@ export async function loadSiteData() {
     if (res.ok) {
       const data = await res.json();
       siteStore.contact = data.contact;
+      if (data.reviewProfiles) siteStore.reviewProfiles = data.reviewProfiles;
       siteStore.pickupRegions = data.pickupRegions || [];
       siteStore.tours = (data.tours || []).map(withLightImage);
       siteStore.destinations = (data.destinations || []).map(withLightImage);
@@ -66,3 +92,25 @@ export const CATEGORY_LABELS = {
   city: { de: 'Hurghada & El Gouna', en: 'Hurghada & El Gouna', fr: 'Hurghada & El Gouna' },
   multiday: { de: 'Rundreisen (3–11 Tage)', en: 'Roundtrips (3–11 Days)', fr: 'Circuits (3–11 jours)' },
 };
+
+export function classifyReviewCategory(review) {
+  const hay = `${review.tour_name?.de || ''} ${review.tour_name?.en || ''} ${review.quote?.de || ''}`.toLowerCase();
+  if (hay.includes('weiße wüste') || hay.includes('white desert') || hay.includes('3 tage') || hay.includes('2 tage') || hay.includes('rundreise')) {
+    return 'multiday';
+  }
+  if (hay.includes('luxor') || hay.includes('assuan') || hay.includes('dendera')) return 'luxor';
+  if (hay.includes('kairo') || hay.includes('cairo') || hay.includes('pyramiden')) return 'cairo';
+  if (hay.includes('quad') || hay.includes('jeep') || hay.includes('wüste') || hay.includes('desert')) return 'desert';
+  if (hay.includes('schnorchel') || hay.includes('insel') || hay.includes('delfin') || hay.includes('boot') || hay.includes('meer')) return 'sea';
+  if (hay.includes('transfer')) return 'transfers';
+  return 'city';
+}
+
+export function getReviewsForCategory(category, limit = 3) {
+  const all = siteStore.reviews || [];
+  if (!all.length) return [];
+  const exact = all.filter((r) => classifyReviewCategory(r) === category);
+  if (exact.length >= limit) return exact.slice(0, limit);
+  const rest = all.filter((r) => !exact.includes(r));
+  return [...exact, ...rest].slice(0, limit);
+}

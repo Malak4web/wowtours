@@ -3,7 +3,7 @@ import { computed, onUnmounted, ref, watch } from 'vue';
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 import BrandIcon from '../../components/BrandIcon.vue';
 import InquiryForm from '../../components/InquiryForm.vue';
-import { CATEGORY_LABELS, lang, siteStore } from '../../store/siteStore';
+import { CATEGORY_LABELS, getReviewsForCategory, lang, siteStore } from '../../store/siteStore';
 import { UI_COPY } from '../../data/uiCopy';
 import { trackEvent } from '../../utils/tracking';
 
@@ -19,6 +19,11 @@ const relatedTours = computed(() => {
   return siteStore.tours
     .filter((t) => t.category === tour.value.category && t.slug !== tour.value.slug)
     .slice(0, 4);
+});
+
+const tourReviews = computed(() => {
+  if (!tour.value) return [];
+  return getReviewsForCategory(tour.value.category, 3);
 });
 
 watch(tour, (val) => {
@@ -136,6 +141,36 @@ const goBack = () => {
             <span>{{ step }}</span>
           </li>
         </ol>
+      </div>
+
+      <!-- Verified Guest Reviews for This Experience -->
+      <div v-if="tourReviews.length" class="ma-detail-related">
+        <div class="ma-sec-head" style="padding-inline: 0; margin-bottom: 10px">
+          <h2 class="ma-sec-title">
+            {{ lang === 'de' ? '5,0 ★ Gästestimmen' : lang === 'fr' ? '5,0 ★ Avis clients' : '5.0 ★ Guest Reviews' }}
+          </h2>
+          <RouterLink to="/gaestebuch" class="ma-sec-link">
+            {{ siteStore.reviewProfiles.totalCount }}+ ↗
+          </RouterLink>
+        </div>
+        <div class="ma-deck ma-deck--flush">
+          <article v-for="rev in tourReviews" :key="rev.id" class="ma-rev-card">
+            <div class="ma-rev-head">
+              <span class="ma-rev-stars">★★★★★</span>
+              <span class="platform-badge" :class="`platform-badge--${(rev.platform || 'google').toLowerCase()}`">
+                {{ rev.platform }} ✓
+              </span>
+            </div>
+            <p class="ma-rev-quote">„{{ rev.quote[lang] }}“</p>
+            <div class="ma-rev-foot">
+              <span class="ma-rev-av">{{ rev.author.charAt(0) }}</span>
+              <div>
+                <div class="ma-rev-name">{{ rev.author }}</div>
+                <div class="ma-rev-loc">{{ rev.origin[lang] }}</div>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
 
       <!-- Related Tours Mini-Deck -->

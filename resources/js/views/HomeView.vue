@@ -452,32 +452,48 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
           </div>
 
           <div class="ratings-summary tabular">
-            <div class="rating-pill">
+            <a
+              :href="siteStore.reviewProfiles.google.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rating-pill rating-pill--link"
+            >
               <span class="rating-score">5,0 / 5</span>
-              <span class="rating-source">Google (171)</span>
-            </div>
-            <div class="rating-pill">
+              <span class="rating-source">Google (171) ↗</span>
+            </a>
+            <a
+              :href="siteStore.reviewProfiles.facebook.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rating-pill rating-pill--link"
+            >
               <span class="rating-score">100 %</span>
-              <span class="rating-source">Facebook (407)</span>
-            </div>
-            <div class="rating-pill">
+              <span class="rating-source">Facebook (407) ↗</span>
+            </a>
+            <a
+              :href="siteStore.reviewProfiles.tripadvisor.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rating-pill rating-pill--link"
+            >
               <span class="rating-score">4,9 / 5</span>
-              <span class="rating-source">TripAdvisor</span>
-            </div>
+              <span class="rating-source">TripAdvisor ↗</span>
+            </a>
           </div>
         </div>
 
         <div class="reviews-grid">
-          <article v-for="rev in siteStore.reviews.slice(0, 3)" :key="rev.id" class="review-card">
+          <article v-for="rev in siteStore.reviews.slice(0, 6)" :key="rev.id" class="review-card">
             <div>
               <div class="review-card-top" style="margin-bottom: 12px">
-                <span style="font-size: 0.82rem; font-weight: 700; color: var(--primary-600)">
-                  {{ rev.tour_name[lang] }}
+                <span class="platform-badge" :class="`platform-badge--${(rev.platform || 'google').toLowerCase()}`">
+                  {{ rev.platform }} ✓
                 </span>
-                <div class="review-stars">
-                  <BrandIcon v-for="n in 5" :key="n" name="sparkle" :size="14" animate="sparkle" />
+                <div class="review-stars" aria-label="5 out of 5 stars">
+                  <span v-for="n in 5" :key="n" class="star-glyph">★</span>
                 </div>
               </div>
+              <div class="review-tour-chip">{{ rev.tour_name[lang] }}</div>
               <p class="review-quote">„{{ rev.quote[lang] }}“</p>
             </div>
 
@@ -492,9 +508,23 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
         </div>
 
         <div class="section-cta-center">
-          <RouterLink to="/gaestebuch" class="btn btn-outline">
-            {{ lang === 'de' ? 'Alle Bewertungen im Gästebuch' : lang === 'fr' ? 'Tous les avis du livre d’or' : 'All Guestbook Reviews' }}
+          <RouterLink to="/gaestebuch" class="btn btn-nile">
+            {{
+              lang === 'de'
+                ? `Alle ${siteStore.reviewProfiles.totalCount}+ Bewertungen entdecken`
+                : lang === 'fr'
+                  ? `Découvrir nos ${siteStore.reviewProfiles.totalCount}+ avis vérifiés`
+                  : `Explore all ${siteStore.reviewProfiles.totalCount}+ verified reviews`
+            }}
           </RouterLink>
+          <a
+            :href="siteStore.reviewProfiles.facebook.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+          >
+            {{ lang === 'de' ? '407 Facebook-Empfehlungen ↗' : lang === 'fr' ? '407 avis Facebook ↗' : '407 Facebook Reviews ↗' }}
+          </a>
         </div>
       </div>
     </section>

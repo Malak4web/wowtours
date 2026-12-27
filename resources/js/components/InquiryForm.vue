@@ -273,6 +273,20 @@ const submitInquiry = async (channel) => {
       </span>
     </div>
 
+    <!-- Verified Social Proof Micro-Bar -->
+    <div class="inquiry-proof-bar tabular">
+      <span class="inquiry-proof-stars">★★★★★</span>
+      <span>
+        {{
+          lang === 'de'
+            ? `${siteStore.reviewProfiles.totalCount}+ echte Bewertungen · 100 % Facebook · 5,0 Google · 4,9 TripAdvisor`
+            : lang === 'fr'
+              ? `${siteStore.reviewProfiles.totalCount}+ avis vérifiés · 100 % Facebook · 5,0 Google · 4,9 TripAdvisor`
+              : `${siteStore.reviewProfiles.totalCount}+ verified reviews · 100% Facebook · 5.0 Google · 4.9 TripAdvisor`
+        }}
+      </span>
+    </div>
+
     <div class="form-actions">
       <button type="submit" class="btn btn-primary" :disabled="submitting">
         <BrandIcon name="whatsapp" :size="19" />

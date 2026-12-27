@@ -28,6 +28,31 @@ class SiteDataController extends Controller
                 'register' => 'Registernr. 47425 · Steuernr. 5/11039/555/3/2',
                 'slogan' => 'We do with love',
             ],
+            'reviewProfiles' => [
+                'totalCount' => 646,
+                'averageRating' => '5,0',
+                'facebook' => [
+                    'name' => 'Facebook',
+                    'score' => '100 %',
+                    'count' => 407,
+                    'url' => 'https://www.facebook.com/WowTourAegypten/reviews/',
+                    'writeUrl' => 'https://www.facebook.com/WowTourAegypten/reviews/#write-review',
+                ],
+                'google' => [
+                    'name' => 'Google',
+                    'score' => '5,0 ★',
+                    'count' => 171,
+                    'url' => 'https://g.co/kgs/gTukmx',
+                    'writeUrl' => 'https://g.co/kgs/gTukmx',
+                ],
+                'tripadvisor' => [
+                    'name' => 'TripAdvisor',
+                    'score' => '4,9 ★',
+                    'count' => 68,
+                    'url' => 'https://www.tripadvisor.com/Search?q=Wow+Tour+Hurghada',
+                    'writeUrl' => 'https://www.tripadvisor.com/Search?q=Wow+Tour+Hurghada',
+                ],
+            ],
             'pickupRegions' => [
                 ['slug' => 'hurghada', 'de' => 'Hurghada', 'en' => 'Hurghada', 'fr' => 'Hurghada'],
                 ['slug' => 'el-gouna', 'de' => 'El Gouna', 'en' => 'El Gouna', 'fr' => 'El Gouna'],

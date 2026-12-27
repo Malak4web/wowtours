@@ -218,6 +218,7 @@ class PageController extends Controller
             'email' => 'kontakt@wow-tour.de',
             'priceRange' => '€15 - €1750',
             'sameAs' => [
+                'https://www.facebook.com/WowTourAegypten/reviews/',
                 'https://www.instagram.com/wow_tour_aegypten/',
                 'https://www.tiktok.com/@wowtoureg',
                 'https://g.co/kgs/gTukmx',
@@ -254,7 +255,7 @@ class PageController extends Controller
             'aggregateRating' => [
                 '@type' => 'AggregateRating',
                 'ratingValue' => '5.0',
-                'reviewCount' => '171',
+                'reviewCount' => '646',
                 'bestRating' => '5',
             ],
             'hasOfferCatalog' => [
@@ -285,6 +286,12 @@ class PageController extends Controller
                 '@type' => 'TravelAgency',
                 '@id' => $baseUrl.'/#organization',
                 'name' => 'Wow Tour Hurghada',
+            ],
+            'aggregateRating' => [
+                '@type' => 'AggregateRating',
+                'ratingValue' => '5.0',
+                'reviewCount' => '646',
+                'bestRating' => '5',
             ],
             'offers' => [
                 '@type' => 'Offer',

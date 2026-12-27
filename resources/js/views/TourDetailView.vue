@@ -3,7 +3,7 @@ import { computed, onUnmounted, ref, watch } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import BrandIcon from '../components/BrandIcon.vue';
 import InquiryForm from '../components/InquiryForm.vue';
-import { CATEGORY_LABELS, lang, siteStore } from '../store/siteStore';
+import { CATEGORY_LABELS, getReviewsForCategory, lang, siteStore } from '../store/siteStore';
 import { UI_COPY } from '../data/uiCopy';
 import { trackEvent } from '../utils/tracking';
 
@@ -38,6 +38,11 @@ const relatedTours = computed(() => {
   return siteStore.tours
     .filter((t) => t.category === tour.value.category && t.slug !== tour.value.slug)
     .slice(0, 3);
+});
+
+const tourReviews = computed(() => {
+  if (!tour.value) return [];
+  return getReviewsForCategory(tour.value.category, 3);
 });
 </script>
 
@@ -128,6 +133,69 @@ const relatedTours = computed(() => {
 
             <InquiryForm :initial-item="tour.title[lang]" :unit-price-eur="tour.price_eur" compact />
           </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Guest Reviews Matching This Tour -->
+    <section v-if="tourReviews.length" class="section section--testimonials">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="horizon-rule" style="margin-bottom: 12px" />
+            <h2>
+              {{
+                lang === 'de'
+                  ? 'Echte Erfahrungen unserer Gäste'
+                  : lang === 'fr'
+                    ? 'Avis vérifiés de nos voyageurs'
+                    : 'Verified Guest Reviews'
+              }}
+            </h2>
+            <p class="section-sub">
+              {{
+                lang === 'de'
+                  ? '5,0 ★ auf Google (171) · 100 % auf Facebook (407) · 4,9 ★ auf TripAdvisor'
+                  : lang === 'fr'
+                    ? '5,0 ★ sur Google (171) · 100 % sur Facebook (407) · 4,9 ★ sur TripAdvisor'
+                    : '5.0 ★ on Google (171) · 100% on Facebook (407) · 4.9 ★ on TripAdvisor'
+              }}
+            </p>
+          </div>
+          <RouterLink to="/gaestebuch" class="btn btn-outline">
+            {{
+              lang === 'de'
+                ? `Alle ${siteStore.reviewProfiles.totalCount}+ Bewertungen`
+                : lang === 'fr'
+                  ? `Tous les ${siteStore.reviewProfiles.totalCount}+ avis`
+                  : `All ${siteStore.reviewProfiles.totalCount}+ Reviews`
+            }}
+          </RouterLink>
+        </div>
+
+        <div class="reviews-grid">
+          <article v-for="rev in tourReviews" :key="rev.id" class="review-card">
+            <div>
+              <div class="review-card-top" style="margin-bottom: 12px">
+                <span class="platform-badge" :class="`platform-badge--${(rev.platform || 'google').toLowerCase()}`">
+                  {{ rev.platform }} ✓
+                </span>
+                <div class="review-stars" aria-label="5 out of 5 stars">
+                  <span v-for="n in 5" :key="n" class="star-glyph">★</span>
+                </div>
+              </div>
+              <div class="review-tour-chip">{{ rev.tour_name[lang] }}</div>
+              <p class="review-quote">„{{ rev.quote[lang] }}“</p>
+            </div>
+
+            <div class="review-footer">
+              <span class="review-avatar-badge">{{ rev.author.charAt(0) }}</span>
+              <div>
+                <div class="review-author">{{ rev.author }}</div>
+                <div class="review-meta">{{ rev.origin[lang] }}</div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>

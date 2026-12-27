@@ -9,7 +9,24 @@ import { trackEvent } from '../../utils/tracking';
 
 const route = useRoute();
 const tipsTab = ref('guides'); // guides | faq
+const reviewPlatform = ref('all');
 const openFaq = ref('faq-shopping');
+
+const reviewPlatforms = computed(() => {
+  const all = siteStore.reviews || [];
+  return [
+    { key: 'all', label: lang.value === 'de' ? 'Alle' : lang.value === 'fr' ? 'Tous' : 'All', count: all.length },
+    { key: 'Facebook', label: 'Facebook', count: all.filter((r) => r.platform === 'Facebook').length },
+    { key: 'Google', label: 'Google', count: all.filter((r) => r.platform === 'Google').length },
+    { key: 'TripAdvisor', label: 'TripAdvisor', count: all.filter((r) => r.platform === 'TripAdvisor').length },
+  ].filter((p) => p.key === 'all' || p.count > 0);
+});
+
+const filteredReviews = computed(() => {
+  const all = siteStore.reviews || [];
+  if (reviewPlatform.value === 'all') return all;
+  return all.filter((r) => r.platform === reviewPlatform.value);
+});
 
 const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'));
 const legalDoc = computed(() => {
@@ -23,36 +40,61 @@ const legalDoc = computed(() => {
     <!-- GUESTBOOK (/gaestebuch) -->
     <template v-if="route.name === 'guestbook' || route.name === 'reviews'">
       <div class="ma-score-hero tabular">
-        <div>
-          <div class="ma-score-big">5,0 ★</div>
-          <div class="ma-score-sub">Google (171)</div>
-        </div>
-        <div class="ma-score-div" />
-        <div>
+        <a :href="siteStore.reviewProfiles.facebook.url" target="_blank" rel="noopener noreferrer" class="ma-score-link">
           <div class="ma-score-big">100 %</div>
-          <div class="ma-score-sub">Facebook (407)</div>
-        </div>
+          <div class="ma-score-sub">Facebook (407) ↗</div>
+        </a>
         <div class="ma-score-div" />
-        <div>
+        <a :href="siteStore.reviewProfiles.google.url" target="_blank" rel="noopener noreferrer" class="ma-score-link">
+          <div class="ma-score-big">5,0 ★</div>
+          <div class="ma-score-sub">Google (171) ↗</div>
+        </a>
+        <div class="ma-score-div" />
+        <a :href="siteStore.reviewProfiles.tripadvisor.url" target="_blank" rel="noopener noreferrer" class="ma-score-link">
           <div class="ma-score-big">4,9 ★</div>
-          <div class="ma-score-sub">TripAdvisor</div>
-        </div>
+          <div class="ma-score-sub">TripAdvisor ↗</div>
+        </a>
       </div>
 
-      <article v-for="rev in siteStore.reviews" :key="rev.id" class="ma-card ma-stack-xs">
+      <div class="ma-cat-scroll ma-cat-scroll--flush">
+        <button
+          v-for="p in reviewPlatforms"
+          :key="p.key"
+          type="button"
+          class="ma-cat-pill"
+          :class="{ 'is-active': reviewPlatform === p.key }"
+          @click="reviewPlatform = p.key"
+        >
+          <span>{{ p.label }} ({{ p.count }})</span>
+        </button>
+      </div>
+
+      <article v-for="rev in filteredReviews" :key="rev.id" class="ma-card ma-stack-xs">
         <div class="ma-rev-head">
           <span class="ma-rev-stars">★★★★★</span>
-          <span class="ma-rev-plat">{{ rev.platform }}</span>
+          <span class="platform-badge" :class="`platform-badge--${(rev.platform || 'google').toLowerCase()}`">
+            {{ rev.platform }} ✓
+          </span>
         </div>
+        <div class="review-tour-chip">{{ rev.tour_name[lang] }}</div>
         <p class="ma-detail-prose" style="margin: 0">„{{ rev.quote[lang] }}“</p>
         <div class="ma-rev-foot" style="margin-top: 6px">
           <span class="ma-rev-av">{{ rev.author.charAt(0) }}</span>
           <div>
             <div class="ma-rev-name">{{ rev.author }}</div>
-            <div class="ma-rev-loc">{{ rev.origin[lang] }} · {{ rev.tour_name[lang] }}</div>
+            <div class="ma-rev-loc">{{ rev.origin[lang] }}</div>
           </div>
         </div>
       </article>
+
+      <div class="ma-pdf-row">
+        <a :href="siteStore.reviewProfiles.facebook.writeUrl" target="_blank" rel="noopener noreferrer" class="ma-pdf-chip">
+          {{ lang === 'de' ? 'Facebook bewerten ↗' : lang === 'fr' ? 'Noter sur Facebook ↗' : 'Review on Facebook ↗' }}
+        </a>
+        <a :href="siteStore.reviewProfiles.google.writeUrl" target="_blank" rel="noopener noreferrer" class="ma-pdf-chip">
+          {{ lang === 'de' ? 'Google bewerten ↗' : lang === 'fr' ? 'Noter sur Google ↗' : 'Review on Google ↗' }}
+        </a>
+      </div>
     </template>
 
     <!-- GUIDES & FAQ (/tipps) -->

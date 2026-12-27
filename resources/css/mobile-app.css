@@ -1605,6 +1605,14 @@ html[dir='rtl'] .ma-rtl-flip {
   text-align: center;
 }
 
+.ma-score-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .ma-score-big {
   font-size: 1.32rem;
   font-weight: 800;
