@@ -40,8 +40,8 @@ export const siteStore = reactive({
       name: 'TripAdvisor',
       score: '4,9 ★',
       count: 68,
-      url: 'https://www.tripadvisor.com/Search?q=Wow+Tour+Hurghada',
-      writeUrl: 'https://www.tripadvisor.com/Search?q=Wow+Tour+Hurghada',
+      url: 'https://www.tripadvisor.de/Attraction_Review-g297549-d25043977-Reviews-Wow_Tour-Hurghada_Red_Sea_and_Sinai.html',
+      writeUrl: 'https://www.tripadvisor.de/UserReviewEdit-g297549-d25043977-Wow_Tour-Hurghada_Red_Sea_and_Sinai.html',
     },
   },
   pickupRegions: [],
@@ -113,4 +113,18 @@ export function getReviewsForCategory(category, limit = 3) {
   if (exact.length >= limit) return exact.slice(0, limit);
   const rest = all.filter((r) => !exact.includes(r));
   return [...exact, ...rest].slice(0, limit);
+}
+
+export function getReviewTourLink(review) {
+  const hay = `${review.tour_name?.de || ''} ${review.tour_name?.en || ''} ${review.quote?.de || ''}`.toLowerCase();
+  if (hay.includes('weiße wüste') || hay.includes('white desert') || hay.includes('3 tage')) {
+    return '/ausfluege/3-tage-kairo-weisse-wueste';
+  }
+  if (hay.includes('flug') || hay.includes('flight')) return '/ausfluege/kairo-mit-dem-flugzeug';
+  if (hay.includes('luxor')) return '/ausfluege/privater-ausflug-luxor';
+  if (hay.includes('kairo') || hay.includes('cairo') || hay.includes('pyramiden')) return '/ausfluege/privater-ausflug-kairo';
+  if (hay.includes('paradise') || hay.includes('schnorchel') || hay.includes('insel')) return '/ausfluege/paradise-insel-schnorchel-tour';
+  if (hay.includes('quad') || hay.includes('jeep')) return '/ausfluege/quad-tour-vormittag-nachmittag';
+  if (hay.includes('transfer')) return '/flughafentransfer';
+  return '/ausfluege';
 }

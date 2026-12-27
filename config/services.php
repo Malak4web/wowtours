@@ -37,6 +37,18 @@ return [
 
     'google' => [
         'tag_id' => env('GOOGLE_TAG_ID'),
+        'places_api_key' => env('GOOGLE_PLACES_API_KEY'),
+        'place_id' => env('GOOGLE_PLACE_ID'),
+    ],
+
+    'tripadvisor' => [
+        'api_key' => env('TRIPADVISOR_API_KEY'),
+        'location_id' => env('TRIPADVISOR_LOCATION_ID', '25043977'),
+    ],
+
+    'facebook' => [
+        'page_id' => env('FACEBOOK_PAGE_ID'),
+        'access_token' => env('FACEBOOK_ACCESS_TOKEN'),
     ],
 
 ];

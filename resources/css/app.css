@@ -5043,6 +5043,23 @@ html[dir='rtl'] .app-sheet-chevron svg {
   margin-bottom: 8px;
 }
 
+.review-card-cta {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--primary-700);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-50);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.review-card-cta:hover {
+  background: var(--primary-600);
+  color: var(--white);
+}
+
 .guestbook-cta-bar {
   margin-top: 48px;
   padding: 28px 32px;

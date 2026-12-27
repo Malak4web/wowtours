@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import { RouterLink } from 'vue-router';
 import BrandIcon from '../components/BrandIcon.vue';
-import { lang, siteStore } from '../store/siteStore';
+import { getReviewTourLink, lang, siteStore } from '../store/siteStore';
 import { UI_COPY } from '../data/uiCopy';
 
 const activePlatform = ref('all');
@@ -137,10 +137,13 @@ const platformClass = (platform) => `platform-badge--${(platform || 'google').to
 
             <div class="review-footer">
               <span class="review-avatar-badge">{{ rev.author.charAt(0) }}</span>
-              <div>
+              <div style="flex: 1; min-width: 0">
                 <div class="review-author">{{ rev.author }}</div>
                 <div class="review-meta">{{ rev.origin[lang] }}</div>
               </div>
+              <RouterLink :to="getReviewTourLink(rev)" class="review-card-cta">
+                {{ lang === 'de' ? 'Diese Tour →' : lang === 'fr' ? 'Voir →' : 'Book tour →' }}
+              </RouterLink>
             </div>
           </article>
         </div>
@@ -168,6 +171,14 @@ const platformClass = (platform) => `platform-badge--${(platform || 'google').to
             </p>
           </div>
           <div style="display: flex; gap: 12px; flex-wrap: wrap">
+            <a
+              :href="siteStore.reviewProfiles.tripadvisor.writeUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              {{ lang === 'de' ? 'Auf TripAdvisor bewerten ↗' : lang === 'fr' ? 'Noter sur TripAdvisor ↗' : 'Review on TripAdvisor ↗' }}
+            </a>
             <a
               :href="siteStore.reviewProfiles.facebook.writeUrl"
               target="_blank"

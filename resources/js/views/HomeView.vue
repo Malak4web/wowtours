@@ -4,7 +4,7 @@ import { RouterLink } from 'vue-router';
 import BrandIcon from '../components/BrandIcon.vue';
 import LivingSky from '../components/LivingSky.vue';
 import RegionShowcase from '../components/RegionShowcase.vue';
-import { CATEGORY_LABELS, lang, siteStore } from '../store/siteStore';
+import { CATEGORY_LABELS, getReviewTourLink, lang, siteStore } from '../store/siteStore';
 import { UI_COPY } from '../data/uiCopy';
 
 const heroSlides = [
@@ -138,14 +138,24 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
             </div>
 
             <div class="hero-trust-strip tabular">
-              <span class="hero-trust-item">
+              <RouterLink to="/gaestebuch" class="hero-trust-item" style="text-decoration: none">
                 <span class="hero-trust-dot" />
                 {{ UI_COPY.hero.trust1[lang] }}
-              </span>
-              <span class="hero-trust-item">
+              </RouterLink>
+              <RouterLink to="/gaestebuch" class="hero-trust-item" style="text-decoration: none">
                 <span class="hero-trust-dot" />
                 {{ UI_COPY.hero.trust2[lang] }}
-              </span>
+              </RouterLink>
+              <a
+                :href="siteStore.reviewProfiles.tripadvisor.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hero-trust-item"
+                style="text-decoration: none"
+              >
+                <span class="hero-trust-dot" />
+                4,9 ★ TripAdvisor ↗
+              </a>
             </div>
           </div>
 
@@ -499,10 +509,13 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
 
             <div class="review-footer">
               <span class="review-avatar-badge">{{ rev.author.charAt(0) }}</span>
-              <div>
+              <div style="flex: 1; min-width: 0">
                 <div class="review-author">{{ rev.author }}</div>
                 <div class="review-meta">{{ rev.origin[lang] }}</div>
               </div>
+              <RouterLink :to="getReviewTourLink(rev)" class="review-card-cta">
+                {{ lang === 'de' ? 'Tour →' : lang === 'fr' ? 'Voir →' : 'View →' }}
+              </RouterLink>
             </div>
           </article>
         </div>

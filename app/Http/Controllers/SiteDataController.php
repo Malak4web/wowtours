@@ -9,6 +9,7 @@ use App\Models\Review;
 use App\Models\Tour;
 use App\Models\TransferRoute;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Cache;
 
 class SiteDataController extends Controller
 {
@@ -28,31 +29,7 @@ class SiteDataController extends Controller
                 'register' => 'Registernr. 47425 · Steuernr. 5/11039/555/3/2',
                 'slogan' => 'We do with love',
             ],
-            'reviewProfiles' => [
-                'totalCount' => 646,
-                'averageRating' => '5,0',
-                'facebook' => [
-                    'name' => 'Facebook',
-                    'score' => '100 %',
-                    'count' => 407,
-                    'url' => 'https://www.facebook.com/WowTourAegypten/reviews/',
-                    'writeUrl' => 'https://www.facebook.com/WowTourAegypten/reviews/#write-review',
-                ],
-                'google' => [
-                    'name' => 'Google',
-                    'score' => '5,0 ★',
-                    'count' => 171,
-                    'url' => 'https://g.co/kgs/gTukmx',
-                    'writeUrl' => 'https://g.co/kgs/gTukmx',
-                ],
-                'tripadvisor' => [
-                    'name' => 'TripAdvisor',
-                    'score' => '4,9 ★',
-                    'count' => 68,
-                    'url' => 'https://www.tripadvisor.com/Search?q=Wow+Tour+Hurghada',
-                    'writeUrl' => 'https://www.tripadvisor.com/Search?q=Wow+Tour+Hurghada',
-                ],
-            ],
+            'reviewProfiles' => $this->reviewProfiles(),
             'pickupRegions' => [
                 ['slug' => 'hurghada', 'de' => 'Hurghada', 'en' => 'Hurghada', 'fr' => 'Hurghada'],
                 ['slug' => 'el-gouna', 'de' => 'El Gouna', 'en' => 'El Gouna', 'fr' => 'El Gouna'],
@@ -109,5 +86,47 @@ class SiteDataController extends Controller
             ->firstOrFail();
 
         return response()->json($destination);
+    }
+
+    private function reviewProfiles(): array
+    {
+        $defaults = [
+            'facebook' => [
+                'name' => 'Facebook',
+                'score' => '100 %',
+                'count' => 407,
+                'url' => 'https://www.facebook.com/WowTourAegypten/reviews/',
+                'writeUrl' => 'https://www.facebook.com/WowTourAegypten/reviews/#write-review',
+            ],
+            'google' => [
+                'name' => 'Google',
+                'score' => '5,0 ★',
+                'count' => 171,
+                'url' => 'https://g.co/kgs/gTukmx',
+                'writeUrl' => 'https://g.co/kgs/gTukmx',
+            ],
+            'tripadvisor' => [
+                'name' => 'TripAdvisor',
+                'score' => '4,9 ★',
+                'count' => 68,
+                'url' => 'https://www.tripadvisor.de/Attraction_Review-g297549-d25043977-Reviews-Wow_Tour-Hurghada_Red_Sea_and_Sinai.html',
+                'writeUrl' => 'https://www.tripadvisor.de/UserReviewEdit-g297549-d25043977-Wow_Tour-Hurghada_Red_Sea_and_Sinai.html',
+            ],
+        ];
+
+        $cached = Cache::get('wow_review_profiles', []);
+        foreach (['facebook', 'google', 'tripadvisor'] as $key) {
+            if (! empty($cached[$key]) && is_array($cached[$key])) {
+                $defaults[$key] = array_merge($defaults[$key], $cached[$key]);
+            }
+        }
+
+        return [
+            'totalCount' => $defaults['facebook']['count'] + $defaults['google']['count'] + $defaults['tripadvisor']['count'],
+            'averageRating' => '5,0',
+            'facebook' => $defaults['facebook'],
+            'google' => $defaults['google'],
+            'tripadvisor' => $defaults['tripadvisor'],
+        ];
     }
 }

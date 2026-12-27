@@ -1,9 +1,9 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { useRoute } from 'vue-router';
+import { RouterLink, useRoute } from 'vue-router';
 import BrandIcon from '../../components/BrandIcon.vue';
 import InquiryForm from '../../components/InquiryForm.vue';
-import { lang, siteStore } from '../../store/siteStore';
+import { getReviewTourLink, lang, siteStore } from '../../store/siteStore';
 import { UI_COPY } from '../../data/uiCopy';
 import { trackEvent } from '../../utils/tracking';
 
@@ -80,19 +80,25 @@ const legalDoc = computed(() => {
         <p class="ma-detail-prose" style="margin: 0">„{{ rev.quote[lang] }}“</p>
         <div class="ma-rev-foot" style="margin-top: 6px">
           <span class="ma-rev-av">{{ rev.author.charAt(0) }}</span>
-          <div>
+          <div style="flex: 1; min-width: 0">
             <div class="ma-rev-name">{{ rev.author }}</div>
             <div class="ma-rev-loc">{{ rev.origin[lang] }}</div>
           </div>
+          <RouterLink :to="getReviewTourLink(rev)" class="review-card-cta">
+            {{ lang === 'de' ? 'Tour →' : lang === 'fr' ? 'Voir →' : 'View →' }}
+          </RouterLink>
         </div>
       </article>
 
       <div class="ma-pdf-row">
+        <a :href="siteStore.reviewProfiles.tripadvisor.writeUrl" target="_blank" rel="noopener noreferrer" class="ma-pdf-chip">
+          TripAdvisor ↗
+        </a>
         <a :href="siteStore.reviewProfiles.facebook.writeUrl" target="_blank" rel="noopener noreferrer" class="ma-pdf-chip">
-          {{ lang === 'de' ? 'Facebook bewerten ↗' : lang === 'fr' ? 'Noter sur Facebook ↗' : 'Review on Facebook ↗' }}
+          Facebook ↗
         </a>
         <a :href="siteStore.reviewProfiles.google.writeUrl" target="_blank" rel="noopener noreferrer" class="ma-pdf-chip">
-          {{ lang === 'de' ? 'Google bewerten ↗' : lang === 'fr' ? 'Noter sur Google ↗' : 'Review on Google ↗' }}
+          Google ↗
         </a>
       </div>
     </template>

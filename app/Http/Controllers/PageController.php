@@ -219,6 +219,7 @@ class PageController extends Controller
             'priceRange' => '€15 - €1750',
             'sameAs' => [
                 'https://www.facebook.com/WowTourAegypten/reviews/',
+                'https://www.tripadvisor.de/Attraction_Review-g297549-d25043977-Reviews-Wow_Tour-Hurghada_Red_Sea_and_Sinai.html',
                 'https://www.instagram.com/wow_tour_aegypten/',
                 'https://www.tiktok.com/@wowtoureg',
                 'https://g.co/kgs/gTukmx',
