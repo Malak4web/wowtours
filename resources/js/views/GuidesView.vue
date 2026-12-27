@@ -45,13 +45,22 @@ const openFaq = ref('faq-shopping');
             loading="lazy" decoding="async"
           />
           <div class="guide-article-body">
-            <h2 style="font-size: 1.6rem">{{ guide.title[lang] }}</h2>
+            <h2 style="font-size: 1.6rem">
+              <RouterLink :to="`/tipps/${guide.slug}`" style="color: inherit; text-decoration: none">
+                {{ guide.title[lang] }}
+              </RouterLink>
+            </h2>
             <p style="color: var(--ink-muted)">{{ guide.summary[lang] }}</p>
             <div v-for="(sec, i) in guide.sections[lang]" :key="i" style="display: grid; gap: 4px">
               <h3 style="font-size: 1.1rem; color: var(--nile-green)">{{ sec.heading }}</h3>
               <p style="color: var(--ink-secondary); font-size: 0.96rem; line-height: 1.6">
                 {{ sec.body }}
               </p>
+            </div>
+            <div style="margin-top: 8px">
+              <RouterLink :to="`/tipps/${guide.slug}`" class="btn btn-outline" style="font-size: 0.9rem">
+                {{ lang === 'de' ? 'Vollständigen Ratgeber öffnen →' : lang === 'fr' ? 'Lire le guide complet →' : 'Read full guide →' }}
+              </RouterLink>
             </div>
           </div>
         </article>

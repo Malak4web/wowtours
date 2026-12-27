@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\SiteDataController;
 use App\Models\Destination;
 use App\Models\Faq;
 use App\Models\Guide;
@@ -14,19 +15,45 @@ use Illuminate\View\View;
 
 class PageController extends Controller
 {
+    private const LOCAL_SEO_TOUR_SLUGS = [
+        'privater-ausflug-kairo',
+        'tagesausflug-kairo-flugzeug',
+        'privater-ausflug-luxor',
+        'paradise-insel-schnorchel-tour',
+        'quad-tour-vormittag-nachmittag',
+    ];
+
     public function show(Request $request): Response|View
     {
-        $path = trim($request->path(), '/');
-        $lang = in_array($request->query('lang'), ['de', 'en', 'fr'], true) ? $request->query('lang') : 'de';
+        $rawPath = trim($request->path(), '/');
+        $lang = 'de';
+        $path = $rawPath;
+
+        if ($rawPath === 'en' || str_starts_with($rawPath, 'en/')) {
+            $lang = 'en';
+            $path = ltrim(substr($rawPath, 2), '/');
+        } elseif ($rawPath === 'fr' || str_starts_with($rawPath, 'fr/')) {
+            $lang = 'fr';
+            $path = ltrim(substr($rawPath, 2), '/');
+        } elseif (in_array($request->query('lang'), ['de', 'en', 'fr'], true)) {
+            $lang = $request->query('lang');
+        }
+
         $baseUrl = rtrim(config('app.url', 'https://wowtoureg.com'), '/');
-        $cleanUrl = $path === '' ? $baseUrl.'/' : $baseUrl.'/'.$path;
-        $canonical = $lang === 'de' ? $cleanUrl : $cleanUrl.'?lang='.$lang;
+        $deUrl = $path === '' ? $baseUrl.'/' : $baseUrl.'/'.$path;
+        $enUrl = $path === '' ? $baseUrl.'/en' : $baseUrl.'/en/'.$path;
+        $frUrl = $path === '' ? $baseUrl.'/fr' : $baseUrl.'/fr/'.$path;
+        $canonical = match ($lang) {
+            'en' => $enUrl,
+            'fr' => $frUrl,
+            default => $deUrl,
+        };
 
         $hreflangs = [
-            'de' => $cleanUrl,
-            'en' => $cleanUrl.'?lang=en',
-            'fr' => $cleanUrl.'?lang=fr',
-            'x-default' => $cleanUrl,
+            'de' => $deUrl,
+            'en' => $enUrl,
+            'fr' => $frUrl,
+            'x-default' => $deUrl,
         ];
 
         $defaultImagePath = '/assets/images/w/WowTour-01-hero-desert-sunrise.webp';
@@ -134,9 +161,48 @@ class PageController extends Controller
             $schemas[] = $this->destinationListSchema($baseUrl, $lang);
             $ssrHtml = $this->renderRegionsSsr($lang);
         } elseif (str_starts_with($path, 'regionen/')) {
-            $slug = substr($path, strlen('regionen/'));
-            $dest = Destination::query()->where('slug', $slug)->where('is_active', true)->first();
-            if (! $dest) {
+            $segments = explode('/', substr($path, strlen('regionen/')));
+            $regionSlug = $segments[0] ?? '';
+            $tourSlug = $segments[1] ?? null;
+            $dest = Destination::query()->where('slug', $regionSlug)->where('is_active', true)->first();
+
+            if ($tourSlug !== null && count($segments) === 2) {
+                $tour = Tour::query()->where('slug', $tourSlug)->where('is_active', true)->first();
+                if (! $dest || ! $tour) {
+                    $status = 404;
+                    $seo['robots'] = 'noindex, follow';
+                    $seo['title'] = '404 — Ausflug oder Region nicht gefunden | Wow Tour';
+                    $ssrHtml = '<main><h1>404 — Seite nicht gefunden</h1><p><a href="/ausfluege">Alle 38 Ausflüge ansehen</a></p></main>';
+                } else {
+                    $regionName = $dest->name[$lang] ?? $dest->name['de'];
+                    $tourTitle = $tour->title[$lang] ?? $tour->title['de'];
+                    $imagePath = $this->toLightImagePath($tour->image);
+                    $seo['title'] = match ($lang) {
+                        'en' => sprintf('%s from %s (from €%d) | Wow Tour', $tourTitle, $regionName, $tour->price_eur),
+                        'fr' => sprintf('%s depuis %s (dès %d €) | Wow Tour', $tourTitle, $regionName, $tour->price_eur),
+                        default => sprintf('%s ab %s (ab €%d) | Wow Tour', $tourTitle, $regionName, $tour->price_eur),
+                    };
+                    $seo['description'] = match ($lang) {
+                        'en' => sprintf('Direct hotel pick-up in %s for %s from €%d. Private vehicle, licensed guide, guaranteed zero shopping stops, cash payment on pick-up.', $regionName, $tourTitle, $tour->price_eur),
+                        'fr' => sprintf('Prise en charge directe à %s pour %s dès %d €. Véhicule privé, guide agréé, zéro arrêt shopping, paiement sur place.', $regionName, $tourTitle, $tour->price_eur),
+                        default => sprintf('Direkte Hotelabholung in %s: %s ab €%d. Privates Fahrzeug, deutschsprachiger Guide, garantiert ohne Verkaufsstopps, Barzahlung bei Abholung.', $regionName, $tourTitle, $tour->price_eur),
+                    };
+                    $seo['image'] = $baseUrl.$imagePath;
+                    $seo['imageAlt'] = $tourTitle.' — '.$regionName;
+                    $seo['preloadImage'] = $imagePath;
+                    $seo['type'] = 'product';
+                    $schemas[] = $this->webPageSchema($canonical, $seo['title'], $seo['description'], $lang, $baseUrl, 'ItemPage');
+                    $schemas[] = $this->tourSchema($tour, $baseUrl, $canonical, $lang);
+                    $schemas[] = $this->tourFaqSchema($tour, $lang);
+                    $schemas[] = $this->breadcrumbSchema([
+                        ['name' => 'Home', 'url' => $baseUrl.'/'],
+                        ['name' => match ($lang) { 'en' => 'Regions', 'fr' => 'Régions', default => 'Regionen' }, 'url' => $baseUrl.'/regionen'],
+                        ['name' => $regionName, 'url' => $baseUrl.'/regionen/'.$dest->slug],
+                        ['name' => $tourTitle, 'url' => $canonical],
+                    ]);
+                    $ssrHtml = $this->renderLocalTourSsr($dest, $tour, $lang);
+                }
+            } elseif (! $dest || count($segments) > 1) {
                 $status = 404;
                 $seo['robots'] = 'noindex, follow';
                 $seo['title'] = '404 — Region nicht gefunden | Wow Tour';
@@ -218,6 +284,44 @@ class PageController extends Controller
                 ['name' => match ($lang) { 'en' => 'Guides & FAQ', 'fr' => 'Conseils & FAQ', default => 'Tipps & FAQ' }, 'url' => $canonical],
             ]);
             $ssrHtml = $this->renderGuidesSsr($lang);
+        } elseif (str_starts_with($path, 'tipps/')) {
+            $slug = substr($path, strlen('tipps/'));
+            $guide = collect(SiteDataController::allGuides())
+                ->first(fn (array $g) => ($g['type'] ?? '') === 'tip' && ($g['slug'] ?? '') === $slug);
+            if (! $guide) {
+                $status = 404;
+                $seo['robots'] = 'noindex, follow';
+                $seo['title'] = '404 — Ratgeber nicht gefunden | Wow Tour';
+                $ssrHtml = '<main><h1>404 — Ratgeber nicht gefunden</h1><p><a href="/tipps">Alle Ägypten-Tipps ansehen</a></p></main>';
+            } else {
+                $gTitle = $guide['title'][$lang] ?? $guide['title']['de'] ?? $slug;
+                $gSummary = $guide['summary'][$lang] ?? $guide['summary']['de'] ?? '';
+                $imagePath = $this->toLightImagePath($guide['image'] ?? null);
+                $seo['title'] = $gTitle.' | Wow Tour';
+                $seo['description'] = mb_substr($gSummary, 0, 158);
+                $seo['image'] = $baseUrl.$imagePath;
+                $seo['imageAlt'] = $gTitle;
+                $seo['preloadImage'] = $imagePath;
+                $seo['type'] = 'article';
+                $schemas[] = $this->webPageSchema($canonical, $seo['title'], $seo['description'], $lang, $baseUrl, 'Article');
+                $schemas[] = [
+                    '@context' => 'https://schema.org',
+                    '@type' => 'Article',
+                    'headline' => $gTitle,
+                    'description' => $gSummary,
+                    'image' => $baseUrl.$imagePath,
+                    'url' => $canonical,
+                    'inLanguage' => $lang,
+                    'author' => ['@id' => $baseUrl.'/#founder'],
+                    'publisher' => ['@id' => $baseUrl.'/#organization'],
+                ];
+                $schemas[] = $this->breadcrumbSchema([
+                    ['name' => 'Home', 'url' => $baseUrl.'/'],
+                    ['name' => match ($lang) { 'en' => 'Guides & FAQ', 'fr' => 'Conseils & FAQ', default => 'Tipps & FAQ' }, 'url' => $baseUrl.'/tipps'],
+                    ['name' => $gTitle, 'url' => $canonical],
+                ]);
+                $ssrHtml = $this->renderGuideDetailSsr($guide, $lang);
+            }
         } elseif ($path === 'gaestebuch') {
             $seo['title'] = match ($lang) {
                 'en' => 'Guestbook & 646+ Verified Reviews (5.0 ★ Google) | Wow Tour',
@@ -301,6 +405,7 @@ class PageController extends Controller
             'hreflangs' => $hreflangs,
             'schemas' => $schemas,
             'ssrHtml' => $ssrHtml,
+            'initialSiteData' => SiteDataController::buildPayload(),
             'googleTagId' => config('services.google.tag_id'),
             'googleSiteVerification' => config('services.google.site_verification'),
         ], $status);
@@ -325,7 +430,8 @@ class PageController extends Controller
             ['loc' => $baseUrl.'/datenschutz', 'priority' => '0.3', 'changefreq' => 'yearly'],
         ];
 
-        foreach (Tour::query()->where('is_active', true)->orderBy('sort_order')->get(['slug', 'title', 'image', 'updated_at']) as $tour) {
+        $activeTours = Tour::query()->where('is_active', true)->orderBy('sort_order')->get(['slug', 'title', 'image', 'updated_at']);
+        foreach ($activeTours as $tour) {
             $urls[] = [
                 'loc' => $baseUrl.'/ausfluege/'.$tour->slug,
                 'priority' => '0.9',
@@ -336,7 +442,8 @@ class PageController extends Controller
             ];
         }
 
-        foreach (Destination::query()->where('is_active', true)->orderBy('sort_order')->get(['slug', 'name', 'image', 'updated_at']) as $dest) {
+        $activeDestinations = Destination::query()->where('is_active', true)->orderBy('sort_order')->get(['slug', 'name', 'image', 'updated_at']);
+        foreach ($activeDestinations as $dest) {
             $urls[] = [
                 'loc' => $baseUrl.'/regionen/'.$dest->slug,
                 'priority' => '0.85',
@@ -347,15 +454,52 @@ class PageController extends Controller
             ];
         }
 
+        // Standalone Evergreen & Egypt Travel Guides (/tipps/{slug})
+        foreach (SiteDataController::allGuides() as $guide) {
+            if (($guide['type'] ?? '') !== 'tip') {
+                continue;
+            }
+            $urls[] = [
+                'loc' => $baseUrl.'/tipps/'.$guide['slug'],
+                'priority' => '0.85',
+                'changefreq' => 'monthly',
+                'lastmod' => $today,
+                'image' => ! empty($guide['image']) ? $baseUrl.$this->toLightImagePath($guide['image']) : null,
+                'imageTitle' => $guide['title']['de'] ?? $guide['slug'],
+            ];
+        }
+
+        // Programmatic Local SEO Pages: 8 Red Sea Regions x Top 5 Flagship Excursions
+        $localTours = $activeTours->whereIn('slug', self::LOCAL_SEO_TOUR_SLUGS);
+        foreach ($activeDestinations as $dest) {
+            if ($dest->slug === 'kairo') {
+                continue;
+            }
+            foreach ($localTours as $tour) {
+                $urls[] = [
+                    'loc' => $baseUrl.'/regionen/'.$dest->slug.'/'.$tour->slug,
+                    'priority' => '0.8',
+                    'changefreq' => 'monthly',
+                    'lastmod' => optional($tour->updated_at)->toDateString() ?? $today,
+                    'image' => $baseUrl.$this->toLightImagePath($tour->image),
+                    'imageTitle' => ($tour->title['de'] ?? $tour->slug).' ab '.($dest->name['de'] ?? $dest->slug),
+                ];
+            }
+        }
+
         $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n";
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'."\n";
         foreach ($urls as $u) {
             $loc = $u['loc'];
+            $relPath = ltrim(substr($loc, strlen($baseUrl)), '/');
+            $enLoc = $relPath === '' ? $baseUrl.'/en' : $baseUrl.'/en/'.$relPath;
+            $frLoc = $relPath === '' ? $baseUrl.'/fr' : $baseUrl.'/fr/'.$relPath;
+
             $xml .= "  <url>\n";
             $xml .= '    <loc>'.e($loc)."</loc>\n";
             $xml .= '    <xhtml:link rel="alternate" hreflang="de" href="'.e($loc)."\" />\n";
-            $xml .= '    <xhtml:link rel="alternate" hreflang="en" href="'.e($loc.'?lang=en')."\" />\n";
-            $xml .= '    <xhtml:link rel="alternate" hreflang="fr" href="'.e($loc.'?lang=fr')."\" />\n";
+            $xml .= '    <xhtml:link rel="alternate" hreflang="en" href="'.e($enLoc)."\" />\n";
+            $xml .= '    <xhtml:link rel="alternate" hreflang="fr" href="'.e($frLoc)."\" />\n";
             $xml .= '    <xhtml:link rel="alternate" hreflang="x-default" href="'.e($loc)."\" />\n";
             $xml .= '    <lastmod>'.($u['lastmod'] ?? $today)."</lastmod>\n";
             $xml .= '    <changefreq>'.$u['changefreq']."</changefreq>\n";
@@ -440,11 +584,14 @@ class PageController extends Controller
         }
 
         $lines[] = '';
-        $lines[] = '## Practical Egypt Travel Guides & Tips ('.$baseUrl.'/tipps)';
-        foreach ($guides as $guide) {
-            $gTitle = $guide->title['en'] ?? $guide->title['de'] ?? '';
-            $gSummary = $guide->summary['en'] ?? $guide->summary['de'] ?? '';
-            $lines[] = sprintf('- **%s**: %s', $gTitle, $gSummary);
+        $lines[] = '## Practical Egypt Travel Guides & Comparisons ('.$baseUrl.'/tipps)';
+        foreach (SiteDataController::allGuides() as $guide) {
+            if (($guide['type'] ?? '') !== 'tip') {
+                continue;
+            }
+            $gTitle = $guide['title']['en'] ?? $guide['title']['de'] ?? '';
+            $gSummary = $guide['summary']['en'] ?? $guide['summary']['de'] ?? '';
+            $lines[] = sprintf('- **%s** (%s/tipps/%s): %s', $gTitle, $baseUrl, $guide['slug'], $gSummary);
         }
 
         $lines[] = '';
@@ -539,6 +686,15 @@ class PageController extends Controller
             ],
             'image' => $baseUrl.'/assets/images/w/WowTour-01-hero-desert-sunrise.webp',
             'slogan' => 'We do with love',
+            'founder' => [
+                '@type' => 'Person',
+                '@id' => $baseUrl.'/#founder',
+                'name' => 'Ahmed (Wow Tour Hurghada)',
+                'jobTitle' => 'Founder & Licensed Red Sea Excursion Director',
+                'image' => $baseUrl.'/assets/images/w/WowTour-ahmed-pro.webp',
+                'knowsLanguage' => ['de', 'en', 'fr', 'ar'],
+                'worksFor' => ['@id' => $baseUrl.'/#organization'],
+            ],
             'description' => 'Private und Kleingruppen-Ausflüge sowie Flughafentransfers ab Hurghada, El Gouna, Makadi Bay, Sahl Hasheesh, Soma Bay, Safaga, El Quseir und Marsa Alam mit deutsch-, englisch- und französischsprachigen Guides — garantiert ohne Verkaufsstopps.',
             'telephone' => ['+20 102 238 8594', '+49 176 87338564', '+20 109 921 1918'],
             'email' => 'kontakt@wow-tour.de',
@@ -1078,6 +1234,30 @@ class PageController extends Controller
         $html = $reviews->map(fn (Review $r) => '<article><h3>'.e($r->author).' ('.(int) $r->rating.'/5 ★)</h3><p>'.e($r->quote[$lang] ?? $r->quote['de']).'</p></article>')->implode('');
 
         return '<main><h1>Gästebuch &amp; 646+ Bewertungen — Wow Tour Hurghada</h1><p>5,0 ★ auf Google (171 Bewertungen) · 100 % Empfehlung auf Facebook (407) · 4,9 ★ auf TripAdvisor (68).</p>'.$html.'</main>';
+    }
+
+    private function renderGuideDetailSsr(array $guide, string $lang): string
+    {
+        $title = $guide['title'][$lang] ?? $guide['title']['de'] ?? '';
+        $summary = $guide['summary'][$lang] ?? $guide['summary']['de'] ?? '';
+        $sections = collect($guide['sections'][$lang] ?? $guide['sections']['de'] ?? [])
+            ->map(fn (array $s) => '<section><h2>'.e($s['heading'] ?? '').'</h2><p>'.e($s['body'] ?? '').'</p></section>')
+            ->implode('');
+
+        return '<main><article><h1>'.e($title).'</h1><p><strong>'.e($summary).'</strong></p>'.$sections.'<p><a href="/tipps">Alle Ägypten-Tipps</a> · <a href="/ausfluege">Alle 38 Ausflüge</a> · <a href="/flughafentransfer">Flughafentransfer ab €15</a></p></article></main>';
+    }
+
+    private function renderLocalTourSsr(Destination $dest, Tour $tour, string $lang): string
+    {
+        $regionName = $dest->name[$lang] ?? $dest->name['de'];
+        $tourTitle = $tour->title[$lang] ?? $tour->title['de'];
+        $summary = $tour->summary[$lang] ?? $tour->summary['de'];
+        $inclusions = collect($tour->inclusions[$lang] ?? $tour->inclusions['de'] ?? [])
+            ->map(fn ($i) => '<li>'.e($i).'</li>')->implode('');
+        $itinerary = collect($tour->itinerary[$lang] ?? $tour->itinerary['de'] ?? [])
+            ->map(fn ($s) => '<li>'.e($s).'</li>')->implode('');
+
+        return '<main><article><h1>'.e($tourTitle).' ab '.e($regionName).'</h1><p><strong>ab €'.$tour->price_eur.'</strong> · Direkte Hotelabholung in '.e($regionName).' · Garantiert ohne Verkaufsstopps · Barzahlung bei Abholung.</p><p>'.e($summary).'</p><h2>Inklusive</h2><ul>'.$inclusions.'</ul><h2>Ablauf ab '.e($regionName).'</h2><ol>'.$itinerary.'</ol><p><a href="/regionen/'.e($dest->slug).'">Alle Ausflüge ab '.e($regionName).'</a> · <a href="/ausfluege/'.e($tour->slug).'">Hauptseite '.e($tourTitle).'</a></p></article></main>';
     }
 
     private function renderAboutSsr(string $lang): string

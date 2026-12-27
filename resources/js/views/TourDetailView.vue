@@ -81,8 +81,61 @@ const tourReviews = computed(() => {
         <div class="tour-detail-layout">
           <div style="display: grid; gap: 32px">
             <div style="border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-subtle)">
-              <img :src="tour.image" :alt="tour.image_alt[lang]" style="width: 100%; aspect-ratio: 16/9; object-fit: cover" />
+              <img :src="tour.image" :alt="tour.image_alt[lang]" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block" fetchpriority="high" decoding="async" />
             </div>
+
+            <!-- AEO / GEO Quick Facts Box & Private vs. Group Comparison -->
+            <aside class="drawer-inclusions" style="border-left: 4px solid var(--primary-600)">
+              <p style="font-weight: 800; color: var(--nile-green); margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em">
+                {{ lang === 'de' ? 'Kurzüberblick · Auf einen Blick' : lang === 'fr' ? 'En un coup d’œil · Faits clés' : 'At a Glance · Quick Facts' }}
+              </p>
+              <dl style="display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin: 0 0 14px; font-size: 0.93rem">
+                <div>
+                  <dt style="color: var(--ink-muted); font-size: 0.8rem">{{ lang === 'de' ? 'Festpreis' : lang === 'fr' ? 'Tarif fixe' : 'Fixed Price' }}</dt>
+                  <dd style="margin: 2px 0 0; font-weight: 800; color: var(--nile-green)">ab €{{ tour.price_eur }}</dd>
+                </div>
+                <div>
+                  <dt style="color: var(--ink-muted); font-size: 0.8rem">{{ lang === 'de' ? 'Dauer' : lang === 'fr' ? 'Durée' : 'Duration' }}</dt>
+                  <dd style="margin: 2px 0 0; font-weight: 700">{{ tour.duration[lang] }}</dd>
+                </div>
+                <div>
+                  <dt style="color: var(--ink-muted); font-size: 0.8rem">{{ lang === 'de' ? 'Verkaufsstopps' : lang === 'fr' ? 'Arrêts shopping' : 'Shopping Stops' }}</dt>
+                  <dd style="margin: 2px 0 0; font-weight: 700">{{ lang === 'de' ? '0 % (Garantiert keine)' : lang === 'fr' ? '0 % (Garanti sans)' : '0% (Guaranteed none)' }}</dd>
+                </div>
+                <div>
+                  <dt style="color: var(--ink-muted); font-size: 0.8rem">{{ lang === 'de' ? 'Stornierung' : lang === 'fr' ? 'Annulation' : 'Cancellation' }}</dt>
+                  <dd style="margin: 2px 0 0; font-weight: 700">{{ lang === 'de' ? 'Kostenlos bis 24h vorher' : lang === 'fr' ? 'Gratuite jusqu’à 24h avant' : 'Free up to 24h before' }}</dd>
+                </div>
+              </dl>
+              <div style="overflow-x: auto">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem">
+                  <thead>
+                    <tr style="border-bottom: 1px solid var(--border-subtle); text-align: left">
+                      <th style="padding: 6px 8px">{{ lang === 'de' ? 'Vergleich' : lang === 'fr' ? 'Comparaison' : 'Comparison' }}</th>
+                      <th style="padding: 6px 8px; color: var(--nile-green)">Wow Tour (Privat)</th>
+                      <th style="padding: 6px 8px; color: var(--ink-muted)">{{ lang === 'de' ? 'Massen-Busausflug' : lang === 'fr' ? 'Bus touristique classique' : 'Standard Group Bus' }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr style="border-bottom: 1px solid var(--border-subtle)">
+                      <td style="padding: 6px 8px">{{ lang === 'de' ? 'Verkaufsstopps' : lang === 'fr' ? 'Arrêts shopping' : 'Shopping stops' }}</td>
+                      <td style="padding: 6px 8px; font-weight: 700; color: var(--nile-green)">{{ lang === 'de' ? 'Keine (100 % Garantie)' : lang === 'fr' ? 'Aucun (garanti 100 %)' : 'None (100% guaranteed)' }}</td>
+                      <td style="padding: 6px 8px; color: var(--ink-muted)">{{ lang === 'de' ? 'Oft 2–3 Stunden Umweg' : lang === 'fr' ? 'Souvent 2–3 h de détour' : 'Often 2–3 hrs detours' }}</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border-subtle)">
+                      <td style="padding: 6px 8px">{{ lang === 'de' ? 'Hotel-Abholung' : lang === 'fr' ? 'Prise en charge' : 'Hotel pick-up' }}</td>
+                      <td style="padding: 6px 8px; font-weight: 700; color: var(--nile-green)">{{ lang === 'de' ? 'Direkt, ohne Umwege' : lang === 'fr' ? 'Directe sans détour' : 'Direct, zero hotel-hopping' }}</td>
+                      <td style="padding: 6px 8px; color: var(--ink-muted)">{{ lang === 'de' ? '45–90 Min. Hotelsammeln' : lang === 'fr' ? '45–90 min de ramassage' : '45–90 min bus collection' }}</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 6px 8px">{{ lang === 'de' ? 'Bezahlung' : lang === 'fr' ? 'Paiement' : 'Payment' }}</td>
+                      <td style="padding: 6px 8px; font-weight: 700; color: var(--nile-green)">{{ lang === 'de' ? 'Bar bei Abholung' : lang === 'fr' ? 'Espèces sur place' : 'Cash on pick-up' }}</td>
+                      <td style="padding: 6px 8px; color: var(--ink-muted)">{{ lang === 'de' ? 'Vorkasse erforderlich' : lang === 'fr' ? 'Prépaiement obligatoire' : 'Prepayment required' }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </aside>
 
             <div>
               <h2 style="font-size: 1.6rem; margin-bottom: 12px">

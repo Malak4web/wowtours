@@ -219,9 +219,12 @@ export function syncRouteSeo(route, langCode, siteStore) {
       ? window.location.origin
       : DEFAULT_BASE_URL;
 
-  const cleanPath = route.path === '/' ? '/' : route.path.replace(/\/+$/, '');
-  const cleanUrl = `${origin}${cleanPath}`;
-  const canonical = code === 'de' ? cleanUrl : `${cleanUrl}?lang=${code}`;
+  const rawPath = route.path === '/' ? '/' : route.path.replace(/\/+$/, '');
+  const strippedPath = rawPath.replace(/^\/(en|fr)(?=\/|$)/, '') || '/';
+  const deUrl = strippedPath === '/' ? `${origin}/` : `${origin}${strippedPath}`;
+  const enUrl = strippedPath === '/' ? `${origin}/en` : `${origin}/en${strippedPath}`;
+  const frUrl = strippedPath === '/' ? `${origin}/fr` : `${origin}/fr${strippedPath}`;
+  const canonical = code === 'en' ? enUrl : code === 'fr' ? frUrl : deUrl;
 
   let title = '';
   let description = '';
@@ -230,7 +233,6 @@ export function syncRouteSeo(route, langCode, siteStore) {
   if (route.name === 'tour-detail' && route.params.slug) {
     const tour = (siteStore.tours || []).find((t) => t.slug === route.params.slug);
     if (!tour) {
-      // Preserve server-rendered title/meta until siteStore loads
       return;
     }
     const tourTitle = tour.title?.[code] || tour.title?.de || '';
@@ -244,6 +246,41 @@ export function syncRouteSeo(route, langCode, siteStore) {
     description = tourSummary.slice(0, 158);
     if (tour.image) {
       image = tour.image.startsWith('http') ? tour.image : `${origin}${tour.image}`;
+    }
+  } else if (route.name === 'local-tour' && route.params.regionSlug && route.params.tourSlug) {
+    const region = (siteStore.destinations || []).find((d) => d.slug === route.params.regionSlug);
+    const tour = (siteStore.tours || []).find((t) => t.slug === route.params.tourSlug);
+    if (!region || !tour) {
+      return;
+    }
+    const regionName = region.name?.[code] || region.name?.de || '';
+    const tourTitle = tour.title?.[code] || tour.title?.de || '';
+    title =
+      code === 'en'
+        ? `${tourTitle} from ${regionName} (from €${tour.price_eur}) | Wow Tour`
+        : code === 'fr'
+          ? `${tourTitle} depuis ${regionName} (dès ${tour.price_eur} €) | Wow Tour`
+          : `${tourTitle} ab ${regionName} (ab €${tour.price_eur}) | Wow Tour`;
+    description =
+      code === 'en'
+        ? `Direct hotel pick-up in ${regionName} for ${tourTitle} from €${tour.price_eur}. Private vehicle, licensed guide, zero shopping stops, cash on pick-up.`
+        : code === 'fr'
+          ? `Prise en charge directe à ${regionName} pour ${tourTitle} dès ${tour.price_eur} €. Véhicule privé, guide agréé, zéro arrêt shopping.`
+          : `Direkte Hotelabholung in ${regionName}: ${tourTitle} ab €${tour.price_eur}. Privates Fahrzeug, deutschsprachiger Guide, garantiert ohne Verkaufsstopps.`;
+    if (tour.image) {
+      image = tour.image.startsWith('http') ? tour.image : `${origin}${tour.image}`;
+    }
+  } else if (route.name === 'guide-detail' && route.params.slug) {
+    const guide = (siteStore.guides || []).find((g) => g.slug === route.params.slug);
+    if (!guide) {
+      return;
+    }
+    const guideTitle = guide.title?.[code] || guide.title?.de || '';
+    const guideSummary = guide.summary?.[code] || guide.summary?.de || '';
+    title = `${guideTitle} | Wow Tour`;
+    description = guideSummary.slice(0, 158);
+    if (guide.image) {
+      image = guide.image.startsWith('http') ? guide.image : `${origin}${guide.image}`;
     }
   } else if (route.name === 'destination-detail' && route.params.slug) {
     const dest = (siteStore.destinations || []).find((d) => d.slug === route.params.slug);
@@ -281,8 +318,8 @@ export function syncRouteSeo(route, langCode, siteStore) {
   setMeta('meta[name="twitter:image"]', 'content', image);
 
   setLink('link[rel="canonical"]', canonical);
-  setLink('link[rel="alternate"][hreflang="de"]', cleanUrl);
-  setLink('link[rel="alternate"][hreflang="en"]', `${cleanUrl}?lang=en`);
-  setLink('link[rel="alternate"][hreflang="fr"]', `${cleanUrl}?lang=fr`);
-  setLink('link[rel="alternate"][hreflang="x-default"]', cleanUrl);
+  setLink('link[rel="alternate"][hreflang="de"]', deUrl);
+  setLink('link[rel="alternate"][hreflang="en"]', enUrl);
+  setLink('link[rel="alternate"][hreflang="fr"]', frUrl);
+  setLink('link[rel="alternate"][hreflang="x-default"]', deUrl);
 }

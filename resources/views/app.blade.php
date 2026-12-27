@@ -101,6 +101,10 @@
       }
     </style>
 
+    @if(!empty($initialSiteData))
+    <script>window.__INITIAL_SITE_DATA__ = {!! json_encode($initialSiteData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!};</script>
+    @endif
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
   </head>
   <body>

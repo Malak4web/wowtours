@@ -1,7 +1,15 @@
 import { reactive, ref } from 'vue';
 
-const urlLang = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('lang') : null;
-export const lang = ref(['de', 'en', 'fr'].includes(urlLang) ? urlLang : 'de');
+function detectInitialLang() {
+  if (typeof window === 'undefined') return 'de';
+  const path = window.location.pathname || '';
+  if (path === '/en' || path.startsWith('/en/')) return 'en';
+  if (path === '/fr' || path.startsWith('/fr/')) return 'fr';
+  const urlLang = new URLSearchParams(window.location.search).get('lang');
+  return ['de', 'en', 'fr'].includes(urlLang) ? urlLang : 'de';
+}
+
+export const lang = ref(detectInitialLang());
 
 export const siteStore = reactive({
   loaded: false,
@@ -60,6 +68,26 @@ const withLightImage = (item) => ({
   image: item.image?.replace(/^\/assets\/images\/(WowTour-(?:0\d|1[0-2])-[\w-]+)\.jpg$/, '/assets/images/w/$1.webp'),
 });
 
+function hydrateFromPayload(data) {
+  if (!data) return false;
+  if (data.contact) siteStore.contact = data.contact;
+  if (data.reviewProfiles) siteStore.reviewProfiles = data.reviewProfiles;
+  siteStore.pickupRegions = data.pickupRegions || [];
+  siteStore.tours = (data.tours || []).map(withLightImage);
+  siteStore.destinations = (data.destinations || []).map(withLightImage);
+  siteStore.transfers = data.transfers || [];
+  siteStore.reviews = data.reviews || [];
+  siteStore.faqs = data.faqs || [];
+  siteStore.guides = (data.guides || []).map(withLightImage);
+  siteStore.loaded = true;
+  return true;
+}
+
+// Instant LCP hydration from inline server payload (0ms API wait)
+if (typeof window !== 'undefined' && window.__INITIAL_SITE_DATA__) {
+  hydrateFromPayload(window.__INITIAL_SITE_DATA__);
+}
+
 export async function loadSiteData() {
   if (siteStore.loaded || siteStore.loading) return;
   siteStore.loading = true;
@@ -67,16 +95,7 @@ export async function loadSiteData() {
     const res = await fetch('/api/site-data');
     if (res.ok) {
       const data = await res.json();
-      siteStore.contact = data.contact;
-      if (data.reviewProfiles) siteStore.reviewProfiles = data.reviewProfiles;
-      siteStore.pickupRegions = data.pickupRegions || [];
-      siteStore.tours = (data.tours || []).map(withLightImage);
-      siteStore.destinations = (data.destinations || []).map(withLightImage);
-      siteStore.transfers = data.transfers || [];
-      siteStore.reviews = data.reviews || [];
-      siteStore.faqs = data.faqs || [];
-      siteStore.guides = (data.guides || []).map(withLightImage);
-      siteStore.loaded = true;
+      hydrateFromPayload(data);
     }
   } finally {
     siteStore.loading = false;
