@@ -37,6 +37,7 @@ return [
 
     'google' => [
         'tag_id' => env('GOOGLE_TAG_ID'),
+        'site_verification' => env('GOOGLE_SITE_VERIFICATION', 'Q3tSUeMmbPGO6G_10STojUp7cprm_uCA2kOCPiwCAGQ'),
         'places_api_key' => env('GOOGLE_PLACES_API_KEY'),
         'place_id' => env('GOOGLE_PLACE_ID'),
     ],

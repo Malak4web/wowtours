@@ -4,6 +4,7 @@ use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/sitemap.xml', [PageController::class, 'sitemap']);
+Route::get('/llms-full.txt', [PageController::class, 'llmsFull']);
 
 // === Legacy wow-tour.de WordPress URLs -> 301 Permanent Redirects (Preserves 100% SEO Equity) ===
 $legacyRedirects = [

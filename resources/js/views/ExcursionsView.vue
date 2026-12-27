@@ -7,7 +7,7 @@ import { UI_COPY } from '../data/uiCopy';
 
 const route = useRoute();
 const category = ref(typeof route.query.cat === 'string' ? route.query.cat : 'all');
-const search = ref('');
+const search = ref(typeof route.query.q === 'string' ? route.query.q : '');
 const sortBy = ref('default');
 
 const categories = ['all', 'cairo', 'luxor', 'sea', 'desert', 'city', 'multiday'];

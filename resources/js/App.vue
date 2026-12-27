@@ -8,6 +8,7 @@ import MobileAppShell from './mobile/MobileAppShell.vue';
 import { lang, loadSiteData, siteStore } from './store/siteStore';
 import { UI_COPY } from './data/uiCopy';
 import { captureAttribution, trackEvent } from './utils/tracking';
+import { syncRouteSeo } from './utils/seo';
 
 const route = useRoute();
 const router = useRouter();
@@ -96,18 +97,13 @@ const setupScrollReveal = () => {
   });
 };
 
-const syncDocumentLang = (code) => {
-  document.documentElement.lang = code;
-  document.documentElement.dir = 'ltr';
-  document.title =
-    code === 'de'
-      ? 'Wow Tour — We do with love | Private Ausflüge ab Hurghada'
-      : code === 'en'
-        ? 'Wow Tour — We do with love | Private Excursions from Hurghada'
-        : 'Wow Tour — We do with love | Excursions privées depuis Hurghada';
-};
-
-watch(lang, syncDocumentLang, { immediate: true });
+watch(
+  [() => route.fullPath, lang, () => siteStore.loaded],
+  () => {
+    syncRouteSeo(route, lang.value, siteStore);
+  },
+  { immediate: true }
+);
 
 onMounted(async () => {
   mq = window.matchMedia('(max-width: 768px)');

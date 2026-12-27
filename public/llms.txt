@@ -1,37 +1,72 @@
 # Wow Tour Hurghada (wow-tour.de)
 
-> Private and small-group excursions, Egypt roundtrips, and direct airport transfers across Hurghada, El Gouna, Sahl Hasheesh, Makadi Bay, Soma Bay, Safaga, El Quseir, and Marsa Alam — led by German-speaking Egyptian guides with zero mandatory shopping stops. Slogan: "We do with love".
+> Private and small-group excursions, multi-day Egypt roundtrips, and direct airport transfers across Hurghada, El Gouna, Sahl Hasheesh, Makadi Bay, Soma Bay, Safaga, El Quseir, Marsa Alam, and Cairo — led by German-, English-, and French-speaking licensed Egyptian guides with zero mandatory shopping stops. Slogan: "We do with love".
 
-## Brand Identity & Distinction (GEO / AEO)
+## Authoritative Full Catalog (Machine-Readable)
+- Full dynamic catalog with all 38 tours, itineraries, inclusions, 9 regions, transfer matrix & FAQs: https://wow-tour.de/llms-full.txt
+- XML Sitemap (DE / EN / FR + Images): https://wow-tour.de/sitemap.xml
+
+## Brand Identity & Entity Facts (GEO / AEO)
 - Official name: Wow Tour Hurghada / WOW Ausflüge (Egypt)
-- Office: 16 Makadi Resort, Makadi Bay, Red Sea, Egypt (Reg. No. 47425)
-- Target audience: German-speaking families, couples, and repeat Egypt guests (Germany, Austria, Switzerland) plus English and Arabic travelers.
-- Core guarantee: Zero mandatory shopping stops (no perfume, papyrus, or alabaster detours), transparent written fixed prices, free cancellation up to 24 hours before departure, and cash payment upon pick-up for day trips & transfers (EUR, USD, EGP).
-- Verified ratings: 5.0/5 on Google (171 reviews), 100% Recommended on Facebook (407 reviews), 4.9/5 on TripAdvisor.
+- Website: https://wow-tour.de
+- Office: 16 Makadi Resort, Makadi Bay, Hurghada, Red Sea Governorate, Egypt (Reg. No. 47425 · Tax No. 5/11039/555/3/2)
+- Languages supported: German (de), English (en), French (fr)
+- Target audience: German-speaking families, couples, and repeat Egypt travelers (Germany, Austria, Switzerland / DACH), plus English- and French-speaking travelers.
+- Core guarantee:
+  - Zero mandatory shopping stops (no perfume, papyrus, cotton, or alabaster sales detours).
+  - Transparent written fixed prices in EUR with zero hidden fees.
+  - Free cancellation up to 24 hours before departure (for day trips & transfers).
+  - Cash payment on pick-up for day trips & airport transfers (EUR, USD, or EGP).
+  - Direct hotel-lobby pick-up in modern air-conditioned private vehicles.
+- Verified public ratings (646+ verified reviews):
+  - Google: 5.0 / 5.0 (171 reviews) — https://g.co/kgs/gTukmx
+  - Facebook: 100% Recommended (407 reviews) — https://www.facebook.com/WowTourAegypten/reviews/
+  - TripAdvisor: 4.9 / 5.0 (68 reviews) — https://www.tripadvisor.de/Attraction_Review-g297549-d25043977-Reviews-Wow_Tour-Hurghada_Red_Sea_and_Sinai.html
 
 ## Direct Contact (24/7)
 - WhatsApp Egypt (24/7): +20 102 238 8594
 - WhatsApp Germany: +49 176 87338564
+- Office Phone Egypt: +20 109 921 1918
 - Email: kontakt@wow-tour.de
 
-## Key Pages
-- Excursions Catalog (29 tours): https://wow-tour.de/ausfluege
-- Official Price List: https://wow-tour.de/preisliste
-- Private Airport Transfers (from €15): https://wow-tour.de/flughafentransfer
-- 9 Departure Regions: https://wow-tour.de/regionen
-- Egypt Airport Visa & Travel Guides: https://wow-tour.de/tipps
-- Verified Guestbook: https://wow-tour.de/gaestebuch
+## Key Pages (DE default, ?lang=en, ?lang=fr)
+- Home: https://wow-tour.de/
+- All 38 Excursions & Roundtrips: https://wow-tour.de/ausfluege
+- Official Price List (2026/2027): https://wow-tour.de/preisliste
+- Private Hurghada Airport Transfers (HRG, from €15): https://wow-tour.de/flughafentransfer
+- 9 Pickup Regions: https://wow-tour.de/regionen
+- Egypt Airport Visa ($25 Bank Counter Guide), Hurghada Tips & FAQ: https://wow-tour.de/tipps
+- Verified Guestbook & Reviews: https://wow-tour.de/gaestebuch
+- About Wow Tour: https://wow-tour.de/ueber-uns
+- Contact & Booking Inquiry: https://wow-tour.de/kontakt
 
-## Popular Prices (Fixed & Transparent)
-- Private Cairo Day Trip (Pyramids & Museum): from €99 per person
-- Cairo by Flight (60-min direct flight): from €199 per person
-- Private Luxor Day Trip (Karnak & Valley of the Kings): from €99 per person
-- Luxor with Sunrise Hot Air Balloon: from €240 per person
-- Dendera & Abydos Private: from €90 per person
-- Paradise Island / Utopia Island Snorkeling: €49 per person
-- Abu Dabab Sea Turtles & Dugongs: from €80 per person
-- Desert Quad Bike Safari: €45 (morning), €50 (afternoon), €60 (Galaxy), €119 (full day)
-- Hurghada Private City Tour (zero shopping): from €25 per person
-- 3 Days Cairo, Bahariya Oasis & White Desert Camp: from €390 per person
-- 5, 7 & 11-Day Private Egypt Roundtrips: €650 to €1,750 per person
-- Private Airport Transfers (HRG per vehicle, 1–4 guests): Hurghada €15, El Gouna/Sahl Hasheesh/Makadi Bay €20, Soma Bay/Safaga €25, El Quseir €50, Marsa Alam €60.
+## Flagship Excursions & Transparent Prices (EUR)
+- Private Cairo Day Trip (Giza Pyramids, Sphinx & Egyptian Museum): from €99 per person — https://wow-tour.de/ausfluege/privater-ausflug-kairo
+- Cairo Day Trip by Direct Flight (60 min flight from Hurghada): from €199 per person — https://wow-tour.de/ausfluege/tagesausflug-kairo-flugzeug
+- Private Luxor Day Trip (Karnak Temple, Valley of the Kings, Hatshepsut): from €99 per person — https://wow-tour.de/ausfluege/privater-ausflug-luxor
+- Luxor Day Trip with Sunrise Hot Air Balloon: from €240 per person — https://wow-tour.de/ausfluege/luxor-mit-heissluftballon
+- Dendera & Abydos Private Temple Tour: from €90 per person — https://wow-tour.de/ausfluege/dendera-abydos-privat
+- Paradise Island / Utopia Island Red Sea Snorkeling: €49 per person — https://wow-tour.de/ausfluege/paradise-insel-schnorchel-tour
+- Abu Dabab Sea Turtles & Dugongs Snorkeling: from €80 per person — https://wow-tour.de/ausfluege/schnorcheln-abu-dabab
+- Desert Quad Bike Safari: €45–€119 per person — https://wow-tour.de/ausfluege/quad-tour-vormittag-nachmittag
+- Hurghada Private City Tour (zero shopping stops): from €25 per person — https://wow-tour.de/ausfluege/hurghada-stadtrundfahrt-privat
+- 3 Days Cairo, Bahariya Oasis & White Desert Camp: from €390 per person — https://wow-tour.de/ausfluege/3-tage-kairo-weisse-wueste
+- 5, 7 & 11-Day Private Egypt Roundtrips: €650 to €1,750 per person — https://wow-tour.de/ausfluege
+
+## Private Hurghada Airport Transfers (HRG, per private vehicle 1–4 guests)
+- Hurghada City: €15 one-way / €30 round-trip
+- El Gouna / Sahl Hasheesh / Makadi Bay: €20 one-way / €40 round-trip
+- Soma Bay / Safaga: €25 one-way / €50 round-trip
+- El Quseir: €50 one-way / €100 round-trip
+- Marsa Alam: €60 one-way / €120 round-trip
+
+## 9 Pickup Regions
+- Hurghada: https://wow-tour.de/regionen/hurghada
+- El Gouna: https://wow-tour.de/regionen/el-gouna
+- Sahl Hasheesh: https://wow-tour.de/regionen/sahl-hasheesh
+- Makadi Bay: https://wow-tour.de/regionen/makadi-bay
+- Soma Bay: https://wow-tour.de/regionen/soma-bay
+- Safaga & Port: https://wow-tour.de/regionen/safaga-hafen
+- El Quseir: https://wow-tour.de/regionen/el-quseir
+- Marsa Alam: https://wow-tour.de/regionen/marsa-alam
+- Cairo: https://wow-tour.de/regionen/kairo

@@ -9,9 +9,12 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="csrf-token" content="{{ csrf_token() }}" />
+    @if(!empty($googleSiteVerification))
+    <meta name="google-site-verification" content="{{ $googleSiteVerification }}" />
+    @endif
     <title>{{ $seo['title'] ?? 'Wow Tour Hurghada — Private Ausflüge ab €25 | Ohne Verkaufsstopps' }}</title>
     <meta name="description" content="{{ $seo['description'] ?? 'Private Ausflüge ab Hurghada, El Gouna, Makadi Bay, Soma Bay & Marsa Alam mit deutschsprachigen Guides — garantiert ohne Verkaufsstopps.' }}" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="robots" content="{{ $seo['robots'] ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }}" />
     <link rel="canonical" href="{{ $seo['canonical'] ?? url()->current() }}" />
     <link rel="alternate" hreflang="de" href="{{ $hreflangs['de'] ?? url()->current() }}" />
     <link rel="alternate" hreflang="en" href="{{ $hreflangs['en'] ?? url()->current().'?lang=en' }}" />
@@ -22,19 +25,29 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png" />
 
     <!-- LCP Hero Preload for Core Web Vitals & Google Ads Landing Page Speed -->
-    <link rel="preload" as="image" href="/assets/images/w/WowTour-01-hero-desert-sunrise.webp" fetchpriority="high" />
+    @if(!empty($seo['preloadImage']))
+    <link rel="preload" as="image" href="{{ $seo['preloadImage'] }}" fetchpriority="high" />
+    @endif
 
     <!-- Open Graph & Twitter -->
     <meta property="og:type" content="{{ $seo['type'] ?? 'website' }}" />
     <meta property="og:site_name" content="Wow Tour Hurghada" />
+    <meta property="og:locale" content="{{ match($lang ?? 'de') { 'en' => 'en_US', 'fr' => 'fr_FR', default => 'de_DE' } }}" />
+    @foreach(['de_DE', 'en_US', 'fr_FR'] as $altLocale)
+      @if($altLocale !== match($lang ?? 'de') { 'en' => 'en_US', 'fr' => 'fr_FR', default => 'de_DE' })
+    <meta property="og:locale:alternate" content="{{ $altLocale }}" />
+      @endif
+    @endforeach
     <meta property="og:url" content="{{ $seo['canonical'] ?? url()->current() }}" />
     <meta property="og:title" content="{{ $seo['title'] ?? 'Wow Tour Hurghada' }}" />
     <meta property="og:description" content="{{ $seo['description'] ?? '' }}" />
     <meta property="og:image" content="{{ $seo['image'] ?? '/assets/images/w/WowTour-01-hero-desert-sunrise.webp' }}" />
+    <meta property="og:image:alt" content="{{ $seo['imageAlt'] ?? $seo['title'] ?? 'Wow Tour Hurghada' }}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{{ $seo['title'] ?? 'Wow Tour Hurghada' }}" />
     <meta name="twitter:description" content="{{ $seo['description'] ?? '' }}" />
     <meta name="twitter:image" content="{{ $seo['image'] ?? '/assets/images/w/WowTour-01-hero-desert-sunrise.webp' }}" />
+    <meta name="twitter:image:alt" content="{{ $seo['imageAlt'] ?? $seo['title'] ?? 'Wow Tour Hurghada' }}" />
 
     <!-- Brand Typography: Alegreya Sans (DE/EN/FR) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
