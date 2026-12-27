@@ -27,21 +27,21 @@ const isSubPage = computed(() => route.name !== 'home');
 const mobileScreenTitle = computed(() => {
   const map = {
     excursions: UI_COPY.nav.excursions[lang.value],
-    'tour-detail': lang.value === 'de' ? 'Ausflug' : lang.value === 'ar' ? 'تفاصيل الرحلة' : 'Excursion',
-    regions: lang.value === 'de' ? 'Regionen' : lang.value === 'ar' ? 'المناطق' : 'Regions',
-    destinations: lang.value === 'de' ? 'Regionen' : lang.value === 'ar' ? 'المناطق' : 'Regions',
-    'region-detail': lang.value === 'de' ? 'Region' : lang.value === 'ar' ? 'المنطقة' : 'Region',
-    'destination-detail': lang.value === 'de' ? 'Region' : lang.value === 'ar' ? 'المنطقة' : 'Region',
-    transfers: lang.value === 'de' ? 'Transfer' : lang.value === 'ar' ? 'التوصيل' : 'Transfer',
-    pricelist: lang.value === 'de' ? 'Preisliste' : lang.value === 'ar' ? 'الأسعار' : 'Prices',
-    'price-list': lang.value === 'de' ? 'Preisliste' : lang.value === 'ar' ? 'الأسعار' : 'Prices',
-    guides: lang.value === 'de' ? 'Tipps & FAQ' : lang.value === 'ar' ? 'نصائح' : 'Guides',
+    'tour-detail': lang.value === 'de' ? 'Ausflug' : lang.value === 'fr' ? 'Excursion' : 'Excursion',
+    regions: lang.value === 'de' ? 'Regionen' : lang.value === 'fr' ? 'Régions' : 'Regions',
+    destinations: lang.value === 'de' ? 'Regionen' : lang.value === 'fr' ? 'Régions' : 'Regions',
+    'region-detail': lang.value === 'de' ? 'Region' : lang.value === 'fr' ? 'Région' : 'Region',
+    'destination-detail': lang.value === 'de' ? 'Region' : lang.value === 'fr' ? 'Région' : 'Region',
+    transfers: lang.value === 'de' ? 'Transfer' : lang.value === 'fr' ? 'Transfert' : 'Transfer',
+    pricelist: lang.value === 'de' ? 'Preisliste' : lang.value === 'fr' ? 'Tarifs' : 'Prices',
+    'price-list': lang.value === 'de' ? 'Preisliste' : lang.value === 'fr' ? 'Tarifs' : 'Prices',
+    guides: lang.value === 'de' ? 'Tipps & FAQ' : lang.value === 'fr' ? 'Conseils & FAQ' : 'Guides',
     reviews: UI_COPY.nav.reviews[lang.value],
     guestbook: UI_COPY.nav.reviews[lang.value],
     about: UI_COPY.nav.about[lang.value],
-    contact: lang.value === 'de' ? 'Kontakt' : lang.value === 'ar' ? 'تواصل' : 'Contact',
-    impressum: lang.value === 'ar' ? 'قانوني' : 'Impressum',
-    datenschutz: lang.value === 'ar' ? 'الخصوصية' : 'Datenschutz',
+    contact: lang.value === 'de' ? 'Kontakt' : lang.value === 'fr' ? 'Contact' : 'Contact',
+    impressum: lang.value === 'fr' ? 'Mentions légales' : 'Impressum',
+    datenschutz: lang.value === 'fr' ? 'Confidentialité' : 'Datenschutz',
   };
   return map[route.name] || 'Wow Tour';
 });
@@ -98,13 +98,13 @@ const setupScrollReveal = () => {
 
 const syncDocumentLang = (code) => {
   document.documentElement.lang = code;
-  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.dir = 'ltr';
   document.title =
     code === 'de'
       ? 'Wow Tour — We do with love | Private Ausflüge ab Hurghada'
       : code === 'en'
         ? 'Wow Tour — We do with love | Private Excursions from Hurghada'
-        : 'Wow Tour — We do with love | رحلات خاصة من الغردقة';
+        : 'Wow Tour — We do with love | Excursions privées depuis Hurghada';
 };
 
 watch(lang, syncDocumentLang, { immediate: true });
@@ -146,21 +146,11 @@ watch(
   }
 );
 
-const headerLogoColor = computed(() => {
-  const script = lang.value === 'ar' ? 'Arabic' : 'Latin';
-  return `/assets/logo/WowTour-${script}-horizontal-full-colour.svg`;
-});
+const headerLogoColor = computed(() => '/assets/logo/WowTour-Latin-horizontal-full-colour.svg');
 
-const headerLogoWhite = computed(() => {
-  const script = lang.value === 'ar' ? 'Arabic' : 'Latin';
-  return `/assets/logo/WowTour-${script}-horizontal-one-colour-white.svg`;
-});
+const headerLogoWhite = computed(() => '/assets/logo/WowTour-Latin-horizontal-one-colour-white.svg');
 
-const footerLogo = computed(() =>
-  lang.value === 'ar'
-    ? '/assets/logo/WowTour-Arabic-horizontal-one-colour-white.svg'
-    : '/assets/logo/WowTour-Latin-horizontal-one-colour-white.svg'
-);
+const footerLogo = computed(() => '/assets/logo/WowTour-Latin-horizontal-one-colour-white.svg');
 </script>
 
 <template>
@@ -177,7 +167,7 @@ const footerLogo = computed(() =>
         v-if="isSubPage"
         type="button"
         class="mobile-back-btn"
-        :aria-label="lang === 'ar' ? 'رجوع' : lang === 'en' ? 'Back' : 'Zurück'"
+        :aria-label="lang === 'fr' ? 'Retour' : lang === 'en' ? 'Back' : 'Zurück'"
         @click="goBack"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -195,14 +185,14 @@ const footerLogo = computed(() =>
       <nav class="main-nav" aria-label="Main navigation">
         <RouterLink to="/ausfluege" class="nav-link">{{ UI_COPY.nav.excursions[lang] }}</RouterLink>
         <RouterLink to="/regionen" class="nav-link">
-          {{ lang === 'de' ? 'Regionen' : lang === 'ar' ? 'المناطق' : 'Regions' }}
+          {{ lang === 'de' ? 'Regionen' : lang === 'fr' ? 'Régions' : 'Regions' }}
         </RouterLink>
         <RouterLink to="/flughafentransfer" class="nav-link">{{ UI_COPY.nav.transfers[lang] }}</RouterLink>
         <RouterLink to="/preisliste" class="nav-link">
-          {{ lang === 'de' ? 'Preisliste' : lang === 'ar' ? 'الأسعار' : 'Prices' }}
+          {{ lang === 'de' ? 'Preisliste' : lang === 'fr' ? 'Tarifs' : 'Prices' }}
         </RouterLink>
         <RouterLink to="/tipps" class="nav-link">
-          {{ lang === 'de' ? 'Tipps & FAQ' : lang === 'ar' ? 'نصائح' : 'Guides' }}
+          {{ lang === 'de' ? 'Tipps & FAQ' : lang === 'fr' ? 'Conseils & FAQ' : 'Guides' }}
         </RouterLink>
         <RouterLink to="/gaestebuch" class="nav-link">{{ UI_COPY.nav.reviews[lang] }}</RouterLink>
         <RouterLink to="/ueber-uns" class="nav-link">{{ UI_COPY.nav.about[lang] }}</RouterLink>
@@ -211,14 +201,14 @@ const footerLogo = computed(() =>
       <div class="header-actions">
         <div class="lang-switcher" role="group" aria-label="Language switcher">
           <button
-            v-for="code in ['de', 'en', 'ar']"
+            v-for="code in ['de', 'en', 'fr']"
             :key="code"
             type="button"
             class="lang-btn"
             :aria-pressed="lang === code"
             @click="lang = code"
           >
-            {{ code === 'ar' ? 'عربي' : code.toUpperCase() }}
+            {{ code.toUpperCase() }}
           </button>
         </div>
 
@@ -243,16 +233,16 @@ const footerLogo = computed(() =>
         {{ UI_COPY.nav.excursions[lang] }}
       </RouterLink>
       <RouterLink to="/regionen" class="nav-link" @click="mobileMenuOpen = false">
-        {{ lang === 'de' ? 'Regionen' : lang === 'ar' ? 'المناطق' : 'Regions' }}
+        {{ lang === 'de' ? 'Regionen' : lang === 'fr' ? 'Régions' : 'Regions' }}
       </RouterLink>
       <RouterLink to="/flughafentransfer" class="nav-link" @click="mobileMenuOpen = false">
         {{ UI_COPY.nav.transfers[lang] }}
       </RouterLink>
       <RouterLink to="/preisliste" class="nav-link" @click="mobileMenuOpen = false">
-        {{ lang === 'de' ? 'Preisliste' : lang === 'ar' ? 'قائمة الأسعار' : 'Price List' }}
+        {{ lang === 'de' ? 'Preisliste' : lang === 'fr' ? 'Tarifs' : 'Price List' }}
       </RouterLink>
       <RouterLink to="/tipps" class="nav-link" @click="mobileMenuOpen = false">
-        {{ lang === 'de' ? 'Tipps & FAQ' : lang === 'ar' ? 'نصائح وأسئلة' : 'Guides & FAQ' }}
+        {{ lang === 'de' ? 'Tipps & FAQ' : lang === 'fr' ? 'Conseils & FAQ' : 'Guides & FAQ' }}
       </RouterLink>
       <RouterLink to="/gaestebuch" class="nav-link" @click="mobileMenuOpen = false">
         {{ UI_COPY.nav.reviews[lang] }}
@@ -292,8 +282,8 @@ const footerLogo = computed(() =>
           <ul class="footer-links">
             <li><RouterLink to="/ausfluege">{{ UI_COPY.nav.excursions[lang] }}</RouterLink></li>
             <li><RouterLink to="/flughafentransfer">{{ UI_COPY.nav.transfers[lang] }}</RouterLink></li>
-            <li><RouterLink to="/preisliste">{{ lang === 'de' ? 'Preisliste' : lang === 'ar' ? 'قائمة الأسعار' : 'Price List' }}</RouterLink></li>
-            <li><RouterLink to="/tipps">{{ lang === 'de' ? 'Tipps & Visum' : lang === 'ar' ? 'نصائح وتأشيرة' : 'Guides & Visa' }}</RouterLink></li>
+            <li><RouterLink to="/preisliste">{{ lang === 'de' ? 'Preisliste' : lang === 'fr' ? 'Tarifs' : 'Price List' }}</RouterLink></li>
+            <li><RouterLink to="/tipps">{{ lang === 'de' ? 'Tipps & Visum' : lang === 'fr' ? 'Conseils & Visa' : 'Guides & Visa' }}</RouterLink></li>
             <li><RouterLink to="/gaestebuch">{{ UI_COPY.nav.reviews[lang] }}</RouterLink></li>
             <li><RouterLink to="/ueber-uns">{{ UI_COPY.nav.about[lang] }}</RouterLink></li>
           </ul>
@@ -327,15 +317,15 @@ const footerLogo = computed(() =>
               </a>
             </li>
             <li>
-              <span v-if="lang === 'ar'">16 منتجع مكادي، مكادي باي، البحر الأحمر، مصر</span>
+              <span v-if="lang === 'fr'">16 Makadi Resort, Makadi Bay, Mer Rouge, Égypte</span>
               <span v-else class="ltr-isolate">{{ siteStore.contact.address }}</span>
             </li>
             <li style="margin-top: 8px; display: flex; gap: 14px">
               <RouterLink to="/impressum">
-                {{ lang === 'ar' ? 'البيانات القانونية' : lang === 'en' ? 'Legal Notice' : 'Impressum' }}
+                {{ lang === 'fr' ? 'Mentions légales' : lang === 'en' ? 'Legal Notice' : 'Impressum' }}
               </RouterLink>
               <RouterLink to="/datenschutz">
-                {{ lang === 'ar' ? 'سياسة الخصوصية' : lang === 'en' ? 'Privacy Policy' : 'Datenschutz' }}
+                {{ lang === 'fr' ? 'Confidentialité' : lang === 'en' ? 'Privacy Policy' : 'Datenschutz' }}
               </RouterLink>
             </li>
           </ul>
@@ -375,15 +365,15 @@ const footerLogo = computed(() =>
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
     <RouterLink to="/" class="mobile-tab" exact-active-class="router-link-active">
       <span class="mobile-tab-pill"><BrandIcon name="compass" :size="20" /></span>
-      <span>{{ lang === 'de' ? 'Start' : lang === 'ar' ? 'الرئيسية' : 'Home' }}</span>
+      <span>{{ lang === 'de' ? 'Start' : lang === 'fr' ? 'Accueil' : 'Home' }}</span>
     </RouterLink>
     <RouterLink to="/ausfluege" class="mobile-tab">
       <span class="mobile-tab-pill"><BrandIcon name="destination" :size="20" /></span>
-      <span>{{ lang === 'de' ? 'Ausflüge' : lang === 'ar' ? 'الرحلات' : 'Tours' }}</span>
+      <span>{{ lang === 'de' ? 'Ausflüge' : lang === 'fr' ? 'Excursions' : 'Tours' }}</span>
     </RouterLink>
     <RouterLink to="/flughafentransfer" class="mobile-tab">
       <span class="mobile-tab-pill"><BrandIcon name="pickup" :size="20" /></span>
-      <span>{{ lang === 'de' ? 'Transfer' : lang === 'ar' ? 'التوصيل' : 'Transfer' }}</span>
+      <span>{{ lang === 'de' ? 'Transfer' : lang === 'fr' ? 'Transfert' : 'Transfer' }}</span>
     </RouterLink>
     <a
       :href="`https://wa.me/${siteStore.contact.whatsappEgDigits}`"
@@ -403,7 +393,7 @@ const footerLogo = computed(() =>
       @click="mobileMenuOpen = !mobileMenuOpen"
     >
       <span class="mobile-tab-pill"><BrandIcon name="menu" :size="20" /></span>
-      <span>{{ lang === 'de' ? 'Mehr' : lang === 'ar' ? 'المزيد' : 'More' }}</span>
+      <span>{{ lang === 'de' ? 'Mehr' : lang === 'fr' ? 'Plus' : 'More' }}</span>
     </button>
   </nav>
   </template>

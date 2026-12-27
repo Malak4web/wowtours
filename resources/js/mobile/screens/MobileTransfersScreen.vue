@@ -56,42 +56,42 @@ onUnmounted(() => {
       </div>
 
       <div class="ma-calc-price tabular">
-        <small>{{ lang === 'de' ? 'ab' : lang === 'ar' ? 'بدءاً من' : 'from' }}</small>
+        <small>{{ lang === 'de' ? 'ab' : lang === 'fr' ? 'dès' : 'from' }}</small>
         <strong>€{{ calculatedPrice }}</strong>
       </div>
 
       <div class="ma-calc-note">
-        {{ lang === 'de' ? 'Festpreis pro Privatfahrzeug · Barzahlung vor Ort' : lang === 'ar' ? 'سعر ثابت للسيارة بالكامل · الدفع نقداً عند الوصول' : 'Fixed price per private vehicle · Pay cash on arrival' }}
+        {{ lang === 'de' ? 'Festpreis pro Privatfahrzeug · Barzahlung vor Ort' : lang === 'fr' ? 'Prix fixe par véhicule privé · Paiement en espèces à l’arrivée' : 'Fixed price per private vehicle · Pay cash on arrival' }}
       </div>
 
       <div class="ma-calc-controls">
         <div class="ma-seg-2 ma-seg-2--dark">
           <button type="button" :aria-pressed="tripType === 'oneway'" @click="tripType = 'oneway'">
-            {{ lang === 'de' ? 'Einfach' : lang === 'ar' ? 'ذهاب فقط' : 'One-way' }}
+            {{ lang === 'de' ? 'Einfach' : lang === 'fr' ? 'Aller simple' : 'One-way' }}
           </button>
           <button type="button" :aria-pressed="tripType === 'round'" @click="tripType = 'round'">
-            {{ lang === 'de' ? 'Hin & Zurück' : lang === 'ar' ? 'ذهاب وعودة' : 'Round-trip' }}
+            {{ lang === 'de' ? 'Hin & Zurück' : lang === 'fr' ? 'Aller-retour' : 'Round-trip' }}
           </button>
         </div>
 
         <div class="ma-seg-2 ma-seg-2--dark">
           <button type="button" :aria-pressed="vehicleSize === 'sedan'" @click="vehicleSize = 'sedan'">
-            {{ lang === 'de' ? 'PKW (1–4)' : lang === 'ar' ? 'سيارة (1–4)' : 'Sedan (1–4)' }}
+            {{ lang === 'de' ? 'PKW (1–4)' : lang === 'fr' ? 'Berline (1–4)' : 'Sedan (1–4)' }}
           </button>
           <button type="button" :aria-pressed="vehicleSize === 'minibus'" @click="vehicleSize = 'minibus'">
-            {{ lang === 'de' ? 'Minibus (5–8)' : lang === 'ar' ? 'ميني باص (5–8)' : 'Minibus (5–8)' }}
+            {{ lang === 'de' ? 'Minibus (5–8)' : lang === 'fr' ? 'Minibus (5–8)' : 'Minibus (5–8)' }}
           </button>
         </div>
       </div>
 
       <button type="button" class="ma-calc-cta" @click="bookingOpen = true">
-        {{ lang === 'de' ? 'Diesen Transfer anfragen' : lang === 'ar' ? 'احجز هذا التوصيل الآن' : 'Request this transfer' }}
+        {{ lang === 'de' ? 'Diesen Transfer anfragen' : lang === 'fr' ? 'Demander ce transfert' : 'Request this transfer' }}
       </button>
     </section>
 
     <!-- Tappable Route Cards -->
     <section class="ma-stack-sm">
-      <h2 class="ma-sec-title">{{ lang === 'de' ? 'Zielregion wählen' : lang === 'ar' ? 'اختر منطقة فندقك' : 'Select your hotel region' }}</h2>
+      <h2 class="ma-sec-title">{{ lang === 'de' ? 'Zielregion wählen' : lang === 'fr' ? 'Choisissez votre région d’hôtel' : 'Select your hotel region' }}</h2>
       <button
         v-for="r in siteStore.transfers"
         :key="r.slug"
@@ -106,7 +106,7 @@ onUnmounted(() => {
         </div>
         <div class="ma-route-right">
           <span class="ma-route-p1">€{{ r.one_way_eur }}</span>
-          <span class="ma-route-p2">{{ lang === 'ar' ? 'ذهاب وعودة' : '↔' }} €{{ r.round_trip_eur }}</span>
+          <span class="ma-route-p2">↔ €{{ r.round_trip_eur }}</span>
         </div>
       </button>
     </section>

@@ -34,15 +34,15 @@ const menuRows = [
     sub: () =>
       lang.value === 'de'
         ? `${siteStore.tours.length} private Touren & Rundreisen`
-        : lang.value === 'ar'
-          ? `${siteStore.tours.length} رحلة خاصة وبرنامجاً`
+        : lang.value === 'fr'
+          ? `${siteStore.tours.length} excursions privées & circuits`
           : `${siteStore.tours.length} private tours & roundtrips`,
   },
   {
     to: '/regionen',
     icon: 'destination',
     tone: 'orange',
-    title: () => (lang.value === 'de' ? '9 Abholregionen' : lang.value === 'ar' ? '9 مناطق توصيل' : '9 Pickup Regions'),
+    title: () => (lang.value === 'de' ? '9 Abholregionen' : lang.value === 'fr' ? '9 zones de prise en charge' : '9 Pickup Regions'),
     sub: () => 'Hurghada · El Gouna · Makadi · Marsa Alam',
   },
   {
@@ -50,21 +50,21 @@ const menuRows = [
     icon: 'pickup',
     tone: 'teal',
     title: () => UI_COPY.nav.transfers[lang.value],
-    sub: () => (lang.value === 'de' ? 'Direkt ab Flughafen HRG ab €15' : lang.value === 'ar' ? 'توصيل خاص من مطار الغردقة من €15' : 'Direct from HRG airport from €15'),
+    sub: () => (lang.value === 'de' ? 'Direkt ab Flughafen HRG ab €15' : lang.value === 'fr' ? 'Direct depuis l’aéroport HRG dès 15 €' : 'Direct from HRG airport from €15'),
   },
   {
     to: '/preisliste',
     icon: 'all-inclusive',
     tone: 'orange',
-    title: () => (lang.value === 'de' ? 'Offizielle Preisliste' : lang.value === 'ar' ? 'قائمة الأسعار الرسمية' : 'Official Price List'),
-    sub: () => (lang.value === 'de' ? 'Transparente Preise + PDF' : lang.value === 'ar' ? 'أسعار شفافة + ملفات PDF' : 'Transparent rates + PDF'),
+    title: () => (lang.value === 'de' ? 'Offizielle Preisliste' : lang.value === 'fr' ? 'Tarifs officiels' : 'Official Price List'),
+    sub: () => (lang.value === 'de' ? 'Transparente Preise + PDF' : lang.value === 'fr' ? 'Tarifs transparents + PDF' : 'Transparent rates + PDF'),
   },
   {
     to: '/tipps',
     icon: 'on-time',
     tone: 'teal',
-    title: () => (lang.value === 'de' ? 'Ägypten-Tipps & Visum' : lang.value === 'ar' ? 'نصائح مصر والتأشيرة' : 'Egypt Tips & Visa'),
-    sub: () => (lang.value === 'de' ? 'Flughafen-Visum, Wetter & FAQ' : lang.value === 'ar' ? 'تأشيرة المطار، الطقس والأسئلة الشائعة' : 'Airport visa, weather & FAQ'),
+    title: () => (lang.value === 'de' ? 'Ägypten-Tipps & Visum' : lang.value === 'fr' ? 'Conseils Égypte & Visa' : 'Egypt Tips & Visa'),
+    sub: () => (lang.value === 'de' ? 'Flughafen-Visum, Wetter & FAQ' : lang.value === 'fr' ? 'Visa à l’aéroport, météo & FAQ' : 'Airport visa, weather & FAQ'),
   },
   {
     to: '/gaestebuch',
@@ -95,7 +95,7 @@ const menuRows = [
         class="app-sheet"
         role="dialog"
         aria-modal="true"
-        :aria-label="lang === 'ar' ? 'القائمة' : lang === 'en' ? 'Menu' : 'Menü'"
+        :aria-label="lang === 'fr' ? 'Menu' : lang === 'en' ? 'Menu' : 'Menü'"
       >
         <div class="app-sheet-handle-wrap" @click="close">
           <span class="app-sheet-handle" />
@@ -109,7 +109,7 @@ const menuRows = [
           <button
             type="button"
             class="app-sheet-close"
-            :aria-label="lang === 'ar' ? 'إغلاق' : 'Close'"
+            :aria-label="lang === 'fr' ? 'Fermer' : 'Close'"
             @click="close"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -121,14 +121,14 @@ const menuRows = [
         <!-- Segmented Language Switcher -->
         <div class="app-sheet-lang" role="group" aria-label="Language">
           <button
-            v-for="code in ['de', 'en', 'ar']"
+            v-for="code in ['de', 'en', 'fr']"
             :key="code"
             type="button"
             class="app-sheet-lang-btn"
             :aria-pressed="lang === code"
             @click="lang = code"
           >
-            {{ code === 'de' ? 'Deutsch' : code === 'en' ? 'English' : 'العربية' }}
+            {{ code === 'de' ? 'Deutsch' : code === 'en' ? 'English' : 'Français' }}
           </button>
         </div>
 

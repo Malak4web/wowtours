@@ -31,7 +31,7 @@ const active = ref(0);
             <BrandIcon name="destination" :size="15" />
             <span>{{ dest.transfer_time[lang] }}</span>
             <span v-if="dest.transfer_from_eur">
-              · {{ lang === 'de' ? 'Transfer ab' : lang === 'ar' ? 'توصيل من' : 'Transfer from' }}
+              · {{ lang === 'de' ? 'Transfer ab' : lang === 'fr' ? 'Transfert dès' : 'Transfer from' }}
               <span class="ltr-isolate">€{{ dest.transfer_from_eur }}</span>
             </span>
           </span>

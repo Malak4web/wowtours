@@ -59,10 +59,10 @@ const legalDoc = computed(() => {
     <template v-else-if="route.name === 'guides'">
       <div class="ma-seg-2">
         <button type="button" :aria-pressed="tipsTab === 'guides'" @click="tipsTab = 'guides'">
-          {{ lang === 'de' ? 'Reisetipps & Visum' : lang === 'ar' ? 'نصائح وتأشيرة' : 'Travel Guides' }}
+          {{ lang === 'de' ? 'Reisetipps & Visum' : lang === 'fr' ? 'Conseils & Visa' : 'Travel Guides' }}
         </button>
         <button type="button" :aria-pressed="tipsTab === 'faq'" @click="tipsTab = 'faq'">
-          {{ lang === 'de' ? 'Häufige Fragen' : lang === 'ar' ? 'الأسئلة الشائعة' : 'FAQ' }}
+          {{ lang === 'de' ? 'Häufige Fragen' : lang === 'fr' ? 'Questions fréquentes' : 'FAQ' }}
         </button>
       </div>
 
@@ -107,7 +107,7 @@ const legalDoc = computed(() => {
       </div>
 
       <div class="ma-card ma-stack-xs">
-        <h3 class="ma-card-title">{{ lang === 'de' ? 'Partner-Reisebüro in Deutschland' : lang === 'ar' ? 'شريكنا السياحي في ألمانيا' : 'German Travel Partner' }}</h3>
+        <h3 class="ma-card-title">{{ lang === 'de' ? 'Partner-Reisebüro in Deutschland' : lang === 'fr' ? 'Agence partenaire en Allemagne' : 'German Travel Partner' }}</h3>
         <p class="ma-detail-prose" style="margin: 0">
           <strong>reiseBörse nord</strong> — Manon Hessmann · Am Markt 10, 25474 Bönningstedt · Tel: 040-55900430 · hessmann@reiseboerse-nord.de
         </p>

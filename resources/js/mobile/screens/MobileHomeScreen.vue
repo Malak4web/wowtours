@@ -8,14 +8,10 @@ import { trackEvent } from '../../utils/tracking';
 const searchQuery = ref('');
 const activeCat = ref('all');
 
-const logoWhite = computed(() =>
-  lang.value === 'ar'
-    ? '/assets/logo/WowTour-Arabic-horizontal-one-colour-white.svg'
-    : '/assets/logo/WowTour-Latin-horizontal-one-colour-white.svg'
-);
+const logoWhite = computed(() => '/assets/logo/WowTour-Latin-horizontal-one-colour-white.svg');
 
 const cycleLang = () => {
-  const order = ['de', 'en', 'ar'];
+  const order = ['de', 'en', 'fr'];
   lang.value = order[(order.indexOf(lang.value) + 1) % order.length];
 };
 
@@ -82,7 +78,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
               <span class="ma-star">★</span> 5,0
             </RouterLink>
             <button type="button" class="ma-glass-pill" @click="cycleLang">
-              {{ lang === 'ar' ? 'عربي' : lang.toUpperCase() }}
+              {{ lang.toUpperCase() }}
             </button>
           </div>
         </div>
@@ -93,8 +89,8 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
             {{
               lang === 'de'
                 ? 'Ägypten erleben — als Gast, nicht Kunde.'
-                : lang === 'ar'
-                  ? 'اكتشف مصر كضيف، لا كزبون.'
+                : lang === 'fr'
+                  ? 'Vivez l’Égypte en hôte, pas en client.'
                   : 'Experience Egypt as a guest, not a customer.'
             }}
           </h1>
@@ -102,8 +98,8 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
             {{
               lang === 'de'
                 ? 'Private Ausflüge ab €25 · 0 Verkaufsstopps · Bar vor Ort'
-                : lang === 'ar'
-                  ? 'رحلات خاصة من €25 · بدون وقفات تسوّق · الدفع عند الاستلام'
+                : lang === 'fr'
+                  ? 'Excursions privées dès 25 € · 0 arrêt commercial · Paiement sur place'
                   : 'Private tours from €25 · Zero shopping stops · Pay on pick-up'
             }}
           </p>
@@ -126,8 +122,8 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
           :placeholder="
             lang === 'de'
               ? 'Wohin geht’s? Kairo, Luxor, Quad…'
-              : lang === 'ar'
-                ? 'إلى أين؟ القاهرة، الأقصر، جزر، كواد…'
+              : lang === 'fr'
+                ? 'Où aller ? Le Caire, Louxor, Quad…'
                 : 'Where to? Cairo, Luxor, Islands, Quad…'
           "
         />
@@ -144,7 +140,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
 
       <div v-if="searchQuery.trim()" class="ma-search-drop">
         <div v-if="searchResults.length === 0" class="ma-search-empty">
-          {{ lang === 'de' ? 'Keine Treffer.' : lang === 'ar' ? 'لا توجد نتائج.' : 'No results.' }}
+          {{ lang === 'de' ? 'Keine Treffer.' : lang === 'fr' ? 'Aucun résultat.' : 'No results.' }}
         </div>
         <RouterLink
           v-for="t in searchResults"
@@ -183,12 +179,12 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
         <h2 class="ma-sec-title">
           {{
             activeCat === 'all'
-              ? (lang === 'de' ? 'Top Ausflüge' : lang === 'ar' ? 'أفضل الرحلات' : 'Top Experiences')
+              ? (lang === 'de' ? 'Top Ausflüge' : lang === 'fr' ? 'Meilleures excursions' : 'Top Experiences')
               : CATEGORY_LABELS[activeCat]?.[lang]
           }}
         </h2>
         <RouterLink to="/ausfluege" class="ma-sec-link">
-          {{ lang === 'de' ? (siteStore.tours.length ? `Alle ${siteStore.tours.length}` : 'Alle') : lang === 'ar' ? (siteStore.tours.length ? `الكل (${siteStore.tours.length})` : 'الكل') : (siteStore.tours.length ? `All ${siteStore.tours.length}` : 'All') }}
+          {{ lang === 'de' ? (siteStore.tours.length ? `Alle ${siteStore.tours.length}` : 'Alle') : lang === 'fr' ? (siteStore.tours.length ? `Toutes (${siteStore.tours.length})` : 'Toutes') : (siteStore.tours.length ? `All ${siteStore.tours.length}` : 'All') }}
           <svg class="ma-rtl-flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="m9 18 6-6-6-6" />
           </svg>
@@ -206,7 +202,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
           <div class="ma-story-scrim" />
           <div class="ma-story-top">
             <span class="ma-story-badge">{{ tour.duration[lang] }}</span>
-            <span class="ma-story-price tabular">ab €{{ tour.price_eur }}</span>
+            <span class="ma-story-price tabular">{{ lang === 'de' ? 'ab' : lang === 'fr' ? 'dès' : 'from' }} €{{ tour.price_eur }}</span>
           </div>
           <div class="ma-story-bottom">
             <span class="ma-story-cat">{{ tour.badge[lang] }}</span>
@@ -222,20 +218,20 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
       <div class="ma-bento">
         <RouterLink to="/flughafentransfer" class="ma-bento-card ma-bento-card--dark">
           <span class="ma-bento-ico ma-bento-ico--teal"><BrandIcon name="pickup" :size="20" /></span>
-          <div class="ma-bento-title">{{ lang === 'de' ? 'Flughafentransfer' : lang === 'ar' ? 'توصيل المطار' : 'HRG Transfer' }}</div>
-          <div class="ma-bento-sub tabular">{{ lang === 'de' ? 'Privat ab €15' : lang === 'ar' ? 'سيارة خاصة من €15' : 'Private from €15' }}</div>
+          <div class="ma-bento-title">{{ lang === 'de' ? 'Flughafentransfer' : lang === 'fr' ? 'Transfert HRG' : 'HRG Transfer' }}</div>
+          <div class="ma-bento-sub tabular">{{ lang === 'de' ? 'Privat ab €15' : lang === 'fr' ? 'Privé dès 15 €' : 'Private from €15' }}</div>
         </RouterLink>
 
         <RouterLink to="/regionen" class="ma-bento-card">
           <span class="ma-bento-ico ma-bento-ico--orange"><BrandIcon name="destination" :size="20" /></span>
-          <div class="ma-bento-title">{{ lang === 'de' ? '9 Regionen' : lang === 'ar' ? '9 مناطق' : '9 Regions' }}</div>
+          <div class="ma-bento-title">{{ lang === 'de' ? '9 Regionen' : lang === 'fr' ? '9 Régions' : '9 Regions' }}</div>
           <div class="ma-bento-sub">Hurghada – Marsa Alam</div>
         </RouterLink>
 
         <RouterLink to="/preisliste" class="ma-bento-card">
           <span class="ma-bento-ico ma-bento-ico--teal"><BrandIcon name="all-inclusive" :size="20" /></span>
-          <div class="ma-bento-title">{{ lang === 'de' ? 'Preisliste' : lang === 'ar' ? 'قائمة الأسعار' : 'Price List' }}</div>
-          <div class="ma-bento-sub">{{ lang === 'de' ? 'Festpreise + PDF' : lang === 'ar' ? 'أسعار ثابتة + PDF' : 'Fixed rates + PDF' }}</div>
+          <div class="ma-bento-title">{{ lang === 'de' ? 'Preisliste' : lang === 'fr' ? 'Tarifs' : 'Price List' }}</div>
+          <div class="ma-bento-sub">{{ lang === 'de' ? 'Festpreise + PDF' : lang === 'fr' ? 'Prix fixes + PDF' : 'Fixed rates + PDF' }}</div>
         </RouterLink>
 
         <a
@@ -247,7 +243,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
         >
           <span class="ma-bento-ico ma-bento-ico--wa"><BrandIcon name="whatsapp" :size="20" /></span>
           <div class="ma-bento-title">WhatsApp 24/7</div>
-          <div class="ma-bento-sub">{{ lang === 'de' ? 'Direkt schreiben' : lang === 'ar' ? 'تواصل فوري' : 'Chat instantly' }}</div>
+          <div class="ma-bento-sub">{{ lang === 'de' ? 'Direkt schreiben' : lang === 'fr' ? 'Écrire en direct' : 'Chat instantly' }}</div>
         </a>
       </div>
     </section>
@@ -255,9 +251,9 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
     <!-- 6. Pickup Regions Visual Story Bubbles -->
     <section class="ma-sec">
       <div class="ma-sec-head">
-        <h2 class="ma-sec-title">{{ lang === 'de' ? 'Abholregionen' : lang === 'ar' ? 'مناطق التوصيل' : 'Pick-Up Regions' }}</h2>
+        <h2 class="ma-sec-title">{{ lang === 'de' ? 'Abholregionen' : lang === 'fr' ? 'Régions de départ' : 'Pick-Up Regions' }}</h2>
         <RouterLink to="/regionen" class="ma-sec-link">
-          {{ lang === 'de' ? 'Alle 9' : lang === 'ar' ? 'الكل' : 'All 9' }}
+          {{ lang === 'de' ? 'Alle 9' : lang === 'fr' ? 'Les 9' : 'All 9' }}
           <svg class="ma-rtl-flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="m9 18 6-6-6-6" />
           </svg>
@@ -283,9 +279,9 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
     <!-- 7. Verified 5.0 ★ Guestbook Deck -->
     <section class="ma-sec">
       <div class="ma-sec-head">
-        <h2 class="ma-sec-title">{{ lang === 'de' ? '5,0 ★ Gästebuch' : lang === 'ar' ? '5.0 ★ تقييمات الضيوف' : '5.0 ★ Guest Reviews' }}</h2>
+        <h2 class="ma-sec-title">{{ lang === 'de' ? '5,0 ★ Gästebuch' : lang === 'fr' ? '5,0 ★ Avis clients' : '5.0 ★ Guest Reviews' }}</h2>
         <RouterLink to="/gaestebuch" class="ma-sec-link">
-          {{ lang === 'de' ? 'Alle' : lang === 'ar' ? 'الكل' : 'All' }}
+          {{ lang === 'de' ? 'Alle' : lang === 'fr' ? 'Tous' : 'All' }}
           <svg class="ma-rtl-flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="m9 18 6-6-6-6" />
           </svg>
@@ -313,9 +309,9 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
     <!-- 8. Egypt Visa & Travel Guides Native Rows -->
     <section class="ma-sec">
       <div class="ma-sec-head">
-        <h2 class="ma-sec-title">{{ lang === 'de' ? 'Tipps & Visum' : lang === 'ar' ? 'نصائح وتأشيرة مصر' : 'Tips & Visa' }}</h2>
+        <h2 class="ma-sec-title">{{ lang === 'de' ? 'Tipps & Visum' : lang === 'fr' ? 'Conseils & Visa' : 'Tips & Visa' }}</h2>
         <RouterLink to="/tipps" class="ma-sec-link">
-          {{ lang === 'de' ? 'Alle' : lang === 'ar' ? 'الكل' : 'All' }}
+          {{ lang === 'de' ? 'Alle' : lang === 'fr' ? 'Tous' : 'All' }}
           <svg class="ma-rtl-flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="m9 18 6-6-6-6" />
           </svg>

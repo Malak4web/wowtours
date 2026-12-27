@@ -71,19 +71,19 @@ const buildInquiryMessage = (refCode) => {
       .filter(Boolean)
       .join('\n');
   }
-  if (code === 'ar') {
+  if (code === 'fr') {
     return [
-      'أهلاً فريق Wow Tour،',
-      `أرغب في الاستفسار عن الرحلة / التوصيل التالي (مرجع: ${refCode}):`,
+      'Bonjour l’équipe Wow Tour,',
+      `Je souhaite demander un devis pour l’excursion / le transfert suivant (Réf. : ${refCode}) :`,
       '',
-      `الرحلة / التوصيل: ${form.item_requested}`,
-      `الاسم: ${form.guest_name}`,
-      `الفندق: ${form.hotel || '—'} (${form.region})`,
-      `التاريخ المفضل: ${form.preferred_date || 'مرن'}`,
-      `عدد الأفراد: ${form.guests_count}`,
-      form.notes ? `ملاحظات: ${form.notes}` : '',
+      `Excursion / Transfert : ${form.item_requested}`,
+      `Nom : ${form.guest_name}`,
+      `Hôtel : ${form.hotel || '—'} (${form.region})`,
+      `Date souhaitée : ${form.preferred_date || 'flexible'}`,
+      `Participants : ${form.guests_count}`,
+      form.notes ? `Remarques : ${form.notes}` : '',
       '',
-      'شكراً جزيلاً لكم.',
+      'Merci beaucoup pour votre offre écrite.',
     ]
       .filter(Boolean)
       .join('\n');
@@ -178,8 +178,8 @@ const submitInquiry = async (channel) => {
       const subject =
         lang.value === 'de'
           ? `Anfrage Wow Tour (${refCode}): ${form.item_requested}`
-          : lang.value === 'ar'
-            ? `طلب رحلة Wow Tour (${refCode}): ${form.item_requested}`
+          : lang.value === 'fr'
+            ? `Demande Wow Tour (${refCode}) : ${form.item_requested}`
             : `Wow Tour Inquiry (${refCode}): ${form.item_requested}`;
       window.location.href = `mailto:${siteStore.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
     }
@@ -252,7 +252,7 @@ const submitInquiry = async (channel) => {
     <!-- Live Total Price Estimator (when on Tour Detail page) -->
     <div v-if="estimatedTotalEur" class="cro-estimate-row tabular">
       <span>
-        {{ lang === 'de' ? `Geschätzter Festpreis (${form.guests_count} Pers.)` : lang === 'ar' ? `التكلفة التقديرية (${form.guests_count} أفراد)` : `Estimated total (${form.guests_count} guests)` }}
+        {{ lang === 'de' ? `Geschätzter Festpreis (${form.guests_count} Pers.)` : lang === 'fr' ? `Tarif estimé (${form.guests_count} pers.)` : `Estimated total (${form.guests_count} guests)` }}
       </span>
       <strong class="ltr-isolate">ab €{{ estimatedTotalEur }}</strong>
     </div>
@@ -261,15 +261,15 @@ const submitInquiry = async (channel) => {
     <div class="cro-trust-strip">
       <span>
         <BrandIcon name="all-inclusive" :size="15" />
-        {{ lang === 'de' ? 'Kostenlos stornierbar (24h)' : lang === 'ar' ? 'إلغاء مجاني قبل 24 ساعة' : 'Free cancellation (24h)' }}
+        {{ lang === 'de' ? 'Kostenlos stornierbar (24h)' : lang === 'fr' ? 'Annulation gratuite (24 h)' : 'Free cancellation (24h)' }}
       </span>
       <span>
         <BrandIcon name="on-time" :size="15" />
-        {{ lang === 'de' ? 'Antwort meist < 15 Min.' : lang === 'ar' ? 'رد غالباً خلال 15 دقيقة' : 'Reply usually < 15 min' }}
+        {{ lang === 'de' ? 'Antwort meist < 15 Min.' : lang === 'fr' ? 'Réponse souvent < 15 min' : 'Reply usually < 15 min' }}
       </span>
       <span>
         <BrandIcon name="no-shopping" :size="15" />
-        {{ lang === 'de' ? 'Keine Anzahlung vorab' : lang === 'ar' ? 'الدفع عند الاستلام' : 'Pay cash on pick-up' }}
+        {{ lang === 'de' ? 'Keine Anzahlung vorab' : lang === 'fr' ? 'Paiement sur place' : 'Pay cash on pick-up' }}
       </span>
     </div>
 

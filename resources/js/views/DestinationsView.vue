@@ -22,7 +22,7 @@ const activeDest = computed(() =>
           <RouterLink to="/">Home</RouterLink>
           <span>/</span>
           <RouterLink to="/regionen">
-            {{ lang === 'de' ? 'Regionen' : lang === 'ar' ? 'المناطق' : 'Regions' }}
+            {{ lang === 'de' ? 'Regionen' : lang === 'fr' ? 'Régions' : 'Regions' }}
           </RouterLink>
           <template v-if="activeDest">
             <span>/</span>
@@ -35,13 +35,13 @@ const activeDest = computed(() =>
             activeDest
               ? (lang === 'de'
                   ? `Ausflüge & Transfers ab ${activeDest.name.de}`
-                  : lang === 'ar'
-                    ? `الرحلات والتوصيلات من ${activeDest.name.ar}`
+                  : lang === 'fr'
+                    ? `Excursions & transferts depuis ${activeDest.name.fr}`
                     : `Excursions & Transfers from ${activeDest.name.en}`)
               : (lang === 'de'
                   ? 'Unsere 9 Abholregionen in Ägypten'
-                  : lang === 'ar'
-                    ? 'مناطق التوصيل الـ 9 في مصر'
+                  : lang === 'fr'
+                    ? 'Nos 9 zones de départ en Égypte'
                     : 'Our 9 Departure Regions in Egypt')
           }}
         </h1>
@@ -51,8 +51,8 @@ const activeDest = computed(() =>
               ? activeDest.tagline[lang]
               : (lang === 'de'
                   ? 'Pünktliche Abholung direkt an Ihrer Hotellobby — von El Gouna über Hurghada, Makadi Bay, Soma Bay und Safaga bis Marsa Alam und Kairo.'
-                  : lang === 'ar'
-                    ? 'توصيل دقيق من لوبي فندقك مباشرة — من الجونة والغردقة ومكادي باي وسوما باي وسفاجا حتى مرسى علم والقاهرة.'
+                  : lang === 'fr'
+                    ? 'Prise en charge ponctuelle directement à la réception de votre hôtel — d’El Gouna, Hurghada, Makadi Bay, Soma Bay et Safaga jusqu’à Marsa Alam et Le Caire.'
                     : 'Punctual pick-up directly at your hotel lobby — from El Gouna, Hurghada, Makadi Bay, Soma Bay, and Safaga to Marsa Alam and Cairo.')
           }}
         </p>
@@ -74,7 +74,7 @@ const activeDest = computed(() =>
 
             <div class="drawer-inclusions">
               <h3 style="margin-bottom: 8px">
-                {{ lang === 'de' ? `Highlights ab ${activeDest.name.de}` : lang === 'ar' ? `أبرز المزايا من ${activeDest.name.ar}` : `Highlights from ${activeDest.name.en}` }}
+                {{ lang === 'de' ? `Highlights ab ${activeDest.name.de}` : lang === 'fr' ? `Points forts depuis ${activeDest.name.fr}` : `Highlights from ${activeDest.name.en}` }}
               </h3>
               <div v-for="(h, i) in activeDest.highlights[lang]" :key="i" class="drawer-check-row">
                 <span style="color: var(--nile-green); flex-shrink: 0; margin-top: 2px">
@@ -86,10 +86,10 @@ const activeDest = computed(() =>
 
             <div style="display: flex; gap: 12px; flex-wrap: wrap">
               <RouterLink to="/ausfluege" class="btn btn-nile">
-                {{ lang === 'de' ? `Alle ${siteStore.tours.length} Ausflüge ansehen` : lang === 'ar' ? `تصفح جميع الرحلات (${siteStore.tours.length})` : `Browse all ${siteStore.tours.length} excursions` }}
+                {{ lang === 'de' ? `Alle ${siteStore.tours.length} Ausflüge ansehen` : lang === 'fr' ? `Voir toutes les ${siteStore.tours.length} excursions` : `Browse all ${siteStore.tours.length} excursions` }}
               </RouterLink>
               <RouterLink to="/regionen" class="btn btn-outline">
-                {{ lang === 'de' ? 'Andere Region wählen' : lang === 'ar' ? 'اختر منطقة أخرى' : 'Choose another region' }}
+                {{ lang === 'de' ? 'Andere Region wählen' : lang === 'fr' ? 'Choisir une autre région' : 'Choose another region' }}
               </RouterLink>
             </div>
           </div>
@@ -105,7 +105,7 @@ const activeDest = computed(() =>
                 </div>
               </div>
               <RouterLink to="/flughafentransfer" class="btn btn-sun">
-                {{ lang === 'de' ? 'Rechner' : lang === 'ar' ? 'حاسبة السعر' : 'Calculator' }}
+                {{ lang === 'de' ? 'Rechner' : lang === 'fr' ? 'Calculateur' : 'Calculator' }}
               </RouterLink>
             </div>
 
@@ -139,7 +139,7 @@ const activeDest = computed(() =>
               <div class="dest-card-meta tabular" style="margin-top: 10px">
                 {{ dest.transfer_time[lang] }}
                 <span v-if="dest.transfer_from_eur">
-                  · {{ lang === 'de' ? 'ab' : lang === 'ar' ? 'توصيل من' : 'from' }}
+                  · {{ lang === 'de' ? 'ab' : lang === 'fr' ? 'dès' : 'from' }}
                   <span class="ltr-isolate">€{{ dest.transfer_from_eur }}</span>
                 </span>
               </div>

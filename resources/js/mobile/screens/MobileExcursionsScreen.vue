@@ -45,7 +45,7 @@ const filteredTours = computed(() => {
           type="text"
           inputmode="search"
           class="ma-search-field"
-          :placeholder="lang === 'de' ? 'Ausflug suchen…' : lang === 'ar' ? 'ابحث عن رحلة…' : 'Search tours…'"
+          :placeholder="lang === 'de' ? 'Ausflug suchen…' : lang === 'fr' ? 'Rechercher une excursion…' : 'Search tours…'"
         />
         <button v-if="search" type="button" class="ma-search-x" @click="search = ''">×</button>
       </div>
@@ -65,11 +65,11 @@ const filteredTours = computed(() => {
 
       <div class="ma-sort-row">
         <span class="ma-count-label tabular">
-          {{ filteredTours.length }} {{ lang === 'de' ? 'Ausflüge' : lang === 'ar' ? 'رحلة' : 'Tours' }}
+          {{ filteredTours.length }} {{ lang === 'de' ? 'Ausflüge' : lang === 'fr' ? 'Excursions' : 'Tours' }}
         </span>
         <div class="ma-sort-pills">
           <button type="button" class="ma-sort-chip" :class="{ 'is-active': sortBy === 'default' }" @click="sortBy = 'default'">
-            {{ lang === 'de' ? 'Top' : lang === 'ar' ? 'المقترح' : 'Top' }}
+            {{ lang === 'de' ? 'Top' : lang === 'fr' ? 'Top' : 'Top' }}
           </button>
           <button type="button" class="ma-sort-chip" :class="{ 'is-active': sortBy === 'price-asc' }" @click="sortBy = 'price-asc'">
             € ↑
@@ -84,7 +84,7 @@ const filteredTours = computed(() => {
     <!-- Full-Width Native Tour Cards -->
     <div class="ma-pad ma-stack-md">
       <div v-if="filteredTours.length === 0" class="ma-empty-box">
-        {{ lang === 'de' ? 'Keine passenden Ausflüge gefunden.' : lang === 'ar' ? 'لا توجد رحلات مطابقة.' : 'No matching tours found.' }}
+        {{ lang === 'de' ? 'Keine passenden Ausflüge gefunden.' : lang === 'fr' ? 'Aucune excursion correspondante trouvée.' : 'No matching tours found.' }}
       </div>
 
       <RouterLink
@@ -96,7 +96,7 @@ const filteredTours = computed(() => {
         <div class="ma-tour-card-media">
           <img :src="tour.image" :alt="tour.title[lang]" loading="lazy" decoding="async" />
           <span class="ma-story-badge ma-tour-badge-tl">{{ tour.badge[lang] }}</span>
-          <span class="ma-story-price ma-tour-price-br tabular">ab €{{ tour.price_eur }}</span>
+          <span class="ma-story-price ma-tour-price-br tabular">{{ lang === 'de' ? 'ab' : lang === 'fr' ? 'dès' : 'from' }} €{{ tour.price_eur }}</span>
         </div>
         <div class="ma-tour-card-body">
           <div class="ma-tour-card-meta">

@@ -1,7 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { PALETTES } from '../data/palettes';
-import { lang } from '../store/siteStore';
 
 // A slowly flowing gradient (WebGL, CSS fallback) that a photo can melt into.
 const props = defineProps({
@@ -60,7 +59,7 @@ const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Which side the text is on: 0 left, 1 right, 3 below the photo (phones).
 let narrow = false;
-const mode = () => (narrow ? 3 : lang.value === 'ar' ? 1 : 0);
+const mode = () => (narrow ? 3 : 0);
 
 const draw = () => {
   gl.uniform2f(u.r, canvas.value.width, canvas.value.height);
@@ -137,7 +136,7 @@ onMounted(() => {
   canvas.value.classList.add('is-live');
 });
 
-watch([colors, lang], () => {
+watch(colors, () => {
   if (gl && still) {
     current = flat();
     draw();

@@ -53,23 +53,23 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
 const trustCards = [
   {
     icon: 'no-shopping',
-    title: { de: '0 Verkaufsstopps', en: '0 Shopping Stops', ar: 'بدون وقفات تسوّق' },
-    sub: { de: '100 % Urlaubszeit', en: '100% pure holiday', ar: '100% وقتك لرحلتك' },
+    title: { de: '0 Verkaufsstopps', en: '0 Shopping Stops', fr: '0 arrêt shopping' },
+    sub: { de: '100 % Urlaubszeit', en: '100% pure holiday', fr: '100 % pur plaisir' },
   },
   {
     icon: 'guide',
-    title: { de: 'Deutschsprachig', en: 'German & English', ar: 'مرشدون محترفون' },
-    sub: { de: 'Eigene Ägyptologen', en: 'Licensed Egyptologists', ar: 'أثريون مرخّصون' },
+    title: { de: 'Deutschsprachig', en: 'German & English', fr: 'Guides diplômés' },
+    sub: { de: 'Eigene Ägyptologen', en: 'Licensed Egyptologists', fr: 'Égyptologues agréés' },
   },
   {
     icon: 'all-inclusive',
-    title: { de: 'Bar vor Ort', en: 'Pay on Pick-Up', ar: 'الدفع عند الاستلام' },
-    sub: { de: 'Keine Anzahlung', en: 'No prepayment needed', ar: 'بدون أي مقدم' },
+    title: { de: 'Bar vor Ort', en: 'Pay on Pick-Up', fr: 'Paiement sur place' },
+    sub: { de: 'Keine Anzahlung', en: 'No prepayment needed', fr: 'Sans acompte' },
   },
   {
     icon: 'whatsapp',
-    title: { de: '24/7 WhatsApp', en: '24/7 WhatsApp', ar: 'واتساب 24/7' },
-    sub: { de: 'Antwort in Minuten', en: 'Reply in minutes', ar: 'رد خلال دقائق' },
+    title: { de: '24/7 WhatsApp', en: '24/7 WhatsApp', fr: 'WhatsApp 24/7' },
+    sub: { de: 'Antwort in Minuten', en: 'Reply in minutes', fr: 'Réponse en minutes' },
   },
 ];
 </script>
@@ -81,7 +81,7 @@ const trustCards = [
       <div class="mapp-greeting-row">
         <div class="mapp-location-pill">
           <BrandIcon name="destination" :size="14" />
-          <span>{{ lang === 'ar' ? 'الغردقة · البحر الأحمر' : 'Hurghada · Red Sea' }}</span>
+          <span>{{ lang === 'fr' ? 'Hurghada · Mer Rouge' : 'Hurghada · Red Sea' }}</span>
         </div>
         <RouterLink to="/gaestebuch" class="mapp-rating-chip tabular">
           <span class="mapp-star">★</span>
@@ -104,8 +104,8 @@ const trustCards = [
           :placeholder="
             lang === 'de'
               ? 'Wohin geht’s? Kairo, Luxor, Quad…'
-              : lang === 'ar'
-                ? 'إلى أين؟ القاهرة، الأقصر، كواد، جزر…'
+              : lang === 'fr'
+                ? 'Où aller ? Le Caire, Louxor, Quad, Îles…'
                 : 'Where to? Cairo, Luxor, Quad, Islands…'
           "
         />
@@ -123,7 +123,7 @@ const trustCards = [
       <!-- Instant Search Dropdown Results -->
       <div v-if="searchQuery.trim()" class="mapp-search-results">
         <div v-if="searchResults.length === 0" class="mapp-search-empty">
-          {{ lang === 'de' ? 'Keine passenden Ausflüge gefunden.' : lang === 'ar' ? 'لا توجد رحلات مطابقة.' : 'No matching tours found.' }}
+          {{ lang === 'de' ? 'Keine passenden Ausflüge gefunden.' : lang === 'fr' ? 'Aucune excursion trouvée.' : 'No matching tours found.' }}
         </div>
         <RouterLink
           v-for="t in searchResults"
@@ -174,8 +174,8 @@ const trustCards = [
             {{
               lang === 'de'
                 ? 'Private Ausflüge ab Hurghada'
-                : lang === 'ar'
-                  ? 'رحلات خاصة من الغردقة'
+                : lang === 'fr'
+                  ? 'Excursions privées depuis Hurghada'
                   : 'Private Excursions from Hurghada'
             }}
           </h2>
@@ -184,13 +184,13 @@ const trustCards = [
               {{
                 lang === 'de'
                   ? 'Ohne Verkaufsstopps · ab €25'
-                  : lang === 'ar'
-                    ? 'بدون وقفات تسوّق · بدءاً من €25'
+                  : lang === 'fr'
+                    ? 'Sans arrêt shopping · dès 25 €'
                     : 'Zero shopping stops · from €25'
               }}
             </span>
             <span class="mapp-spotlight-go">
-              {{ lang === 'de' ? 'Entdecken' : lang === 'ar' ? 'تصفح' : 'Explore' }}
+              {{ lang === 'de' ? 'Entdecken' : lang === 'fr' ? 'Découvrir' : 'Explore' }}
             </span>
           </div>
         </div>
@@ -205,7 +205,7 @@ const trustCards = [
             <BrandIcon name="compass" :size="22" />
           </span>
           <span class="mapp-shortcut-label">
-            {{ lang === 'de' ? `${siteStore.tours.length} Touren` : lang === 'ar' ? `${siteStore.tours.length} رحلة` : `${siteStore.tours.length} Tours` }}
+            {{ lang === 'de' ? `${siteStore.tours.length} Touren` : lang === 'fr' ? `${siteStore.tours.length} tours` : `${siteStore.tours.length} Tours` }}
           </span>
         </RouterLink>
 
@@ -214,7 +214,7 @@ const trustCards = [
             <BrandIcon name="pickup" :size="22" />
           </span>
           <span class="mapp-shortcut-label">
-            {{ lang === 'de' ? 'Transfer €15' : lang === 'ar' ? 'توصيل €15' : 'Transfer €15' }}
+            {{ lang === 'de' ? 'Transfer €15' : lang === 'fr' ? 'Transfert 15 €' : 'Transfer €15' }}
           </span>
         </RouterLink>
 
@@ -223,7 +223,7 @@ const trustCards = [
             <BrandIcon name="destination" :size="22" />
           </span>
           <span class="mapp-shortcut-label">
-            {{ lang === 'de' ? '9 Regionen' : lang === 'ar' ? '9 مناطق' : '9 Regions' }}
+            {{ lang === 'de' ? '9 Regionen' : lang === 'fr' ? '9 régions' : '9 Regions' }}
           </span>
         </RouterLink>
 
@@ -232,7 +232,7 @@ const trustCards = [
             <BrandIcon name="all-inclusive" :size="22" />
           </span>
           <span class="mapp-shortcut-label">
-            {{ lang === 'de' ? 'Preise' : lang === 'ar' ? 'الأسعار' : 'Prices' }}
+            {{ lang === 'de' ? 'Preise' : lang === 'fr' ? 'Tarifs' : 'Prices' }}
           </span>
         </RouterLink>
       </div>
@@ -244,12 +244,12 @@ const trustCards = [
         <h2 class="mapp-block-title">
           {{
             activeCat === 'all'
-              ? (lang === 'de' ? 'Beliebte Ausflüge' : lang === 'ar' ? 'أشهر الرحلات' : 'Popular Excursions')
+              ? (lang === 'de' ? 'Beliebte Ausflüge' : lang === 'fr' ? 'Excursions populaires' : 'Popular Excursions')
               : CATEGORY_LABELS[activeCat]?.[lang]
           }}
         </h2>
         <RouterLink to="/ausfluege" class="mapp-block-more">
-          {{ lang === 'de' ? `Alle ${siteStore.tours.length}` : lang === 'ar' ? `الكل (${siteStore.tours.length})` : `All ${siteStore.tours.length}` }}
+          {{ lang === 'de' ? `Alle ${siteStore.tours.length}` : lang === 'fr' ? `Toutes (${siteStore.tours.length})` : `All ${siteStore.tours.length}` }}
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="m9 18 6-6-6-6" />
           </svg>
@@ -280,10 +280,10 @@ const trustCards = [
     <section class="mapp-block">
       <div class="mapp-block-head">
         <h2 class="mapp-block-title">
-          {{ lang === 'de' ? 'Abholregionen' : lang === 'ar' ? 'مناطق التوصيل' : 'Pick-Up Regions' }}
+          {{ lang === 'de' ? 'Abholregionen' : lang === 'fr' ? 'Zones de prise en charge' : 'Pick-Up Regions' }}
         </h2>
         <RouterLink to="/regionen" class="mapp-block-more">
-          {{ lang === 'de' ? 'Alle 9' : lang === 'ar' ? 'كل المناطق' : 'All 9' }}
+          {{ lang === 'de' ? 'Alle 9' : lang === 'fr' ? 'Toutes (9)' : 'All 9' }}
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="m9 18 6-6-6-6" />
           </svg>
@@ -317,10 +317,10 @@ const trustCards = [
         </span>
         <div class="mapp-transfer-copy">
           <div class="mapp-transfer-title">
-            {{ lang === 'de' ? 'Flughafentransfer HRG · ab €15' : lang === 'ar' ? 'توصيل مطار الغردقة · من €15' : 'HRG Airport Transfer · from €15' }}
+            {{ lang === 'de' ? 'Flughafentransfer HRG · ab €15' : lang === 'fr' ? 'Transfert aéroport HRG · dès 15 €' : 'HRG Airport Transfer · from €15' }}
           </div>
           <div class="mapp-transfer-sub">
-            {{ lang === 'de' ? 'Privatwagen direkt zum Hotel · Bar vor Ort' : lang === 'ar' ? 'سيارة خاصة مباشرة لفندقك · الدفع عند الاستلام' : 'Private car directly to your hotel · Pay on arrival' }}
+            {{ lang === 'de' ? 'Privatwagen direkt zum Hotel · Bar vor Ort' : lang === 'fr' ? 'Voiture privée jusqu’à l’hôtel · Paiement sur place' : 'Private car directly to your hotel · Pay on arrival' }}
           </div>
         </div>
         <span class="mapp-transfer-arrow" aria-hidden="true">
@@ -335,7 +335,7 @@ const trustCards = [
     <section class="mapp-block">
       <div class="mapp-block-head">
         <h2 class="mapp-block-title">
-          {{ lang === 'de' ? 'Warum Wow Tour?' : lang === 'ar' ? 'لماذا Wow Tour؟' : 'Why Wow Tour?' }}
+          {{ lang === 'de' ? 'Warum Wow Tour?' : lang === 'fr' ? 'Pourquoi Wow Tour ?' : 'Why Wow Tour?' }}
         </h2>
       </div>
       <div class="mapp-hscroll mapp-hscroll--tight">
@@ -353,10 +353,10 @@ const trustCards = [
     <section class="mapp-block">
       <div class="mapp-block-head">
         <h2 class="mapp-block-title">
-          {{ lang === 'de' ? '5,0 ★ Gästebuch' : lang === 'ar' ? '5.0 ★ آراء ضيوفنا' : '5.0 ★ Guest Reviews' }}
+          {{ lang === 'de' ? '5,0 ★ Gästebuch' : lang === 'fr' ? '5,0 ★ Avis clients' : '5.0 ★ Guest Reviews' }}
         </h2>
         <RouterLink to="/gaestebuch" class="mapp-block-more">
-          {{ lang === 'de' ? 'Alle' : lang === 'ar' ? 'الكل' : 'All' }}
+          {{ lang === 'de' ? 'Alle' : lang === 'fr' ? 'Tous' : 'All' }}
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="m9 18 6-6-6-6" />
           </svg>
@@ -385,10 +385,10 @@ const trustCards = [
     <section class="mapp-block">
       <div class="mapp-block-head">
         <h2 class="mapp-block-title">
-          {{ lang === 'de' ? 'Ägypten-Tipps & Visum' : lang === 'ar' ? 'نصائح مصر والتأشيرة' : 'Egypt Tips & Visa' }}
+          {{ lang === 'de' ? 'Ägypten-Tipps & Visum' : lang === 'fr' ? 'Conseils Égypte & Visa' : 'Egypt Tips & Visa' }}
         </h2>
         <RouterLink to="/tipps" class="mapp-block-more">
-          {{ lang === 'de' ? 'Alle' : lang === 'ar' ? 'الكل' : 'All' }}
+          {{ lang === 'de' ? 'Alle' : lang === 'fr' ? 'Tous' : 'All' }}
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="m9 18 6-6-6-6" />
           </svg>
@@ -427,10 +427,10 @@ const trustCards = [
     <section class="mapp-section-pad mapp-bottom-pad">
       <div class="mapp-concierge">
         <div class="mapp-concierge-title">
-          {{ lang === 'de' ? 'Persönliche Beratung 24/7' : lang === 'ar' ? 'مساعدة وحجز فوري 24/7' : 'Personal Support 24/7' }}
+          {{ lang === 'de' ? 'Persönliche Beratung 24/7' : lang === 'fr' ? 'Conseil personnalisé 24/7' : 'Personal Support 24/7' }}
         </div>
         <div class="mapp-concierge-sub">
-          {{ lang === 'de' ? 'We do with love — direkt per WhatsApp oder Anfrage.' : lang === 'ar' ? 'We do with love — تواصل مباشر عبر واتساب أو نموذج الطلب.' : 'We do with love — directly via WhatsApp or inquiry.' }}
+          {{ lang === 'de' ? 'We do with love — direkt per WhatsApp oder Anfrage.' : lang === 'fr' ? 'We do with love — directement par WhatsApp ou demande.' : 'We do with love — directly via WhatsApp or inquiry.' }}
         </div>
         <div class="mapp-concierge-actions">
           <a

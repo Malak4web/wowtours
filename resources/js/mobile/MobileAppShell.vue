@@ -45,18 +45,18 @@ const isHome = computed(() => route.name === 'home');
 const screenTitle = computed(() => {
   const map = {
     excursions: UI_COPY.nav.excursions[lang.value],
-    transfers: lang.value === 'de' ? 'Flughafentransfer' : lang.value === 'ar' ? 'توصيل المطار' : 'Airport Transfer',
-    regions: lang.value === 'de' ? '9 Regionen' : lang.value === 'ar' ? '9 مناطق' : '9 Regions',
-    destinations: lang.value === 'de' ? '9 Regionen' : lang.value === 'ar' ? '9 مناطق' : '9 Regions',
-    pricelist: lang.value === 'de' ? 'Preisliste' : lang.value === 'ar' ? 'قائمة الأسعار' : 'Price List',
-    'price-list': lang.value === 'de' ? 'Preisliste' : lang.value === 'ar' ? 'قائمة الأسعار' : 'Price List',
-    guides: lang.value === 'de' ? 'Tipps & FAQ' : lang.value === 'ar' ? 'نصائح وتأشيرة' : 'Tips & FAQ',
+    transfers: lang.value === 'de' ? 'Flughafentransfer' : lang.value === 'fr' ? 'Transfert aéroport' : 'Airport Transfer',
+    regions: lang.value === 'de' ? '9 Regionen' : lang.value === 'fr' ? '9 Régions' : '9 Regions',
+    destinations: lang.value === 'de' ? '9 Regionen' : lang.value === 'fr' ? '9 Régions' : '9 Regions',
+    pricelist: lang.value === 'de' ? 'Preisliste' : lang.value === 'fr' ? 'Tarifs' : 'Price List',
+    'price-list': lang.value === 'de' ? 'Preisliste' : lang.value === 'fr' ? 'Tarifs' : 'Price List',
+    guides: lang.value === 'de' ? 'Tipps & FAQ' : lang.value === 'fr' ? 'Conseils & FAQ' : 'Tips & FAQ',
     reviews: UI_COPY.nav.reviews[lang.value],
     guestbook: UI_COPY.nav.reviews[lang.value],
     about: UI_COPY.nav.about[lang.value],
-    contact: lang.value === 'de' ? 'Kontakt & Anfrage' : lang.value === 'ar' ? 'تواصل وحجز' : 'Contact & Inquiry',
-    impressum: lang.value === 'ar' ? 'البيانات القانونية' : 'Impressum',
-    datenschutz: lang.value === 'ar' ? 'سياسة الخصوصية' : 'Datenschutz',
+    contact: lang.value === 'de' ? 'Kontakt & Anfrage' : lang.value === 'fr' ? 'Contact & demande' : 'Contact & Inquiry',
+    impressum: lang.value === 'fr' ? 'Mentions légales' : 'Impressum',
+    datenschutz: lang.value === 'fr' ? 'Confidentialité' : 'Datenschutz',
   };
   return map[route.name] || 'Wow Tour';
 });
@@ -67,7 +67,7 @@ const goBack = () => {
 };
 
 const cycleLang = () => {
-  const order = ['de', 'en', 'ar'];
+  const order = ['de', 'en', 'fr'];
   lang.value = order[(order.indexOf(lang.value) + 1) % order.length];
 };
 </script>
@@ -79,7 +79,7 @@ const cycleLang = () => {
       <button
         type="button"
         class="ma-icon-btn"
-        :aria-label="lang === 'ar' ? 'رجوع' : lang === 'en' ? 'Back' : 'Zurück'"
+        :aria-label="lang === 'fr' ? 'Retour' : lang === 'en' ? 'Back' : 'Zurück'"
         @click="goBack"
       >
         <svg class="ma-rtl-flip" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -90,7 +90,7 @@ const cycleLang = () => {
       <h1 class="ma-topbar-title">{{ screenTitle }}</h1>
 
       <button type="button" class="ma-lang-chip" @click="cycleLang">
-        {{ lang === 'ar' ? 'عربي' : lang.toUpperCase() }}
+        {{ lang.toUpperCase() }}
       </button>
     </header>
 
@@ -102,9 +102,9 @@ const cycleLang = () => {
       <div v-if="!isImmersiveDetail" class="ma-mini-legal">
         <span>© Wow Tour · We do with love</span>
         <span class="ma-mini-legal-links">
-          <RouterLink to="/impressum">{{ lang === 'ar' ? 'قانوني' : 'Impressum' }}</RouterLink>
+          <RouterLink to="/impressum">{{ lang === 'fr' ? 'Mentions légales' : 'Impressum' }}</RouterLink>
           <span>·</span>
-          <RouterLink to="/datenschutz">{{ lang === 'ar' ? 'الخصوصية' : 'Datenschutz' }}</RouterLink>
+          <RouterLink to="/datenschutz">{{ lang === 'fr' ? 'Confidentialité' : 'Datenschutz' }}</RouterLink>
         </span>
       </div>
     </main>
@@ -113,17 +113,17 @@ const cycleLang = () => {
     <nav v-if="!isImmersiveDetail" class="ma-dock" aria-label="App navigation">
       <RouterLink to="/" class="ma-dock-tab" exact-active-class="is-active">
         <span class="ma-dock-icon"><BrandIcon name="compass" :size="20" /></span>
-        <span class="ma-dock-label">{{ lang === 'de' ? 'Start' : lang === 'ar' ? 'الرئيسية' : 'Home' }}</span>
+        <span class="ma-dock-label">{{ lang === 'de' ? 'Start' : lang === 'fr' ? 'Accueil' : 'Home' }}</span>
       </RouterLink>
 
       <RouterLink to="/ausfluege" class="ma-dock-tab" active-class="is-active">
         <span class="ma-dock-icon"><BrandIcon name="destination" :size="20" /></span>
-        <span class="ma-dock-label">{{ lang === 'de' ? 'Touren' : lang === 'ar' ? 'الرحلات' : 'Tours' }}</span>
+        <span class="ma-dock-label">{{ lang === 'de' ? 'Touren' : lang === 'fr' ? 'Excursions' : 'Tours' }}</span>
       </RouterLink>
 
       <RouterLink to="/flughafentransfer" class="ma-dock-tab" active-class="is-active">
         <span class="ma-dock-icon"><BrandIcon name="pickup" :size="20" /></span>
-        <span class="ma-dock-label">{{ lang === 'de' ? 'Transfer' : lang === 'ar' ? 'التوصيل' : 'Transfer' }}</span>
+        <span class="ma-dock-label">{{ lang === 'de' ? 'Transfer' : lang === 'fr' ? 'Transfert' : 'Transfer' }}</span>
       </RouterLink>
 
       <a
@@ -144,7 +144,7 @@ const cycleLang = () => {
         @click="sheetOpen = !sheetOpen"
       >
         <span class="ma-dock-icon"><BrandIcon name="menu" :size="20" /></span>
-        <span class="ma-dock-label">{{ lang === 'de' ? 'Mehr' : lang === 'ar' ? 'المزيد' : 'More' }}</span>
+        <span class="ma-dock-label">{{ lang === 'de' ? 'Mehr' : lang === 'fr' ? 'Plus' : 'More' }}</span>
       </button>
     </nav>
 

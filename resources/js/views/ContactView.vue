@@ -27,7 +27,7 @@ import { UI_COPY } from '../data/uiCopy';
         <div class="inquiry-grid">
           <div>
             <h2 style="font-size: 1.65rem; margin-bottom: 12px">
-              {{ lang === 'de' ? 'Direkter Kontakt — 24/7 erreichbar' : lang === 'ar' ? 'تواصل مباشر على مدار الساعة 24/7' : 'Direct Contact — Available 24/7' }}
+              {{ lang === 'de' ? 'Direkter Kontakt — 24/7 erreichbar' : lang === 'fr' ? 'Contact direct — Disponible 24/7' : 'Direct Contact — Available 24/7' }}
             </h2>
             <p class="section-sub" style="margin-top: 0">
               {{ siteStore.contact.address }} · {{ siteStore.contact.register }}

@@ -16,14 +16,14 @@ const openFaq = ref('faq-shopping');
         <div class="breadcrumbs">
           <RouterLink to="/">Home</RouterLink>
           <span>/</span>
-          <span>{{ lang === 'de' ? 'Ägypten-Tipps & FAQ' : lang === 'ar' ? 'نصائح السفر والأسئلة الشائعة' : 'Egypt Guides & FAQ' }}</span>
+          <span>{{ lang === 'de' ? 'Ägypten-Tipps & FAQ' : lang === 'fr' ? 'Conseils Égypte & FAQ' : 'Egypt Guides & FAQ' }}</span>
         </div>
         <span class="horizon-rule horizon-rule--sun" style="margin-bottom: 16px" />
         <h1>
-          {{ lang === 'de' ? 'Ägypten-Ratgeber, Visum-Tipps & Häufige Fragen' : lang === 'ar' ? 'دليل السفر لمصر، التأشيرة، والأسئلة الشائعة' : 'Egypt Travel Guides, Airport Visa & FAQ' }}
+          {{ lang === 'de' ? 'Ägypten-Ratgeber, Visum-Tipps & Häufige Fragen' : lang === 'fr' ? 'Guides de voyage en Égypte, visa & FAQ' : 'Egypt Travel Guides, Airport Visa & FAQ' }}
         </h1>
         <p class="page-hero-sub">
-          {{ lang === 'de' ? 'Praktische Hinweise direkt aus Hurghada & Makadi Bay — damit Ihr Urlaub vom ersten Moment am Flughafen entspannt beginnt.' : lang === 'ar' ? 'إرشادات عملية مباشرة من الغردقة ومكادي باي لتبدأ عطلتك براحة تامة منذ لحظة الوصول.' : 'Practical tips straight from Hurghada & Makadi Bay so your holiday starts smoothly from the moment you land.' }}
+          {{ lang === 'de' ? 'Praktische Hinweise direkt aus Hurghada & Makadi Bay — damit Ihr Urlaub vom ersten Moment am Flughafen entspannt beginnt.' : lang === 'fr' ? 'Conseils pratiques directement depuis Hurghada et Makadi Bay pour commencer vos vacances en toute sérénité dès votre arrivée à l’aéroport.' : 'Practical tips straight from Hurghada & Makadi Bay so your holiday starts smoothly from the moment you land.' }}
         </p>
       </div>
     </section>

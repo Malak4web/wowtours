@@ -49,7 +49,7 @@ onUnmounted(() => {
         type="text"
         inputmode="search"
         class="ma-search-field"
-        :placeholder="lang === 'de' ? 'Preisliste durchsuchen…' : lang === 'ar' ? 'ابحث في الأسعار…' : 'Filter price list…'"
+        :placeholder="lang === 'de' ? 'Preisliste durchsuchen…' : lang === 'fr' ? 'Filtrer les tarifs…' : 'Filter price list…'"
       />
       <button v-if="search" type="button" class="ma-search-x" @click="search = ''">×</button>
     </div>
@@ -73,7 +73,7 @@ onUnmounted(() => {
         <div class="ma-price-right">
           <span class="ma-price-eur">€{{ t.price_eur }}</span>
           <button type="button" class="ma-price-btn" @click="openRequest(t)">
-            {{ lang === 'de' ? 'Anfragen' : lang === 'ar' ? 'اطلب' : 'Book' }}
+            {{ lang === 'de' ? 'Anfragen' : lang === 'fr' ? 'Réserver' : 'Book' }}
           </button>
         </div>
       </div>
@@ -86,7 +86,7 @@ onUnmounted(() => {
           <div class="app-sheet-header">
             <div>
               <div class="app-sheet-title">{{ bookingItem }}</div>
-              <div class="app-sheet-sub tabular">ab €{{ bookingPrice }}</div>
+              <div class="app-sheet-sub tabular">{{ lang === 'de' ? 'ab' : lang === 'fr' ? 'dès' : 'from' }} €{{ bookingPrice }}</div>
             </div>
             <button type="button" class="app-sheet-close" aria-label="Close" @click="bookingItem = ''">×</button>
           </div>

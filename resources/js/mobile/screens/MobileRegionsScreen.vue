@@ -58,8 +58,8 @@ const goBack = () => {
 
       <div class="ma-detail-related">
         <div class="ma-sec-head" style="padding-inline: 0; margin-bottom: 10px">
-          <h2 class="ma-sec-title">{{ lang === 'de' ? 'Beliebte Touren' : lang === 'ar' ? 'رحلات متاحة' : 'Popular Tours' }}</h2>
-          <RouterLink to="/ausfluege" class="ma-sec-link">{{ lang === 'ar' ? 'الكل' : 'All' }}</RouterLink>
+          <h2 class="ma-sec-title">{{ lang === 'de' ? 'Beliebte Touren' : lang === 'fr' ? 'Excursions populaires' : 'Popular Tours' }}</h2>
+          <RouterLink to="/ausfluege" class="ma-sec-link">{{ lang === 'fr' ? 'Toutes' : 'All' }}</RouterLink>
         </div>
         <div class="ma-deck ma-deck--flush">
           <RouterLink v-for="t in siteStore.tours.slice(0, 5)" :key="t.slug" :to="`/ausfluege/${t.slug}`" class="ma-mini-tour">
@@ -78,7 +78,7 @@ const goBack = () => {
         <strong v-else>Wow Tour</strong>
       </div>
       <button type="button" class="ma-book-dock-cta" @click="bookingOpen = true">
-        {{ lang === 'de' ? 'Anfragen' : lang === 'ar' ? 'احجز الآن' : 'Inquire' }}
+        {{ lang === 'de' ? 'Anfragen' : lang === 'fr' ? 'Demander' : 'Inquire' }}
       </button>
     </div>
 

@@ -81,7 +81,7 @@ const relatedTours = computed(() => {
 
             <div>
               <h2 style="font-size: 1.6rem; margin-bottom: 12px">
-                {{ lang === 'de' ? 'Überblick & Besonderheiten' : lang === 'ar' ? 'نظرة عامة ومميزات الرحلة' : 'Overview & Highlights' }}
+                {{ lang === 'de' ? 'Überblick & Besonderheiten' : lang === 'fr' ? 'Aperçu & points forts' : 'Overview & Highlights' }}
               </h2>
               <p style="font-size: 1.08rem; color: var(--ink-secondary); line-height: 1.65">
                 {{ tour.summary[lang] }}
@@ -141,8 +141,8 @@ const relatedTours = computed(() => {
               {{
                 lang === 'de'
                   ? `Weitere Ausflüge: ${CATEGORY_LABELS[tour.category]?.de}`
-                  : lang === 'ar'
-                    ? `رحلات أخرى في قسم: ${CATEGORY_LABELS[tour.category]?.ar}`
+                  : lang === 'fr'
+                    ? `Autres excursions : ${CATEGORY_LABELS[tour.category]?.fr}`
                     : `More in ${CATEGORY_LABELS[tour.category]?.en}`
               }}
             </h2>
@@ -180,7 +180,7 @@ const relatedTours = computed(() => {
         <span class="mobile-book-note">{{ tour.price_note[lang] }}</span>
       </div>
       <button type="button" class="btn btn-primary mobile-book-btn" @click="bookingSheetOpen = true">
-        {{ lang === 'de' ? 'Jetzt anfragen' : lang === 'ar' ? 'احجز الآن' : 'Inquire Now' }}
+        {{ lang === 'de' ? 'Jetzt anfragen' : lang === 'fr' ? 'Demander maintenant' : 'Inquire Now' }}
       </button>
     </div>
 
@@ -201,7 +201,7 @@ const relatedTours = computed(() => {
               <div class="app-sheet-title">{{ tour.title[lang] }}</div>
               <div class="app-sheet-sub tabular">{{ UI_COPY.catalog.fromPrefix[lang] }} €{{ tour.price_eur }} · {{ tour.price_note[lang] }}</div>
             </div>
-            <button type="button" class="app-sheet-close" :aria-label="lang === 'ar' ? 'إغلاق' : 'Close'" @click="bookingSheetOpen = false">
+            <button type="button" class="app-sheet-close" :aria-label="lang === 'fr' ? 'Fermer' : 'Close'" @click="bookingSheetOpen = false">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
                 <path d="M18 6 6 18M6 6l12 12" />
               </svg>

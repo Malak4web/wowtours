@@ -17,7 +17,7 @@ import { UI_COPY } from '../data/uiCopy';
         <span class="horizon-rule horizon-rule--sun" style="margin-bottom: 16px" />
         <h1>{{ UI_COPY.about.heading[lang] }}</h1>
         <p class="page-hero-sub">
-          {{ lang === 'de' ? 'Massentourismus? Nein danke! — Qualität durch Individualität · We do with love.' : lang === 'ar' ? 'لا للسياحة الجماعية المزدحمة — الجودة عبر الخصوصية · We do with love.' : 'Quality through individuality — We do with love.' }}
+          {{ lang === 'de' ? 'Massentourismus? Nein danke! — Qualität durch Individualität · We do with love.' : lang === 'fr' ? 'Tourisme de masse ? Non merci ! — La qualité par l’individualité · We do with love.' : 'Quality through individuality — We do with love.' }}
         </p>
       </div>
     </section>
@@ -27,7 +27,7 @@ import { UI_COPY } from '../data/uiCopy';
         <div class="about-grid">
           <div>
             <span class="horizon-rule" style="margin-bottom: 16px" />
-            <h2>{{ lang === 'de' ? 'Unser Konzept am Roten Meer' : lang === 'ar' ? 'رؤيتنا وضيافتنا على البحر الأحمر' : 'Our Concept on the Red Sea' }}</h2>
+            <h2>{{ lang === 'de' ? 'Unser Konzept am Roten Meer' : lang === 'fr' ? 'Notre concept sur la mer Rouge' : 'Our Concept on the Red Sea' }}</h2>
             <div class="about-story">
               <p>{{ UI_COPY.about.p1[lang] }}</p>
               <p>{{ UI_COPY.about.p2[lang] }}</p>
@@ -69,7 +69,7 @@ import { UI_COPY } from '../data/uiCopy';
             <p class="section-sub">{{ UI_COPY.promise.sub[lang] }}</p>
           </div>
           <RouterLink to="/ausfluege" class="btn btn-sun">
-            {{ lang === 'de' ? 'Ausflüge entdecken' : lang === 'ar' ? 'تصفح الرحلات' : 'Explore excursions' }}
+            {{ lang === 'de' ? 'Ausflüge entdecken' : lang === 'fr' ? 'Découvrir les excursions' : 'Explore excursions' }}
           </RouterLink>
         </div>
 
@@ -92,7 +92,7 @@ import { UI_COPY } from '../data/uiCopy';
       <div class="container" style="max-width: 860px">
         <div class="drawer-inclusions">
           <h3 style="margin-bottom: 6px; color: var(--nile-green)">
-            {{ lang === 'de' ? 'Unser Partner-Reisebüro in Deutschland' : lang === 'ar' ? 'شريكنا السياحي الرسمي في ألمانيا' : 'Our Official Travel Partner in Germany' }}
+            {{ lang === 'de' ? 'Unser Partner-Reisebüro in Deutschland' : lang === 'fr' ? 'Notre agence partenaire officielle en Allemagne' : 'Our Official Travel Partner in Germany' }}
           </h3>
           <p style="color: var(--ink-secondary); line-height: 1.65">
             <strong>reiseBörse nord</strong> — Manon Hessmann · Am Markt 10, 25474 Bönningstedt ·

@@ -69,21 +69,21 @@ const filteredTours = computed(() => {
             :placeholder="
               lang === 'de'
                 ? 'Ausflug suchen (z. B. Kairo, Luxor, Ballon, Schildkröten, Quad)…'
-                : lang === 'ar'
-                  ? 'ابحث عن رحلة (مثل القاهرة، الأقصر، المنطاد، بارادايس، كواد)…'
+                : lang === 'fr'
+                  ? 'Rechercher une excursion (ex. Le Caire, Louxor, Montgolfière, Tortues, Quad)…'
                   : 'Search excursions (e.g. Cairo, Luxor, Balloon, Turtles, Quad)…'
             "
           />
 
           <select v-model="sortBy" class="sort-select">
             <option value="default">
-              {{ lang === 'de' ? 'Sortierung: Empfohlen' : lang === 'ar' ? 'الترتيب: المقترح' : 'Sort: Recommended' }}
+              {{ lang === 'de' ? 'Sortierung: Empfohlen' : lang === 'fr' ? 'Tri : Recommandé' : 'Sort: Recommended' }}
             </option>
             <option value="price-asc">
-              {{ lang === 'de' ? 'Preis: günstig zuerst' : lang === 'ar' ? 'السعر: من الأقل للأعلى' : 'Price: Low to High' }}
+              {{ lang === 'de' ? 'Preis: günstig zuerst' : lang === 'fr' ? 'Prix : croissant' : 'Price: Low to High' }}
             </option>
             <option value="price-desc">
-              {{ lang === 'de' ? 'Preis: hoch zuerst' : lang === 'ar' ? 'السعر: من الأعلى للأقل' : 'Price: High to Low' }}
+              {{ lang === 'de' ? 'Preis: hoch zuerst' : lang === 'fr' ? 'Prix : décroissant' : 'Price: High to Low' }}
             </option>
           </select>
         </div>
@@ -106,7 +106,7 @@ const filteredTours = computed(() => {
         </div>
 
         <div v-else-if="filteredTours.length === 0" class="loading-banner">
-          {{ lang === 'de' ? 'Keine passenden Ausflüge gefunden.' : lang === 'ar' ? 'لم يتم العثور على رحلات مطابقة.' : 'No matching excursions found.' }}
+          {{ lang === 'de' ? 'Keine passenden Ausflüge gefunden.' : lang === 'fr' ? 'Aucune excursion correspondante trouvée.' : 'No matching excursions found.' }}
         </div>
 
         <div v-else class="tours-grid tours-grid--catalog">

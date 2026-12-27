@@ -37,14 +37,14 @@ const requestItem = (label) => {
         <div class="breadcrumbs">
           <RouterLink to="/">Home</RouterLink>
           <span>/</span>
-          <span>{{ lang === 'de' ? 'Preisliste' : lang === 'ar' ? 'قائمة الأسعار' : 'Price List' }}</span>
+          <span>{{ lang === 'de' ? 'Preisliste' : lang === 'fr' ? 'Liste des tarifs' : 'Price List' }}</span>
         </div>
         <span class="horizon-rule horizon-rule--sun" style="margin-bottom: 16px" />
         <h1>
-          {{ lang === 'de' ? 'Offizielle Preisliste — Alle Ausflüge & Transfers' : lang === 'ar' ? 'قائمة الأسعار الرسمية — جميع الرحلات والتوصيلات' : 'Official Price List — All Excursions & Transfers' }}
+          {{ lang === 'de' ? 'Offizielle Preisliste — Alle Ausflüge & Transfers' : lang === 'fr' ? 'Tarifs officiels — Toutes les excursions & transferts' : 'Official Price List — All Excursions & Transfers' }}
         </h1>
         <p class="page-hero-sub">
-          {{ lang === 'de' ? 'Transparente Festpreise ohne versteckte Nebenkosten und ohne Verkaufsstopps. Alle Preise verstehen sich pro Person (Transfers pro Privatfahrzeug).' : lang === 'ar' ? 'أسعار شفافة وثابتة بدون أي مصاريف مخفية وبدون وقفات تسوّق. أسعار الرحلات للفرد، وتوصيلات المطار للسيارة بالكامل.' : 'Transparent fixed prices with zero hidden fees and zero shopping stops. Excursions are per person; airport transfers are per private vehicle.' }}
+          {{ lang === 'de' ? 'Transparente Festpreise ohne versteckte Nebenkosten und ohne Verkaufsstopps. Alle Preise verstehen sich pro Person (Transfers pro Privatfahrzeug).' : lang === 'fr' ? 'Tarifs fixes et transparents, sans frais cachés ni arrêt shopping. Les excursions sont indiquées par personne et les transferts aéroport par véhicule privé.' : 'Transparent fixed prices with zero hidden fees and zero shopping stops. Excursions are per person; airport transfers are per private vehicle.' }}
         </p>
       </div>
     </section>
@@ -56,7 +56,7 @@ const requestItem = (label) => {
             v-model="search"
             type="search"
             class="search-input"
-            :placeholder="lang === 'de' ? 'In der Preisliste filtern…' : lang === 'ar' ? 'ابحث في قائمة الأسعار…' : 'Filter price list…'"
+            :placeholder="lang === 'de' ? 'In der Preisliste filtern…' : lang === 'fr' ? 'Filtrer la liste des tarifs…' : 'Filter price list…'"
           />
           <div style="display: flex; gap: 10px; flex-wrap: wrap">
             <a
@@ -65,7 +65,7 @@ const requestItem = (label) => {
               rel="noopener noreferrer"
               class="btn btn-outline"
             >
-              {{ lang === 'de' ? 'PDF Preisliste Hurghada' : lang === 'ar' ? 'تحميل قائمة أسعار الغردقة PDF' : 'PDF Price List Hurghada' }}
+              {{ lang === 'de' ? 'PDF Preisliste Hurghada' : lang === 'fr' ? 'Tarifs Hurghada (PDF)' : 'PDF Price List Hurghada' }}
             </a>
             <a
               href="/downloads/preisliste-marsa-alam-wow-tour.pdf"
@@ -73,10 +73,10 @@ const requestItem = (label) => {
               rel="noopener noreferrer"
               class="btn btn-outline"
             >
-              {{ lang === 'de' ? 'PDF Preisliste Marsa Alam' : lang === 'ar' ? 'تحميل قائمة أسعار مرسى علم PDF' : 'PDF Price List Marsa Alam' }}
+              {{ lang === 'de' ? 'PDF Preisliste Marsa Alam' : lang === 'fr' ? 'Tarifs Marsa Alam (PDF)' : 'PDF Price List Marsa Alam' }}
             </a>
             <RouterLink to="/flughafentransfer" class="btn btn-nile">
-              {{ lang === 'de' ? 'Transfer-Rechner öffnen' : lang === 'ar' ? 'حاسبة توصيل المطار' : 'Open Transfer Calculator' }}
+              {{ lang === 'de' ? 'Transfer-Rechner öffnen' : lang === 'fr' ? 'Calculateur de transfert' : 'Open Transfer Calculator' }}
             </RouterLink>
           </div>
         </div>
@@ -96,7 +96,7 @@ const requestItem = (label) => {
               <div class="mobile-price-action">
                 <span class="mobile-price-val">ab €{{ t.price_eur }}</span>
                 <button type="button" class="transfer-select-btn" @click="requestItem(t.title[lang])">
-                  {{ lang === 'de' ? 'Anfragen' : lang === 'ar' ? 'اطلب' : 'Request' }}
+                  {{ lang === 'de' ? 'Anfragen' : lang === 'fr' ? 'Demander' : 'Request' }}
                 </button>
               </div>
             </div>
@@ -106,10 +106,10 @@ const requestItem = (label) => {
             <table class="transfer-table tabular">
               <thead>
                 <tr>
-                  <th>{{ lang === 'de' ? 'Ausflug / Rundreise' : lang === 'ar' ? 'الرحلة / البرنامج' : 'Excursion / Roundtrip' }}</th>
-                  <th>{{ lang === 'de' ? 'Dauer' : lang === 'ar' ? 'المدة' : 'Duration' }}</th>
-                  <th>{{ lang === 'de' ? 'Preis' : lang === 'ar' ? 'السعر' : 'Price' }}</th>
-                  <th>{{ lang === 'de' ? 'Aktion' : lang === 'ar' ? 'طلب' : 'Action' }}</th>
+                  <th>{{ lang === 'de' ? 'Ausflug / Rundreise' : lang === 'fr' ? 'Excursion / Circuit' : 'Excursion / Roundtrip' }}</th>
+                  <th>{{ lang === 'de' ? 'Dauer' : lang === 'fr' ? 'Durée' : 'Duration' }}</th>
+                  <th>{{ lang === 'de' ? 'Preis' : lang === 'fr' ? 'Tarif' : 'Price' }}</th>
+                  <th>{{ lang === 'de' ? 'Aktion' : lang === 'fr' ? 'Action' : 'Action' }}</th>
                 </tr>
               </thead>
               <tbody>
@@ -126,7 +126,7 @@ const requestItem = (label) => {
                   </td>
                   <td>
                     <button type="button" class="transfer-select-btn" @click="requestItem(t.title[lang])">
-                      {{ lang === 'de' ? 'Anfragen' : lang === 'ar' ? 'اطلب' : 'Request' }}
+                      {{ lang === 'de' ? 'Anfragen' : lang === 'fr' ? 'Demander' : 'Request' }}
                     </button>
                   </td>
                 </tr>

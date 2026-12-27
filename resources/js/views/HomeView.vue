@@ -11,31 +11,31 @@ const heroSlides = [
   {
     image: '/assets/images/w/WowTour-01-hero-desert-sunrise.webp',
     palette: 'dawn',
-    line1: { de: 'We do with love', en: 'We do with love', ar: 'We do with love' },
+    line1: { de: 'We do with love', en: 'We do with love', fr: 'We do with love' },
     line2: {
       de: 'Bei uns sind Sie Gast, nicht Kunde.',
       en: 'Experience Egypt as a guest, not a customer.',
-      ar: 'عندنا أنت ضيف لا زبون.',
+      fr: 'Chez nous, vous êtes un invité, pas un client.',
     },
   },
   {
     image: '/assets/images/w/WowTour-03-giza-pyramids.webp',
     palette: 'gold',
-    line1: { de: 'Kairo, Luxor & Abu Simbel', en: 'Cairo, Luxor & Abu Simbel', ar: 'القاهرة والأقصر وأبو سمبل' },
+    line1: { de: 'Kairo, Luxor & Abu Simbel', en: 'Cairo, Luxor & Abu Simbel', fr: 'Le Caire, Louxor & Abou Simbel' },
     line2: {
       de: 'Privat, ruhig & ohne Verkaufsstopps.',
       en: 'Private, calm & zero shopping stops.',
-      ar: 'رحلات خاصة وهادئة بدون وقفات تسوّق.',
+      fr: 'Privé, serein & sans arrêt shopping.',
     },
   },
   {
     image: '/assets/images/w/WowTour-12-paradise-island-reef.webp',
     palette: 'reef',
-    line1: { de: 'Rotes Meer & Wüstensafari', en: 'Red Sea & Desert Safaris', ar: 'البحر الأحمر وسفاري الصحراء' },
+    line1: { de: 'Rotes Meer & Wüstensafari', en: 'Red Sea & Desert Safaris', fr: 'Mer Rouge & safaris dans le désert' },
     line2: {
       de: 'Ab Hurghada, El Gouna, Makadi & Marsa Alam.',
       en: 'From Hurghada, El Gouna, Makadi & Marsa Alam.',
-      ar: 'من الغردقة والجونة ومكادي ومرسى علم.',
+      fr: 'Depuis Hurghada, El Gouna, Makadi & Marsa Alam.',
     },
   },
 ];
@@ -130,7 +130,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
 
             <div class="hero-actions">
               <RouterLink to="/ausfluege" class="btn btn-sun">
-                {{ lang === 'de' ? `Alle ${siteStore.tours.length} Ausflüge entdecken` : lang === 'ar' ? `تصفح ${siteStore.tours.length} رحلة وبرنامجاً` : `Explore all ${siteStore.tours.length} excursions` }}
+                {{ lang === 'de' ? `Alle ${siteStore.tours.length} Ausflüge entdecken` : lang === 'fr' ? `Découvrir les ${siteStore.tours.length} excursions` : `Explore all ${siteStore.tours.length} excursions` }}
               </RouterLink>
               <RouterLink to="/kontakt" class="btn btn-ghost-light">
                 {{ UI_COPY.hero.ctaPrimary[lang] }}
@@ -198,7 +198,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
             </span>
             <div>
               <div class="quick-card-title">{{ UI_COPY.nav.excursions[lang] }}</div>
-              <div class="quick-card-sub">{{ siteStore.tours.length }} {{ lang === 'de' ? 'Touren' : lang === 'ar' ? 'رحلة' : 'Tours' }}</div>
+              <div class="quick-card-sub">{{ siteStore.tours.length }} {{ lang === 'de' ? 'Touren' : lang === 'fr' ? 'excursions' : 'Tours' }}</div>
             </div>
           </RouterLink>
 
@@ -207,7 +207,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
               <BrandIcon name="destination" :size="26" animate="pin" />
             </span>
             <div>
-              <div class="quick-card-title">{{ lang === 'de' ? '9 Regionen' : lang === 'ar' ? '9 مناطق' : '9 Regions' }}</div>
+              <div class="quick-card-title">{{ lang === 'de' ? '9 Regionen' : lang === 'fr' ? '9 régions' : '9 Regions' }}</div>
               <div class="quick-card-sub">Hurghada – Marsa Alam</div>
             </div>
           </RouterLink>
@@ -219,7 +219,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
             <div>
               <div class="quick-card-title">{{ UI_COPY.nav.transfers[lang] }}</div>
               <div class="quick-card-sub">
-                {{ lang === 'de' ? 'ab €15 privat' : lang === 'ar' ? 'من €15 خاص' : 'from €15 private' }}
+                {{ lang === 'de' ? 'ab €15 privat' : lang === 'fr' ? 'dès 15 € privé' : 'from €15 private' }}
               </div>
             </div>
           </RouterLink>
@@ -229,8 +229,8 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
               <BrandIcon name="all-inclusive" :size="26" animate="breathe" />
             </span>
             <div>
-              <div class="quick-card-title">{{ lang === 'de' ? 'Preisliste' : lang === 'ar' ? 'قائمة الأسعار' : 'Price List' }}</div>
-              <div class="quick-card-sub">{{ lang === 'de' ? 'Festpreise' : lang === 'ar' ? 'أسعار ثابتة' : 'Fixed prices' }}</div>
+              <div class="quick-card-title">{{ lang === 'de' ? 'Preisliste' : lang === 'fr' ? 'Tarifs' : 'Price List' }}</div>
+              <div class="quick-card-sub">{{ lang === 'de' ? 'Festpreise' : lang === 'fr' ? 'Prix fixes' : 'Fixed prices' }}</div>
             </div>
           </RouterLink>
 
@@ -239,7 +239,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
               <BrandIcon name="whatsapp" :size="26" animate="sway" />
             </span>
             <div>
-              <div class="quick-card-title">{{ lang === 'de' ? 'Kontakt 24/7' : lang === 'ar' ? 'تواصل 24/7' : 'Contact 24/7' }}</div>
+              <div class="quick-card-title">{{ lang === 'de' ? 'Kontakt 24/7' : lang === 'fr' ? 'Contact 24/7' : 'Contact 24/7' }}</div>
               <div class="quick-card-sub">WhatsApp &amp; Mail</div>
             </div>
           </RouterLink>
@@ -263,10 +263,10 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
           </div>
           <div style="display: flex; gap: 12px; flex-wrap: wrap">
             <RouterLink to="/ausfluege" class="btn btn-nile">
-              {{ lang === 'de' ? `Alle ${siteStore.tours.length} Ausflüge` : lang === 'ar' ? `جميع الرحلات (${siteStore.tours.length})` : `All ${siteStore.tours.length} Excursions` }}
+              {{ lang === 'de' ? `Alle ${siteStore.tours.length} Ausflüge` : lang === 'fr' ? `Toutes les ${siteStore.tours.length} excursions` : `All ${siteStore.tours.length} Excursions` }}
             </RouterLink>
             <RouterLink to="/preisliste" class="btn btn-outline">
-              {{ lang === 'de' ? 'Komplette Preisliste' : lang === 'ar' ? 'قائمة الأسعار الكاملة' : 'Full Price List' }}
+              {{ lang === 'de' ? 'Komplette Preisliste' : lang === 'fr' ? 'Liste des tarifs complète' : 'Full Price List' }}
             </RouterLink>
           </div>
         </div>
@@ -361,8 +361,8 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
                 {{
                   lang === 'de'
                     ? 'Abholung in 9 Regionen — von El Gouna bis Marsa Alam & Kairo'
-                    : lang === 'ar'
-                      ? 'الانطلاق من 9 مناطق — من الجونة حتى مرسى علم والقاهرة'
+                    : lang === 'fr'
+                      ? 'Prise en charge dans 9 régions — d’El Gouna à Marsa Alam & Le Caire'
                       : 'Pick-Up Across 9 Regions — From El Gouna to Marsa Alam & Cairo'
                 }}
               </h2>
@@ -370,14 +370,14 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
               {{
                 lang === 'de'
                   ? 'Wählen Sie Ihren Urlaubsort für passende Ausflüge, Fahrzeiten und direkte Flughafentransfers.'
-                  : lang === 'ar'
-                    ? 'اختر منطقة إقامتك للتعرف على الرحلات المتاحة، مدة الطريق، وأسعار توصيل المطار المباشرة.'
+                  : lang === 'fr'
+                    ? 'Choisissez votre lieu de séjour pour découvrir les excursions, temps de trajet et transferts privés depuis l’aéroport.'
                     : 'Select your holiday region for matching excursions, drive times, and direct private airport transfers.'
               }}
             </p>
           </div>
           <RouterLink to="/regionen" class="btn btn-outline">
-            {{ lang === 'de' ? 'Alle 9 Regionen (+3 weitere)' : lang === 'ar' ? 'كل المناطق (+3 أخرى)' : 'All 9 Regions (+3 more)' }}
+            {{ lang === 'de' ? 'Alle 9 Regionen (+3 weitere)' : lang === 'fr' ? 'Les 9 régions (+3 autres)' : 'All 9 Regions (+3 more)' }}
           </RouterLink>
         </div>
 
@@ -493,7 +493,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
 
         <div class="section-cta-center">
           <RouterLink to="/gaestebuch" class="btn btn-outline">
-            {{ lang === 'de' ? 'Alle Bewertungen im Gästebuch' : lang === 'ar' ? 'جميع التقييمات في دفتر الضيوف' : 'All Guestbook Reviews' }}
+            {{ lang === 'de' ? 'Alle Bewertungen im Gästebuch' : lang === 'fr' ? 'Tous les avis du livre d’or' : 'All Guestbook Reviews' }}
           </RouterLink>
         </div>
       </div>
@@ -510,12 +510,12 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
                 <BrandIcon name="book" :size="20" animate="float" />
               </span>
               <h2>
-                {{ lang === 'de' ? 'Ägypten-Ratgeber & Urlaubstipps' : lang === 'ar' ? 'أدلة ونصائح السفر لمصر' : 'Egypt Travel Guides & Tips' }}
+                {{ lang === 'de' ? 'Ägypten-Ratgeber & Urlaubstipps' : lang === 'fr' ? 'Guides & conseils pour l’Égypte' : 'Egypt Travel Guides & Tips' }}
               </h2>
             </div>
           </div>
           <RouterLink to="/tipps" class="btn btn-outline">
-            {{ lang === 'de' ? 'Alle Tipps & FAQ' : lang === 'ar' ? 'كل النصائح والأسئلة' : 'All Guides & FAQ' }}
+            {{ lang === 'de' ? 'Alle Tipps & FAQ' : lang === 'fr' ? 'Tous les conseils & FAQ' : 'All Guides & FAQ' }}
           </RouterLink>
         </div>
 
@@ -530,11 +530,11 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
               decoding="async"
             />
             <div class="guide-card-body">
-              <span class="guide-tag">{{ lang === 'de' ? 'Reisetipp' : lang === 'ar' ? 'دليل سفر' : 'Travel Guide' }}</span>
+              <span class="guide-tag">{{ lang === 'de' ? 'Reisetipp' : lang === 'fr' ? 'Guide pratique' : 'Travel Guide' }}</span>
               <h3>{{ guide.title[lang] }}</h3>
               <p style="color: var(--mocha-500); font-size: 0.94rem; line-height: 1.6">{{ guide.summary[lang] }}</p>
               <RouterLink :to="`/tipps#${guide.slug}`" style="font-weight: 700; color: var(--primary-600); text-decoration: none">
-                {{ lang === 'de' ? 'Mehr lesen →' : lang === 'ar' ? 'اقرأ المزيد ←' : 'Read more →' }}
+                {{ lang === 'de' ? 'Mehr lesen →' : lang === 'fr' ? 'Lire la suite →' : 'Read more →' }}
               </RouterLink>
             </div>
           </article>
@@ -553,10 +553,10 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
       <div class="cta-banner-overlay" />
       <div class="container cta-banner-inner">
         <h2>
-          {{ lang === 'de' ? 'Bereit für Ihr nächstes Ägypten-Erlebnis?' : lang === 'ar' ? 'جاهز لبدء مغامرتك القادمة في مصر؟' : 'Ready for Your Next Egypt Experience?' }}
+          {{ lang === 'de' ? 'Bereit für Ihr nächstes Ägypten-Erlebnis?' : lang === 'fr' ? 'Prêt pour votre prochaine aventure en Égypte ?' : 'Ready for Your Next Egypt Experience?' }}
         </h2>
         <p class="cta-banner-sub">
-          {{ lang === 'de' ? 'Schreiben Sie uns direkt auf WhatsApp oder senden Sie Ihre unverbindliche Anfrage — We do with love.' : lang === 'ar' ? 'تواصل معنا مباشرة عبر واتساب أو أرسل طلبك غير الملزم الآن — We do with love.' : 'Message us directly on WhatsApp or send your no-obligation inquiry — We do with love.' }}
+          {{ lang === 'de' ? 'Schreiben Sie uns direkt auf WhatsApp oder senden Sie Ihre unverbindliche Anfrage — We do with love.' : lang === 'fr' ? 'Écrivez-nous directement sur WhatsApp ou envoyez votre demande sans engagement — We do with love.' : 'Message us directly on WhatsApp or send your no-obligation inquiry — We do with love.' }}
         </p>
         <div class="section-cta-center" style="margin-top: 32px">
           <a

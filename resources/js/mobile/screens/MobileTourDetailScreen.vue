@@ -53,7 +53,7 @@ const goBack = () => {
       <div class="ma-detail-hero-scrim" />
 
       <div class="ma-detail-float-bar">
-        <button type="button" class="ma-float-circle" :aria-label="lang === 'ar' ? 'رجوع' : 'Back'" @click="goBack">
+        <button type="button" class="ma-float-circle" :aria-label="lang === 'fr' ? 'Retour' : 'Back'" @click="goBack">
           <svg class="ma-rtl-flip" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="m15 18-6-6 6-6" />
           </svg>
@@ -96,13 +96,13 @@ const goBack = () => {
       <!-- Native 3-Tab Segmented Switcher -->
       <div class="ma-seg-3" role="tablist">
         <button type="button" role="tab" :aria-selected="activeTab === 'overview'" class="ma-seg-btn" @click="activeTab = 'overview'">
-          {{ lang === 'de' ? 'Überblick' : lang === 'ar' ? 'نظرة عامة' : 'Overview' }}
+          {{ lang === 'de' ? 'Überblick' : lang === 'fr' ? 'Aperçu' : 'Overview' }}
         </button>
         <button type="button" role="tab" :aria-selected="activeTab === 'included'" class="ma-seg-btn" @click="activeTab = 'included'">
-          {{ lang === 'de' ? 'Inklusive' : lang === 'ar' ? 'يشمل' : 'Included' }}
+          {{ lang === 'de' ? 'Inklusive' : lang === 'fr' ? 'Inclus' : 'Included' }}
         </button>
         <button type="button" role="tab" :aria-selected="activeTab === 'itinerary'" class="ma-seg-btn" @click="activeTab = 'itinerary'">
-          {{ lang === 'de' ? 'Ablauf' : lang === 'ar' ? 'البرنامج' : 'Itinerary' }}
+          {{ lang === 'de' ? 'Ablauf' : lang === 'fr' ? 'Programme' : 'Itinerary' }}
         </button>
       </div>
 
@@ -114,8 +114,8 @@ const goBack = () => {
             {{
               lang === 'de'
                 ? 'Garantiert 0 Verkaufsstopps · Barzahlung erst bei Abholung'
-                : lang === 'ar'
-                  ? 'ضمان 0 وقفات تسوّق · الدفع نقداً عند الاستلام فقط'
+                : lang === 'fr'
+                  ? 'Garanti 0 arrêt commercial · Paiement en espèces sur place'
                   : 'Guaranteed 0 shopping stops · Pay cash upon pick-up'
             }}
           </span>
@@ -141,7 +141,7 @@ const goBack = () => {
       <!-- Related Tours Mini-Deck -->
       <div v-if="relatedTours.length" class="ma-detail-related">
         <h2 class="ma-sec-title" style="margin-bottom: 12px">
-          {{ lang === 'de' ? `Ähnliche Touren` : lang === 'ar' ? 'رحلات مشابهة' : 'Similar Tours' }}
+          {{ lang === 'de' ? `Ähnliche Touren` : lang === 'fr' ? 'Excursions similaires' : 'Similar Tours' }}
         </h2>
         <div class="ma-deck ma-deck--flush">
           <RouterLink v-for="rel in relatedTours" :key="rel.slug" :to="`/ausfluege/${rel.slug}`" class="ma-mini-tour">
@@ -161,7 +161,7 @@ const goBack = () => {
         <span class="ma-book-dock-note">{{ tour.price_note[lang] }}</span>
       </div>
       <button type="button" class="ma-book-dock-cta" @click="bookingOpen = true">
-        {{ lang === 'de' ? 'Jetzt anfragen' : lang === 'ar' ? 'احجز الآن' : 'Book / Inquire' }}
+        {{ lang === 'de' ? 'Jetzt anfragen' : lang === 'fr' ? 'Réserver / Demander' : 'Book / Inquire' }}
       </button>
     </div>
 

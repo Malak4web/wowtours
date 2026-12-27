@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ $lang ?? 'de' }}" dir="{{ ($lang ?? 'de') === 'ar' ? 'rtl' : 'ltr' }}">
+<html lang="{{ $lang ?? 'de' }}" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -15,7 +15,7 @@
     <link rel="canonical" href="{{ $seo['canonical'] ?? url()->current() }}" />
     <link rel="alternate" hreflang="de" href="{{ $hreflangs['de'] ?? url()->current() }}" />
     <link rel="alternate" hreflang="en" href="{{ $hreflangs['en'] ?? url()->current().'?lang=en' }}" />
-    <link rel="alternate" hreflang="ar" href="{{ $hreflangs['ar'] ?? url()->current().'?lang=ar' }}" />
+    <link rel="alternate" hreflang="fr" href="{{ $hreflangs['fr'] ?? url()->current().'?lang=fr' }}" />
     <link rel="alternate" hreflang="x-default" href="{{ $hreflangs['x-default'] ?? url()->current() }}" />
     <meta name="theme-color" content="#26A4A6" />
     <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon-16.svg" />
@@ -36,11 +36,11 @@
     <meta name="twitter:description" content="{{ $seo['description'] ?? '' }}" />
     <meta name="twitter:image" content="{{ $seo['image'] ?? '/assets/images/w/WowTour-01-hero-desert-sunrise.webp' }}" />
 
-    <!-- Brand Typography: Alegreya Sans (DE/EN) + Tajawal (AR) -->
+    <!-- Brand Typography: Alegreya Sans (DE/EN/FR) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Tajawal:wght@400;500;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap"
       rel="stylesheet"
     />
 

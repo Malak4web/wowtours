@@ -49,7 +49,7 @@ const prefillLabel = computed(() => {
             <!-- Interactive Calculator -->
             <div class="calc-card">
               <h2 style="font-size: 1.5rem; margin-bottom: 16px">
-                {{ lang === 'de' ? 'Transfer-Preisrechner (Flughafen HRG)' : lang === 'ar' ? 'حاسبة سعر توصيل مطار الغردقة' : 'Airport Transfer Price Calculator (HRG)' }}
+                {{ lang === 'de' ? 'Transfer-Preisrechner (Flughafen HRG)' : lang === 'fr' ? 'Calculateur de transfert aéroport (HRG)' : 'Airport Transfer Price Calculator (HRG)' }}
               </h2>
 
               <div class="form-grid">
@@ -63,7 +63,7 @@ const prefillLabel = computed(() => {
                 </div>
 
                 <div class="form-field">
-                  <label>{{ lang === 'de' ? 'Strecke' : lang === 'ar' ? 'نوع الرحلة' : 'Trip type' }}</label>
+                  <label>{{ lang === 'de' ? 'Strecke' : lang === 'fr' ? 'Trajet' : 'Trip type' }}</label>
                   <div class="app-segment" role="group" aria-label="Trip type">
                     <button
                       type="button"
@@ -71,7 +71,7 @@ const prefillLabel = computed(() => {
                       :aria-pressed="tripType === 'oneway'"
                       @click="tripType = 'oneway'"
                     >
-                      {{ lang === 'de' ? 'Einfach' : lang === 'ar' ? 'ذهاب فقط' : 'One-way' }}
+                      {{ lang === 'de' ? 'Einfach' : lang === 'fr' ? 'Aller simple' : 'One-way' }}
                     </button>
                     <button
                       type="button"
@@ -79,13 +79,13 @@ const prefillLabel = computed(() => {
                       :aria-pressed="tripType === 'round'"
                       @click="tripType = 'round'"
                     >
-                      {{ lang === 'de' ? 'Hin & Zurück' : lang === 'ar' ? 'ذهاب وعودة' : 'Round-trip' }}
+                      {{ lang === 'de' ? 'Hin & Zurück' : lang === 'fr' ? 'Aller-retour' : 'Round-trip' }}
                     </button>
                   </div>
                 </div>
 
                 <div class="form-field">
-                  <label>{{ lang === 'de' ? 'Fahrzeuggröße' : lang === 'ar' ? 'حجم السيارة' : 'Vehicle size' }}</label>
+                  <label>{{ lang === 'de' ? 'Fahrzeuggröße' : lang === 'fr' ? 'Véhicule' : 'Vehicle size' }}</label>
                   <div class="app-segment" role="group" aria-label="Vehicle size">
                     <button
                       type="button"
@@ -93,7 +93,7 @@ const prefillLabel = computed(() => {
                       :aria-pressed="vehicleSize === 'sedan'"
                       @click="vehicleSize = 'sedan'"
                     >
-                      {{ lang === 'de' ? 'PKW (1–4)' : lang === 'ar' ? 'سيارة (1–4)' : 'Sedan (1–4)' }}
+                      {{ lang === 'de' ? 'PKW (1–4)' : lang === 'fr' ? 'Berline (1–4)' : 'Sedan (1–4)' }}
                     </button>
                     <button
                       type="button"
@@ -101,7 +101,7 @@ const prefillLabel = computed(() => {
                       :aria-pressed="vehicleSize === 'minibus'"
                       @click="vehicleSize = 'minibus'"
                     >
-                      {{ lang === 'de' ? 'Minibus (5–8)' : lang === 'ar' ? 'ميني باص (5–8)' : 'Minibus (5–8)' }}
+                      {{ lang === 'de' ? 'Minibus (5–8)' : lang === 'fr' ? 'Minibus (5–8)' : 'Minibus (5–8)' }}
                     </button>
                   </div>
                 </div>
@@ -117,7 +117,7 @@ const prefillLabel = computed(() => {
                   </div>
                 </div>
                 <div style="font-size: 0.88rem; color: rgba(244, 238, 227, 0.9); max-width: 24ch">
-                  {{ lang === 'de' ? 'Barzahlung erst bei Abholung (EUR, USD oder EGP)' : lang === 'ar' ? 'الدفع نقداً عند الاستلام (يورو أو دولار أو جنيه)' : 'Pay cash upon pick-up (EUR, USD, or EGP)' }}
+                  {{ lang === 'de' ? 'Barzahlung erst bei Abholung (EUR, USD oder EGP)' : lang === 'fr' ? 'Paiement en espèces à la prise en charge (EUR, USD ou EGP)' : 'Pay cash upon pick-up (EUR, USD, or EGP)' }}
                 </div>
               </div>
             </div>
@@ -139,7 +139,7 @@ const prefillLabel = computed(() => {
                 <div class="mobile-route-prices">
                   <span class="mobile-route-oneway">€{{ route.one_way_eur }}</span>
                   <span class="mobile-route-round">
-                    {{ lang === 'de' ? 'Hin & Zurück' : lang === 'ar' ? 'ذهاب وعودة' : 'Round' }} €{{ route.round_trip_eur }}
+                    {{ lang === 'de' ? 'Hin & Zurück' : lang === 'fr' ? 'Aller-retour' : 'Round' }} €{{ route.round_trip_eur }}
                   </span>
                 </div>
               </button>

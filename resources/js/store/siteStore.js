@@ -1,7 +1,7 @@
 import { reactive, ref } from 'vue';
 
 const urlLang = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('lang') : null;
-export const lang = ref(['de', 'en', 'ar'].includes(urlLang) ? urlLang : 'de');
+export const lang = ref(['de', 'en', 'fr'].includes(urlLang) ? urlLang : 'de');
 
 export const siteStore = reactive({
   loaded: false,
@@ -58,11 +58,11 @@ export async function loadSiteData() {
 }
 
 export const CATEGORY_LABELS = {
-  all: { de: 'Alle Ausflüge', en: 'All Excursions', ar: 'جميع الرحلات' },
-  cairo: { de: 'Kairo & Pyramiden', en: 'Cairo & Pyramids', ar: 'القاهرة والأهرامات' },
-  luxor: { de: 'Luxor, Dendera & Assuan', en: 'Luxor, Dendera & Aswan', ar: 'الأقصر ودندرة وأسوان' },
-  sea: { de: 'Rotes Meer & Schnorcheln', en: 'Red Sea & Snorkeling', ar: 'البحر الأحمر والسنوركلينج' },
-  desert: { de: 'Wüste & Quad', en: 'Desert & Quad', ar: 'الصحراء والكواد' },
-  city: { de: 'Hurghada & El Gouna', en: 'Hurghada & El Gouna', ar: 'الغردقة والجونة' },
-  multiday: { de: 'Rundreisen (3–11 Tage)', en: 'Roundtrips (3–11 Days)', ar: 'جولات متعددة الأيام' },
+  all: { de: 'Alle Ausflüge', en: 'All Excursions', fr: 'Toutes les excursions' },
+  cairo: { de: 'Kairo & Pyramiden', en: 'Cairo & Pyramids', fr: 'Le Caire & Pyramides' },
+  luxor: { de: 'Luxor, Dendera & Assuan', en: 'Luxor, Dendera & Aswan', fr: 'Louxor, Dendérah & Assouan' },
+  sea: { de: 'Rotes Meer & Schnorcheln', en: 'Red Sea & Snorkeling', fr: 'Mer Rouge & Snorkeling' },
+  desert: { de: 'Wüste & Quad', en: 'Desert & Quad', fr: 'Désert & Quad' },
+  city: { de: 'Hurghada & El Gouna', en: 'Hurghada & El Gouna', fr: 'Hurghada & El Gouna' },
+  multiday: { de: 'Rundreisen (3–11 Tage)', en: 'Roundtrips (3–11 Days)', fr: 'Circuits (3–11 jours)' },
 };

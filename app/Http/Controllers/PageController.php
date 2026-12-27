@@ -17,7 +17,7 @@ class PageController extends Controller
     public function show(Request $request): Response|View
     {
         $path = trim($request->path(), '/');
-        $lang = in_array($request->query('lang'), ['de', 'en', 'ar'], true) ? $request->query('lang') : 'de';
+        $lang = in_array($request->query('lang'), ['de', 'en', 'fr'], true) ? $request->query('lang') : 'de';
         $baseUrl = rtrim(config('app.url', 'https://wow-tour.de'), '/');
         $cleanUrl = $path === '' ? $baseUrl.'/' : $baseUrl.'/'.$path;
         $canonical = $lang === 'de' ? $cleanUrl : $cleanUrl.'?lang='.$lang;
@@ -25,19 +25,19 @@ class PageController extends Controller
         $hreflangs = [
             'de' => $cleanUrl,
             'en' => $cleanUrl.'?lang=en',
-            'ar' => $cleanUrl.'?lang=ar',
+            'fr' => $cleanUrl.'?lang=fr',
             'x-default' => $cleanUrl,
         ];
 
         $seo = [
             'title' => match ($lang) {
                 'en' => 'Private Excursions in Egypt & Hurghada from €25 | Wow Tour',
-                'ar' => 'رحلات خاصة في مصر والغردقة بدءاً من €25 | Wow Tour',
+                'fr' => 'Excursions privées en Égypte & à Hurghada dès 25 € | Wow Tour',
                 default => 'Private Ausflüge in Ägypten & Hurghada ab €25 | Wow Tour',
             },
             'description' => match ($lang) {
                 'en' => 'Private excursions in Egypt from Hurghada, El Gouna, Makadi Bay, Soma Bay & Marsa Alam: Cairo, Luxor & Red Sea. 5.0 ★ Google (171 reviews), German guides, zero shopping stops.',
-                'ar' => 'رحلات خاصة في مصر من الغردقة والجونة ومكادي وسوما باي ومرسى علم: القاهرة والأقصر والبحر الأحمر. تقييم 5.0 على Google ومرشدون بالألمانية بدون وقفات تسوّق.',
+                'fr' => 'Excursions privées en Égypte au départ d’Hurghada, El Gouna, Makadi Bay, Soma Bay & Marsa Alam : Le Caire, Louxor & mer Rouge. 5,0 ★ Google (171 avis), sans arrêts commerciaux.',
                 default => 'Private Ausflüge in Ägypten ab Hurghada, El Gouna, Makadi Bay, Soma Bay & Marsa Alam: Kairo, Luxor & Rotes Meer. 5,0 ★ Google (171 Bewertungen) · Ohne Verkaufsstopps.',
             },
             'canonical' => $canonical,
@@ -55,7 +55,7 @@ class PageController extends Controller
         } elseif ($path === 'ausfluege') {
             $seo['title'] = match ($lang) {
                 'en' => 'All 38 Excursions & Egypt Roundtrips from Hurghada | Wow Tour',
-                'ar' => 'جميع الـ 38 رحلة وبرنامجاً في مصر من الغردقة | Wow Tour',
+                'fr' => 'Toutes les 38 excursions & circuits en Égypte depuis Hurghada | Wow Tour',
                 default => 'Alle 38 Ausflüge & Ägypten-Rundreisen ab Hurghada | Wow Tour',
             };
             $ssrHtml = $this->renderExcursionsSsr($lang);
@@ -84,7 +84,7 @@ class PageController extends Controller
         } elseif ($path === 'regionen') {
             $seo['title'] = match ($lang) {
                 'en' => '9 Red Sea & Egypt Departure Regions | Wow Tour',
-                'ar' => 'مناطق التوصيل الـ 9 على البحر الأحمر ومصر | Wow Tour',
+                'fr' => '9 régions de prise en charge en mer Rouge & Égypte | Wow Tour',
                 default => 'Alle 9 Abholregionen am Roten Meer & Kairo | Wow Tour',
             };
             $ssrHtml = $this->renderRegionsSsr($lang);
@@ -208,7 +208,7 @@ class PageController extends Controller
             '@type' => 'TravelAgency',
             '@id' => $baseUrl.'/#organization',
             'name' => 'Wow Tour Hurghada',
-            'alternateName' => ['Wow Tour', 'WOW Ausflüge', 'Wow Tour Ägypten', 'واو تور الغردقة'],
+            'alternateName' => ['Wow Tour', 'WOW Ausflüge', 'Wow Tour Ägypten', 'Wow Tour Égypte'],
             'url' => $baseUrl,
             'logo' => $baseUrl.'/assets/logo/WowTour-Latin-horizontal-full-colour.svg',
             'image' => $baseUrl.'/assets/images/w/WowTour-01-hero-desert-sunrise.webp',
@@ -352,7 +352,7 @@ class PageController extends Controller
         $tours = Tour::query()->where('is_active', true)->orderBy('sort_order')->take(12)->get();
         $h1 = match ($lang) {
             'en' => 'Private Excursions in Egypt & Hurghada — We do with love',
-            'ar' => 'رحلات خاصة في مصر والغردقة — We do with love',
+            'fr' => 'Excursions privées en Égypte & à Hurghada — We do with love',
             default => 'Private Ausflüge in Ägypten & Hurghada — We do with love',
         };
         $items = $tours->map(fn (Tour $t) => sprintf(
