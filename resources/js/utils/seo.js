@@ -1,4 +1,4 @@
-const DEFAULT_BASE_URL = 'https://wow-tour.de';
+const DEFAULT_BASE_URL = 'https://wowtoureg.com';
 
 const STATIC_SEO = {
   home: {
