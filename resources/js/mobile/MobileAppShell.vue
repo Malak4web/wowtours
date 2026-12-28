@@ -11,7 +11,7 @@ import MobileTransfersScreen from './screens/MobileTransfersScreen.vue';
 import MobileRegionsScreen from './screens/MobileRegionsScreen.vue';
 import MobilePriceListScreen from './screens/MobilePriceListScreen.vue';
 import MobileContentScreens from './screens/MobileContentScreens.vue';
-import { lang, siteStore } from '../store/siteStore';
+import { buildWhatsAppUrl, lang, localizePath, siteStore } from '../store/siteStore';
 import { UI_COPY } from '../data/uiCopy';
 import { trackEvent } from '../utils/tracking';
 
@@ -68,7 +68,12 @@ const goBack = () => {
 
 const cycleLang = () => {
   const order = ['de', 'en', 'fr'];
-  lang.value = order[(order.indexOf(lang.value) + 1) % order.length];
+  const next = order[(order.indexOf(lang.value) + 1) % order.length];
+  lang.value = next;
+  const target = localizePath(route.path, next);
+  if (target !== route.path) {
+    router.push({ path: target, query: route.query, hash: route.hash });
+  }
 };
 </script>
 
@@ -102,32 +107,32 @@ const cycleLang = () => {
       <div v-if="!isImmersiveDetail" class="ma-mini-legal">
         <span>© Wow Tour · We do with love</span>
         <span class="ma-mini-legal-links">
-          <RouterLink to="/impressum">{{ lang === 'fr' ? 'Mentions légales' : 'Impressum' }}</RouterLink>
+          <RouterLink :to="localizePath('/impressum')">{{ lang === 'fr' ? 'Mentions légales' : lang === 'en' ? 'Legal Notice' : 'Impressum' }}</RouterLink>
           <span>·</span>
-          <RouterLink to="/datenschutz">{{ lang === 'fr' ? 'Confidentialité' : 'Datenschutz' }}</RouterLink>
+          <RouterLink :to="localizePath('/datenschutz')">{{ lang === 'fr' ? 'Confidentialité' : lang === 'en' ? 'Privacy' : 'Datenschutz' }}</RouterLink>
         </span>
       </div>
     </main>
 
     <!-- Native Dark Floating Glass 5-Tab Dock (Hidden on Immersive Detail where Booking Bar lives) -->
     <nav v-if="!isImmersiveDetail" class="ma-dock" aria-label="App navigation">
-      <RouterLink to="/" class="ma-dock-tab" exact-active-class="is-active">
+      <RouterLink :to="localizePath('/')" class="ma-dock-tab" exact-active-class="is-active">
         <span class="ma-dock-icon"><BrandIcon name="compass" :size="20" /></span>
         <span class="ma-dock-label">{{ lang === 'de' ? 'Start' : lang === 'fr' ? 'Accueil' : 'Home' }}</span>
       </RouterLink>
 
-      <RouterLink to="/ausfluege" class="ma-dock-tab" active-class="is-active">
+      <RouterLink :to="localizePath('/ausfluege')" class="ma-dock-tab" active-class="is-active">
         <span class="ma-dock-icon"><BrandIcon name="destination" :size="20" /></span>
         <span class="ma-dock-label">{{ lang === 'de' ? 'Touren' : lang === 'fr' ? 'Excursions' : 'Tours' }}</span>
       </RouterLink>
 
-      <RouterLink to="/flughafentransfer" class="ma-dock-tab" active-class="is-active">
+      <RouterLink :to="localizePath('/flughafentransfer')" class="ma-dock-tab" active-class="is-active">
         <span class="ma-dock-icon"><BrandIcon name="pickup" :size="20" /></span>
         <span class="ma-dock-label">{{ lang === 'de' ? 'Transfer' : lang === 'fr' ? 'Transfert' : 'Transfer' }}</span>
       </RouterLink>
 
       <a
-        :href="`https://wa.me/${siteStore.contact.whatsappEgDigits}`"
+        :href="buildWhatsAppUrl('', 'eg')"
         target="_blank"
         rel="noopener noreferrer"
         class="ma-dock-tab ma-dock-tab--wa"

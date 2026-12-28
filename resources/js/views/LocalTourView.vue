@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import BrandIcon from '../components/BrandIcon.vue';
 import InquiryForm from '../components/InquiryForm.vue';
-import { getReviewsForCategory, lang, siteStore } from '../store/siteStore';
+import { getReviewsForCategory, lang, localizePath, siteStore } from '../store/siteStore';
 import { UI_COPY } from '../data/uiCopy';
 
 const route = useRoute();
@@ -43,11 +43,11 @@ const otherRegions = computed(() =>
     <section class="page-hero">
       <div class="container">
         <div class="breadcrumbs">
-          <RouterLink to="/">Home</RouterLink>
+          <RouterLink :to="localizePath('/')">Home</RouterLink>
           <span>/</span>
-          <RouterLink to="/regionen">{{ UI_COPY.nav.regions[lang] }}</RouterLink>
+          <RouterLink :to="localizePath('/regionen')">{{ lang === 'de' ? 'Regionen' : lang === 'fr' ? 'Régions' : 'Regions' }}</RouterLink>
           <span>/</span>
-          <RouterLink :to="`/regionen/${region.slug}`">{{ regionName }}</RouterLink>
+          <RouterLink :to="localizePath(`/regionen/${region.slug}`)">{{ regionName }}</RouterLink>
           <span>/</span>
           <span>{{ tourTitle }}</span>
         </div>
@@ -95,7 +95,7 @@ const otherRegions = computed(() =>
               <dl style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 0; font-size: 0.94rem">
                 <div>
                   <dt style="color: var(--ink-muted); font-size: 0.82rem">{{ lang === 'de' ? 'Festpreis' : lang === 'fr' ? 'Tarif fixe' : 'Fixed Price' }}</dt>
-                  <dd style="margin: 2px 0 0; font-weight: 800; color: var(--nile-green)">ab €{{ tour.price_eur }}</dd>
+                  <dd style="margin: 2px 0 0; font-weight: 800; color: var(--nile-green)">{{ UI_COPY.catalog.fromPrefix[lang] }} €{{ tour.price_eur }}</dd>
                 </div>
                 <div>
                   <dt style="color: var(--ink-muted); font-size: 0.82rem">{{ lang === 'de' ? 'Abholung' : lang === 'fr' ? 'Départ' : 'Hotel Pick-up' }}</dt>
@@ -103,7 +103,7 @@ const otherRegions = computed(() =>
                 </div>
                 <div>
                   <dt style="color: var(--ink-muted); font-size: 0.82rem">{{ lang === 'de' ? 'Verkaufsstopps' : lang === 'fr' ? 'Arrêts shopping' : 'Shopping Stops' }}</dt>
-                  <dd style="margin: 2px 0 0; font-weight: 700">0 % (Garantiert keine)</dd>
+                  <dd style="margin: 2px 0 0; font-weight: 700">{{ lang === 'de' ? '0 % (Garantiert keine)' : lang === 'fr' ? '0 % (Garanti sans)' : '0% (Guaranteed none)' }}</dd>
                 </div>
                 <div>
                   <dt style="color: var(--ink-muted); font-size: 0.82rem">{{ lang === 'de' ? 'Bezahlung' : lang === 'fr' ? 'Paiement' : 'Payment' }}</dt>
@@ -158,13 +158,13 @@ const otherRegions = computed(() =>
                 <RouterLink
                   v-for="r in otherRegions"
                   :key="r.slug"
-                  :to="`/regionen/${r.slug}/${tour.slug}`"
+                  :to="localizePath(`/regionen/${r.slug}/${tour.slug}`)"
                   class="btn btn-outline"
                   style="font-size: 0.88rem; padding: 6px 12px"
                 >
                   {{ r.name[lang] || r.name.de }}
                 </RouterLink>
-                <RouterLink :to="`/ausfluege/${tour.slug}`" class="btn btn-outline" style="font-size: 0.88rem; padding: 6px 12px">
+                <RouterLink :to="localizePath(`/ausfluege/${tour.slug}`)" class="btn btn-outline" style="font-size: 0.88rem; padding: 6px 12px">
                   {{ lang === 'de' ? 'Zur Hauptseite dieses Ausflugs' : lang === 'fr' ? 'Page principale de l’excursion' : 'Main Excursion Page' }}
                 </RouterLink>
               </div>
@@ -177,9 +177,9 @@ const otherRegions = computed(() =>
                 <span style="color: var(--ink-muted); font-size: 0.9rem">
                   {{ lang === 'de' ? 'Abholregion:' : lang === 'fr' ? 'Région :' : 'Pickup:' }} <strong>{{ regionName }}</strong>
                 </span>
-                <strong style="font-size: 1.5rem; color: var(--nile-green)">ab €{{ tour.price_eur }}</strong>
+                <strong style="font-size: 1.5rem; color: var(--nile-green)">{{ UI_COPY.catalog.fromPrefix[lang] }} €{{ tour.price_eur }}</strong>
               </div>
-              <InquiryForm :preselected="prefilledSubject" />
+              <InquiryForm :initial-item="prefilledSubject" :initial-region="regionName" :unit-price-eur="tour.price_eur" compact />
             </div>
           </aside>
         </div>

@@ -184,6 +184,16 @@ const STATIC_SEO = {
   },
 };
 
+function truncateMeta(text, max = 152) {
+  if (!text) return '';
+  const clean = String(text).replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  let slice = clean.slice(0, max);
+  const lastSpace = slice.lastIndexOf(' ');
+  if (lastSpace > 80) slice = slice.slice(0, lastSpace);
+  return `${slice.replace(/[\s,;:\-–—]+$/, '')}…`;
+}
+
 function setMeta(selector, attr, value) {
   if (!value || typeof document === 'undefined') return;
   let el = document.head.querySelector(selector);
@@ -243,7 +253,7 @@ export function syncRouteSeo(route, langCode, siteStore) {
         : code === 'fr'
           ? `${tourTitle} (dès ${tour.price_eur} €) | Wow Tour Hurghada`
           : `${tourTitle} (ab €${tour.price_eur}) | Wow Tour Hurghada`;
-    description = tourSummary.slice(0, 158);
+    description = truncateMeta(tourSummary, 152);
     if (tour.image) {
       image = tour.image.startsWith('http') ? tour.image : `${origin}${tour.image}`;
     }
@@ -278,7 +288,7 @@ export function syncRouteSeo(route, langCode, siteStore) {
     const guideTitle = guide.title?.[code] || guide.title?.de || '';
     const guideSummary = guide.summary?.[code] || guide.summary?.de || '';
     title = `${guideTitle} | Wow Tour`;
-    description = guideSummary.slice(0, 158);
+    description = truncateMeta(guideSummary, 152);
     if (guide.image) {
       image = guide.image.startsWith('http') ? guide.image : `${origin}${guide.image}`;
     }
@@ -295,7 +305,7 @@ export function syncRouteSeo(route, langCode, siteStore) {
         : code === 'fr'
           ? `Excursions privées & transferts aéroport depuis ${destName} | Wow Tour`
           : `Private Ausflüge & Flughafentransfer ab ${destName} | Wow Tour`;
-    description = destDesc.slice(0, 158);
+    description = truncateMeta(destDesc, 152);
     if (dest.image) {
       image = dest.image.startsWith('http') ? dest.image : `${origin}${dest.image}`;
     }

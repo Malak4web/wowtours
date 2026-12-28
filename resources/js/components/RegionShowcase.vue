@@ -2,7 +2,7 @@
 import { ref } from 'vue';
 import { RouterLink } from 'vue-router';
 import BrandIcon from './BrandIcon.vue';
-import { lang, siteStore } from '../store/siteStore';
+import { lang, localizePath, siteStore } from '../store/siteStore';
 
 const active = ref(0);
 </script>
@@ -13,7 +13,7 @@ const active = ref(0);
     <RouterLink
       v-for="(dest, i) in siteStore.destinations.slice(0, 6)"
       :key="dest.slug"
-      :to="`/regionen/${dest.slug}`"
+      :to="localizePath(`/regionen/${dest.slug}`)"
       class="region-panel"
       :class="{ 'is-open': active === i }"
       :style="{ '--i': i, '--push': i > active ? 1 : 0 }"
@@ -22,7 +22,13 @@ const active = ref(0);
       @focus="active = i"
     >
       <span class="region-frame">
-        <img :src="dest.image" alt="" class="region-img" decoding="async" />
+        <img
+          v-if="dest.image"
+          :src="dest.image"
+          :alt="`${dest.name[lang]} — ${dest.tagline?.[lang] || 'Wow Tour'}`"
+          class="region-img"
+          decoding="async"
+        />
         <span class="region-scrim" />
         <span class="region-label region-label--closed" aria-hidden="true">{{ dest.name[lang] }}</span>
         <span class="region-label region-label--open">

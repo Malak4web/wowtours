@@ -2,7 +2,7 @@
 import { RouterLink } from 'vue-router';
 import BrandIcon from '../components/BrandIcon.vue';
 import InquiryForm from '../components/InquiryForm.vue';
-import { lang, siteStore } from '../store/siteStore';
+import { buildWhatsAppUrl, lang, localizePath, siteStore } from '../store/siteStore';
 import { UI_COPY } from '../data/uiCopy';
 </script>
 
@@ -11,7 +11,7 @@ import { UI_COPY } from '../data/uiCopy';
     <section class="page-hero">
       <div class="container">
         <div class="breadcrumbs">
-          <RouterLink to="/">Home</RouterLink>
+          <RouterLink :to="localizePath('/')">Home</RouterLink>
           <span>/</span>
           <span>{{ UI_COPY.nav.request[lang] }}</span>
         </div>
@@ -35,7 +35,7 @@ import { UI_COPY } from '../data/uiCopy';
 
             <div class="contact-channels">
               <a
-                :href="`https://wa.me/${siteStore.contact.whatsappEgDigits}`"
+                :href="buildWhatsAppUrl('', 'eg')"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="contact-channel-card"
@@ -48,7 +48,7 @@ import { UI_COPY } from '../data/uiCopy';
               </a>
 
               <a
-                :href="`https://wa.me/${siteStore.contact.whatsappDeDigits}`"
+                :href="buildWhatsAppUrl('', 'de')"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="contact-channel-card"

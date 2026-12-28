@@ -1,7 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 import { RouterLink } from 'vue-router';
-import { lang } from '../store/siteStore';
+import { lang, localizePath } from '../store/siteStore';
 import { applyConsent, getSavedConsent } from '../utils/tracking';
 
 const visible = ref(false);
@@ -37,15 +37,15 @@ const essentialOnly = () => {
       <p class="consent-bar-text">
         <template v-if="lang === 'de'">
           Wir verwenden Cookies für eine sichere Anfrage-Abwicklung und anonyme Auswertung unserer Angebote.
-          <RouterLink to="/datenschutz">Datenschutz</RouterLink>
+          <RouterLink :to="localizePath('/datenschutz')">Datenschutz</RouterLink>
         </template>
         <template v-else-if="lang === 'fr'">
           Nous utilisons des cookies pour traiter vos demandes en toute sécurité et améliorer nos offres de manière anonyme.
-          <RouterLink to="/datenschutz">Politique de confidentialité</RouterLink>
+          <RouterLink :to="localizePath('/datenschutz')">Politique de confidentialité</RouterLink>
         </template>
         <template v-else>
           We use cookies for reliable inquiry handling and anonymous analytics to improve our tours.
-          <RouterLink to="/datenschutz">Privacy Policy</RouterLink>
+          <RouterLink :to="localizePath('/datenschutz')">Privacy Policy</RouterLink>
         </template>
       </p>
       <div class="consent-bar-actions">

@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import BrandIcon from '../components/BrandIcon.vue';
 import InquiryForm from '../components/InquiryForm.vue';
-import { lang, siteStore } from '../store/siteStore';
+import { lang, localizePath, siteStore } from '../store/siteStore';
 
 const route = useRoute();
 
@@ -98,7 +98,7 @@ const activeDest = computed(() =>
             <div v-if="activeDest.transfer_from_eur" class="drawer-price-bar" style="margin-bottom: 18px">
               <div>
                 <div class="tabular" style="font-size: 1.6rem; font-weight: 800">
-                  Transfer ab €{{ activeDest.transfer_from_eur }}
+                  {{ lang === 'de' ? 'Transfer ab' : lang === 'fr' ? 'Transfert dès' : 'Transfer from' }} €{{ activeDest.transfer_from_eur }}
                 </div>
                 <div style="font-size: 0.88rem; color: rgba(244, 238, 227, 0.9)">
                   {{ activeDest.transfer_time[lang] }}

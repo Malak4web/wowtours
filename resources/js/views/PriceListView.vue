@@ -94,7 +94,7 @@ const requestItem = (label) => {
                 <span class="mobile-price-meta">{{ t.duration[lang] }} · {{ t.price_note[lang] }}</span>
               </RouterLink>
               <div class="mobile-price-action">
-                <span class="mobile-price-val">ab €{{ t.price_eur }}</span>
+                <span class="mobile-price-val">{{ lang === 'de' ? 'ab' : lang === 'fr' ? 'dès' : 'from' }} €{{ t.price_eur }}</span>
                 <button type="button" class="transfer-select-btn" @click="requestItem(t.title[lang])">
                   {{ lang === 'de' ? 'Anfragen' : lang === 'fr' ? 'Demander' : 'Request' }}
                 </button>
@@ -122,7 +122,7 @@ const requestItem = (label) => {
                   </td>
                   <td style="color: var(--ink-muted)">{{ t.duration[lang] }}</td>
                   <td style="font-weight: 800; color: var(--nile-green); white-space: nowrap">
-                    ab €{{ t.price_eur }}
+                    {{ lang === 'de' ? 'ab' : lang === 'fr' ? 'dès' : 'from' }} €{{ t.price_eur }}
                   </td>
                   <td>
                     <button type="button" class="transfer-select-btn" @click="requestItem(t.title[lang])">

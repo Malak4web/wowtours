@@ -1534,6 +1534,11 @@ html[dir='rtl'] .review-quote {
   pointer-events: auto;
 }
 
+.floating-wa--left {
+  inset-inline-start: 24px;
+  inset-inline-end: auto;
+}
+
 .floating-wa.is-visible:hover {
   transform: translateY(-3px);
   background-color: var(--primary-50);
@@ -3113,18 +3118,26 @@ html[dir='rtl'] .hero-tick-fill {
 
 .consent-bar {
   position: fixed;
-  inset-inline: 16px;
-  bottom: 16px;
+  inset-inline-start: 20px;
+  inset-inline-end: auto;
+  bottom: 20px;
   z-index: 65;
-  max-width: 720px;
-  margin-inline: auto;
-  background-color: rgba(32, 22, 19, 0.96);
+  width: min(440px, calc(100vw - 40px));
+  background-color: rgba(32, 22, 19, 0.94);
   backdrop-filter: blur(12px);
   color: var(--silver-100);
   border: 1px solid var(--silver-800);
   border-radius: var(--radius-md);
-  padding: 16px 20px;
+  padding: 14px 16px;
   box-shadow: var(--shadow-lifted);
+}
+
+@media (max-width: 768px) {
+  .consent-bar {
+    inset-inline: 12px;
+    width: auto;
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 .consent-bar-inner {

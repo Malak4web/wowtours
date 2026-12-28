@@ -5,7 +5,7 @@ import BrandIcon from './components/BrandIcon.vue';
 import ConsentBanner from './components/ConsentBanner.vue';
 import MobileAppSheet from './components/MobileAppSheet.vue';
 import MobileAppShell from './mobile/MobileAppShell.vue';
-import { lang, loadSiteData, siteStore } from './store/siteStore';
+import { buildWhatsAppUrl, lang, loadSiteData, localizePath, siteStore } from './store/siteStore';
 import { UI_COPY } from './data/uiCopy';
 import { captureAttribution, trackEvent } from './utils/tracking';
 import { syncRouteSeo } from './utils/seo';
@@ -142,6 +142,38 @@ watch(
   }
 );
 
+const switchLang = (code) => {
+  lang.value = code;
+  const target = localizePath(route.path, code);
+  if (target !== route.path) {
+    router.push({ path: target, query: route.query, hash: route.hash });
+  }
+};
+
+const activeTourTitle = computed(() => {
+  const slug = route.params.tourSlug || route.params.slug;
+  if (!slug || (route.name !== 'tour-detail' && route.name !== 'local-tour')) return '';
+  const tour = (siteStore.tours || []).find((t) => t.slug === slug);
+  return tour ? (tour.title?.[lang.value] || tour.title?.de || '') : '';
+});
+
+const floatingWaUrl = computed(() => {
+  if (activeTourTitle.value) {
+    const msg =
+      lang.value === 'en'
+        ? `Hello Wow Tour team, I am interested in "${activeTourTitle.value}". Could you please send me details & availability?`
+        : lang.value === 'fr'
+          ? `Bonjour l’équipe Wow Tour, je suis intéressé(e) par « ${activeTourTitle.value} ». Pouvez-vous m’envoyer les disponibilités ?`
+          : `Hallo liebes Wow Tour Team, ich interessiere mich für „${activeTourTitle.value}“. Können Sie mir bitte ein Angebot senden?`;
+    return buildWhatsAppUrl(msg, 'eg', lang.value);
+  }
+  return buildWhatsAppUrl('', 'eg', lang.value);
+});
+
+const isStickyFormPage = computed(() =>
+  ['tour-detail', 'local-tour', 'destination-detail'].includes(route.name)
+);
+
 const headerLogoColor = computed(() => '/assets/logo/WowTour-Latin-horizontal-full-colour.svg');
 
 const headerLogoWhite = computed(() => '/assets/logo/WowTour-Latin-horizontal-one-colour-white.svg');
@@ -173,25 +205,25 @@ const footerLogo = computed(() => '/assets/logo/WowTour-Latin-horizontal-one-col
 
       <span v-if="isSubPage" class="mobile-screen-title">{{ mobileScreenTitle }}</span>
 
-      <RouterLink to="/" class="brand-logo-link brand-logo-stack" :class="{ 'hide-on-mobile-subpage': isSubPage }" aria-label="Wow Tour Home">
+      <RouterLink :to="localizePath('/')" class="brand-logo-link brand-logo-stack" :class="{ 'hide-on-mobile-subpage': isSubPage }" aria-label="Wow Tour Home">
         <img :src="headerLogoColor" alt="Wow Tour" class="brand-logo-img brand-logo--color" />
         <img :src="headerLogoWhite" alt="" aria-hidden="true" class="brand-logo-img brand-logo--white" />
       </RouterLink>
 
       <nav class="main-nav" aria-label="Main navigation">
-        <RouterLink to="/ausfluege" class="nav-link">{{ UI_COPY.nav.excursions[lang] }}</RouterLink>
-        <RouterLink to="/regionen" class="nav-link">
+        <RouterLink :to="localizePath('/ausfluege')" class="nav-link">{{ UI_COPY.nav.excursions[lang] }}</RouterLink>
+        <RouterLink :to="localizePath('/regionen')" class="nav-link">
           {{ lang === 'de' ? 'Regionen' : lang === 'fr' ? 'Régions' : 'Regions' }}
         </RouterLink>
-        <RouterLink to="/flughafentransfer" class="nav-link">{{ UI_COPY.nav.transfers[lang] }}</RouterLink>
-        <RouterLink to="/preisliste" class="nav-link">
+        <RouterLink :to="localizePath('/flughafentransfer')" class="nav-link">{{ UI_COPY.nav.transfers[lang] }}</RouterLink>
+        <RouterLink :to="localizePath('/preisliste')" class="nav-link">
           {{ lang === 'de' ? 'Preisliste' : lang === 'fr' ? 'Tarifs' : 'Prices' }}
         </RouterLink>
-        <RouterLink to="/tipps" class="nav-link">
+        <RouterLink :to="localizePath('/tipps')" class="nav-link">
           {{ lang === 'de' ? 'Tipps & FAQ' : lang === 'fr' ? 'Conseils & FAQ' : 'Guides' }}
         </RouterLink>
-        <RouterLink to="/gaestebuch" class="nav-link">{{ UI_COPY.nav.reviews[lang] }}</RouterLink>
-        <RouterLink to="/ueber-uns" class="nav-link">{{ UI_COPY.nav.about[lang] }}</RouterLink>
+        <RouterLink :to="localizePath('/gaestebuch')" class="nav-link">{{ UI_COPY.nav.reviews[lang] }}</RouterLink>
+        <RouterLink :to="localizePath('/ueber-uns')" class="nav-link">{{ UI_COPY.nav.about[lang] }}</RouterLink>
       </nav>
 
       <div class="header-actions">
@@ -202,13 +234,13 @@ const footerLogo = computed(() => '/assets/logo/WowTour-Latin-horizontal-one-col
             type="button"
             class="lang-btn"
             :aria-pressed="lang === code"
-            @click="lang = code"
+            @click="switchLang(code)"
           >
             {{ code.toUpperCase() }}
           </button>
         </div>
 
-        <RouterLink to="/kontakt" class="btn btn-primary header-cta">
+        <RouterLink :to="localizePath('/kontakt')" class="btn btn-primary header-cta">
           {{ UI_COPY.nav.request[lang] }}
         </RouterLink>
 
@@ -225,28 +257,28 @@ const footerLogo = computed(() => '/assets/logo/WowTour-Latin-horizontal-one-col
     </div>
 
     <div class="mobile-nav-panel" :class="{ 'is-open': mobileMenuOpen }">
-      <RouterLink to="/ausfluege" class="nav-link" @click="mobileMenuOpen = false">
+      <RouterLink :to="localizePath('/ausfluege')" class="nav-link" @click="mobileMenuOpen = false">
         {{ UI_COPY.nav.excursions[lang] }}
       </RouterLink>
-      <RouterLink to="/regionen" class="nav-link" @click="mobileMenuOpen = false">
+      <RouterLink :to="localizePath('/regionen')" class="nav-link" @click="mobileMenuOpen = false">
         {{ lang === 'de' ? 'Regionen' : lang === 'fr' ? 'Régions' : 'Regions' }}
       </RouterLink>
-      <RouterLink to="/flughafentransfer" class="nav-link" @click="mobileMenuOpen = false">
+      <RouterLink :to="localizePath('/flughafentransfer')" class="nav-link" @click="mobileMenuOpen = false">
         {{ UI_COPY.nav.transfers[lang] }}
       </RouterLink>
-      <RouterLink to="/preisliste" class="nav-link" @click="mobileMenuOpen = false">
+      <RouterLink :to="localizePath('/preisliste')" class="nav-link" @click="mobileMenuOpen = false">
         {{ lang === 'de' ? 'Preisliste' : lang === 'fr' ? 'Tarifs' : 'Price List' }}
       </RouterLink>
-      <RouterLink to="/tipps" class="nav-link" @click="mobileMenuOpen = false">
+      <RouterLink :to="localizePath('/tipps')" class="nav-link" @click="mobileMenuOpen = false">
         {{ lang === 'de' ? 'Tipps & FAQ' : lang === 'fr' ? 'Conseils & FAQ' : 'Guides & FAQ' }}
       </RouterLink>
-      <RouterLink to="/gaestebuch" class="nav-link" @click="mobileMenuOpen = false">
+      <RouterLink :to="localizePath('/gaestebuch')" class="nav-link" @click="mobileMenuOpen = false">
         {{ UI_COPY.nav.reviews[lang] }}
       </RouterLink>
-      <RouterLink to="/ueber-uns" class="nav-link" @click="mobileMenuOpen = false">
+      <RouterLink :to="localizePath('/ueber-uns')" class="nav-link" @click="mobileMenuOpen = false">
         {{ UI_COPY.nav.about[lang] }}
       </RouterLink>
-      <RouterLink to="/kontakt" class="btn btn-primary" @click="mobileMenuOpen = false">
+      <RouterLink :to="localizePath('/kontakt')" class="btn btn-primary" @click="mobileMenuOpen = false">
         {{ UI_COPY.nav.request[lang] }}
       </RouterLink>
     </div>
@@ -276,12 +308,12 @@ const footerLogo = computed(() => '/assets/logo/WowTour-Latin-horizontal-one-col
         <div>
           <div class="footer-heading">{{ UI_COPY.footer.colNav[lang] }}</div>
           <ul class="footer-links">
-            <li><RouterLink to="/ausfluege">{{ UI_COPY.nav.excursions[lang] }}</RouterLink></li>
-            <li><RouterLink to="/flughafentransfer">{{ UI_COPY.nav.transfers[lang] }}</RouterLink></li>
-            <li><RouterLink to="/preisliste">{{ lang === 'de' ? 'Preisliste' : lang === 'fr' ? 'Tarifs' : 'Price List' }}</RouterLink></li>
-            <li><RouterLink to="/tipps">{{ lang === 'de' ? 'Tipps & Visum' : lang === 'fr' ? 'Conseils & Visa' : 'Guides & Visa' }}</RouterLink></li>
-            <li><RouterLink to="/gaestebuch">{{ UI_COPY.nav.reviews[lang] }}</RouterLink></li>
-            <li><RouterLink to="/ueber-uns">{{ UI_COPY.nav.about[lang] }}</RouterLink></li>
+            <li><RouterLink :to="localizePath('/ausfluege')">{{ UI_COPY.nav.excursions[lang] }}</RouterLink></li>
+            <li><RouterLink :to="localizePath('/flughafentransfer')">{{ UI_COPY.nav.transfers[lang] }}</RouterLink></li>
+            <li><RouterLink :to="localizePath('/preisliste')">{{ lang === 'de' ? 'Preisliste' : lang === 'fr' ? 'Tarifs' : 'Price List' }}</RouterLink></li>
+            <li><RouterLink :to="localizePath('/tipps')">{{ lang === 'de' ? 'Tipps & Visum' : lang === 'fr' ? 'Conseils & Visa' : 'Guides & Visa' }}</RouterLink></li>
+            <li><RouterLink :to="localizePath('/gaestebuch')">{{ UI_COPY.nav.reviews[lang] }}</RouterLink></li>
+            <li><RouterLink :to="localizePath('/ueber-uns')">{{ UI_COPY.nav.about[lang] }}</RouterLink></li>
           </ul>
         </div>
 
@@ -289,7 +321,7 @@ const footerLogo = computed(() => '/assets/logo/WowTour-Latin-horizontal-one-col
           <div class="footer-heading">{{ UI_COPY.footer.colRegions[lang] }}</div>
           <ul class="footer-links">
             <li v-for="r in siteStore.pickupRegions" :key="r.slug">
-              <RouterLink :to="`/regionen/${r.slug}`">{{ r[lang] }}</RouterLink>
+              <RouterLink :to="localizePath(`/regionen/${r.slug}`)">{{ r[lang] }}</RouterLink>
             </li>
           </ul>
         </div>
@@ -298,12 +330,12 @@ const footerLogo = computed(() => '/assets/logo/WowTour-Latin-horizontal-one-col
           <div class="footer-heading">{{ UI_COPY.footer.colContact[lang] }}</div>
           <ul class="footer-links tabular">
             <li>
-              <a :href="`https://wa.me/${siteStore.contact.whatsappEgDigits}`" target="_blank" rel="noopener noreferrer">
+              <a :href="buildWhatsAppUrl('', 'eg')" target="_blank" rel="noopener noreferrer">
                 <span class="ltr-isolate">{{ siteStore.contact.whatsappEg }}</span> (24/7)
               </a>
             </li>
             <li>
-              <a :href="`https://wa.me/${siteStore.contact.whatsappDeDigits}`" target="_blank" rel="noopener noreferrer">
+              <a :href="buildWhatsAppUrl('', 'de')" target="_blank" rel="noopener noreferrer">
                 <span class="ltr-isolate">{{ siteStore.contact.whatsappDe }}</span>
               </a>
             </li>
@@ -317,10 +349,10 @@ const footerLogo = computed(() => '/assets/logo/WowTour-Latin-horizontal-one-col
               <span v-else class="ltr-isolate">{{ siteStore.contact.address }}</span>
             </li>
             <li style="margin-top: 8px; display: flex; gap: 14px">
-              <RouterLink to="/impressum">
+              <RouterLink :to="localizePath('/impressum')">
                 {{ lang === 'fr' ? 'Mentions légales' : lang === 'en' ? 'Legal Notice' : 'Impressum' }}
               </RouterLink>
-              <RouterLink to="/datenschutz">
+              <RouterLink :to="localizePath('/datenschutz')">
                 {{ lang === 'fr' ? 'Confidentialité' : lang === 'en' ? 'Privacy Policy' : 'Datenschutz' }}
               </RouterLink>
             </li>
@@ -335,13 +367,13 @@ const footerLogo = computed(() => '/assets/logo/WowTour-Latin-horizontal-one-col
     </div>
   </footer>
 
-  <!-- Floating 24/7 WhatsApp Button (Desktop — appears after scrolling past hero) -->
+  <!-- Floating 24/7 WhatsApp Button (Desktop — appears after scrolling past hero, shifts left on sticky-form pages to prevent overlap) -->
   <a
-    :href="`https://wa.me/${siteStore.contact.whatsappEgDigits}`"
+    :href="floatingWaUrl"
     target="_blank"
     rel="noopener noreferrer"
     class="floating-wa"
-    :class="{ 'is-visible': showFloatingWa }"
+    :class="{ 'is-visible': showFloatingWa, 'floating-wa--left': isStickyFormPage }"
     aria-label="WhatsApp 24/7"
     @click="trackEvent('contact_whatsapp', { placement: 'floating_desktop' })"
   >
@@ -359,20 +391,20 @@ const footerLogo = computed(() => '/assets/logo/WowTour-Latin-horizontal-one-col
 
   <!-- Modern Mobile App-Style 5-Tab Bottom Navigation Bar (< 768px) -->
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-    <RouterLink to="/" class="mobile-tab" exact-active-class="router-link-active">
+    <RouterLink :to="localizePath('/')" class="mobile-tab" exact-active-class="router-link-active">
       <span class="mobile-tab-pill"><BrandIcon name="compass" :size="20" /></span>
       <span>{{ lang === 'de' ? 'Start' : lang === 'fr' ? 'Accueil' : 'Home' }}</span>
     </RouterLink>
-    <RouterLink to="/ausfluege" class="mobile-tab">
+    <RouterLink :to="localizePath('/ausfluege')" class="mobile-tab">
       <span class="mobile-tab-pill"><BrandIcon name="destination" :size="20" /></span>
       <span>{{ lang === 'de' ? 'Ausflüge' : lang === 'fr' ? 'Excursions' : 'Tours' }}</span>
     </RouterLink>
-    <RouterLink to="/flughafentransfer" class="mobile-tab">
+    <RouterLink :to="localizePath('/flughafentransfer')" class="mobile-tab">
       <span class="mobile-tab-pill"><BrandIcon name="pickup" :size="20" /></span>
       <span>{{ lang === 'de' ? 'Transfer' : lang === 'fr' ? 'Transfert' : 'Transfer' }}</span>
     </RouterLink>
     <a
-      :href="`https://wa.me/${siteStore.contact.whatsappEgDigits}`"
+      :href="floatingWaUrl"
       target="_blank"
       rel="noopener noreferrer"
       class="mobile-tab mobile-tab--wa"

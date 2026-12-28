@@ -3,7 +3,7 @@ import { computed, onUnmounted, ref, watch } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import BrandIcon from '../components/BrandIcon.vue';
 import InquiryForm from '../components/InquiryForm.vue';
-import { CATEGORY_LABELS, getReviewsForCategory, lang, siteStore } from '../store/siteStore';
+import { CATEGORY_LABELS, getReviewsForCategory, lang, localizePath, siteStore } from '../store/siteStore';
 import { UI_COPY } from '../data/uiCopy';
 import { trackEvent } from '../utils/tracking';
 
@@ -40,6 +40,80 @@ const relatedTours = computed(() => {
     .slice(0, 3);
 });
 
+const tourExclusions = computed(() => {
+  if (!tour.value) return [];
+  const cat = tour.value.category;
+  const code = lang.value;
+  if (cat === 'cairo') {
+    return code === 'en'
+      ? [
+          'Drinks during lunch',
+          'Optional ticket to enter inside the Great Pyramid of Giza',
+          'Personal expenses & optional tips for driver and guide',
+        ]
+      : code === 'fr'
+        ? [
+            'Boissons pendant le déjeuner',
+            'Billet optionnel pour entrer dans la Grande Pyramide de Gizeh',
+            'Dépenses personnelles & pourboires facultatifs',
+          ]
+        : [
+            'Getränke beim Mittagessen',
+            'Optionales Ticket für das Innere der Cheops-Pyramide',
+            'Persönliche Ausgaben & freiwillige Trinkgelder für Fahrer und Guide',
+          ];
+  }
+  if (cat === 'luxor') {
+    return code === 'en'
+      ? [
+          'Drinks during lunch',
+          'Optional extra tickets (e.g. Tomb of Tutankhamun / Nefertari)',
+          'Personal expenses & optional tips for driver and guide',
+        ]
+      : code === 'fr'
+        ? [
+            'Boissons pendant le déjeuner',
+            'Billets supplémentaires optionnels (ex. tombe de Toutânkhamon / Néfertari)',
+            'Dépenses personnelles & pourboires facultatifs',
+          ]
+        : [
+            'Getränke beim Mittagessen',
+            'Optionale Zusatztickets (z. B. Grab des Tutanchamun / Nefertari)',
+            'Persönliche Ausgaben & freiwillige Trinkgelder für Fahrer und Guide',
+          ];
+  }
+  if (cat === 'sea') {
+    return code === 'en'
+      ? [
+          'Personal expenses & optional tips for the boat crew',
+          'Optional underwater photos / videos or wetsuit rental',
+        ]
+      : code === 'fr'
+        ? [
+            'Dépenses personnelles & pourboires facultatifs pour l’équipage',
+            'Photos / vidéos sous-marines optionnelles ou location de combinaison',
+          ]
+        : [
+            'Persönliche Ausgaben & freiwillige Trinkgelder für die Bootscrew',
+            'Optionale Unterwasserfotos/-videos oder Neoprenanzug-Verleih',
+          ];
+  }
+  return code === 'en'
+    ? [
+        'Drinks not explicitly listed above',
+        'Personal expenses & optional tips for driver and guide',
+      ]
+    : code === 'fr'
+      ? [
+          'Boissons non explicitement mentionnées ci-dessus',
+          'Dépenses personnelles & pourboires facultatifs',
+        ]
+      : [
+          'Nicht ausdrücklich genannte Getränke',
+          'Persönliche Ausgaben & freiwillige Trinkgelder für Fahrer und Guide',
+        ];
+});
+
 const tourReviews = computed(() => {
   if (!tour.value) return [];
   return getReviewsForCategory(tour.value.category, 3);
@@ -51,9 +125,9 @@ const tourReviews = computed(() => {
     <section class="page-hero">
       <div class="container">
         <div class="breadcrumbs">
-          <RouterLink to="/">Home</RouterLink>
+          <RouterLink :to="localizePath('/')">Home</RouterLink>
           <span>/</span>
-          <RouterLink to="/ausfluege">{{ UI_COPY.nav.excursions[lang] }}</RouterLink>
+          <RouterLink :to="localizePath('/ausfluege')">{{ UI_COPY.nav.excursions[lang] }}</RouterLink>
           <span>/</span>
           <span>{{ tour.title[lang] }}</span>
         </div>
@@ -92,7 +166,7 @@ const tourReviews = computed(() => {
               <dl style="display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin: 0 0 14px; font-size: 0.93rem">
                 <div>
                   <dt style="color: var(--ink-muted); font-size: 0.8rem">{{ lang === 'de' ? 'Festpreis' : lang === 'fr' ? 'Tarif fixe' : 'Fixed Price' }}</dt>
-                  <dd style="margin: 2px 0 0; font-weight: 800; color: var(--nile-green)">ab €{{ tour.price_eur }}</dd>
+                  <dd style="margin: 2px 0 0; font-weight: 800; color: var(--nile-green)">{{ UI_COPY.catalog.fromPrefix[lang] }} €{{ tour.price_eur }}</dd>
                 </div>
                 <div>
                   <dt style="color: var(--ink-muted); font-size: 0.8rem">{{ lang === 'de' ? 'Dauer' : lang === 'fr' ? 'Durée' : 'Duration' }}</dt>
@@ -156,6 +230,16 @@ const tourReviews = computed(() => {
               </div>
             </div>
 
+            <div v-if="tourExclusions.length" class="drawer-inclusions" style="background: rgba(32, 22, 19, 0.025)">
+              <h3 style="margin-bottom: 10px">
+                {{ lang === 'de' ? 'Nicht inklusive (Transparent)' : lang === 'fr' ? 'Non inclus (en toute transparence)' : 'Not Included (Full Transparency)' }}
+              </h3>
+              <div v-for="(exc, idx) in tourExclusions" :key="idx" class="drawer-check-row">
+                <span style="color: var(--mocha-500); flex-shrink: 0; margin-top: 2px" aria-hidden="true">–</span>
+                <span style="color: var(--ink-secondary)">{{ exc }}</span>
+              </div>
+            </div>
+
             <div>
               <h2 style="font-size: 1.6rem; margin-bottom: 18px">
                 {{ UI_COPY.drawer.itineraryTitle[lang] }}
@@ -215,7 +299,7 @@ const tourReviews = computed(() => {
               }}
             </p>
           </div>
-          <RouterLink to="/gaestebuch" class="btn btn-outline">
+          <RouterLink :to="localizePath('/gaestebuch')" class="btn btn-outline">
             {{
               lang === 'de'
                 ? `Alle ${siteStore.reviewProfiles.totalCount}+ Bewertungen`
@@ -283,7 +367,7 @@ const tourReviews = computed(() => {
                 <div class="tour-price-value tabular">
                   {{ UI_COPY.catalog.fromPrefix[lang] }} €{{ rel.price_eur }}
                 </div>
-                <RouterLink :to="`/ausfluege/${rel.slug}`" class="btn btn-nile">
+                <RouterLink :to="localizePath(`/ausfluege/${rel.slug}`)" class="btn btn-nile">
                   {{ UI_COPY.catalog.detailsBtn[lang] }}
                 </RouterLink>
               </div>

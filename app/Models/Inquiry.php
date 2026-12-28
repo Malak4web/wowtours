@@ -10,6 +10,8 @@ class Inquiry extends Model
         'reference_code',
         'language',
         'guest_name',
+        'guest_email',
+        'guest_phone',
         'region',
         'hotel',
         'item_requested',

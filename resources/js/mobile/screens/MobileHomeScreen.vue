@@ -1,10 +1,12 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { RouterLink } from 'vue-router';
+import { RouterLink, useRoute, useRouter } from 'vue-router';
 import BrandIcon from '../../components/BrandIcon.vue';
-import { CATEGORY_LABELS, lang, siteStore } from '../../store/siteStore';
+import { CATEGORY_LABELS, buildWhatsAppUrl, lang, localizePath, siteStore } from '../../store/siteStore';
 import { trackEvent } from '../../utils/tracking';
 
+const route = useRoute();
+const router = useRouter();
 const searchQuery = ref('');
 const activeCat = ref('all');
 
@@ -12,7 +14,12 @@ const logoWhite = computed(() => '/assets/logo/WowTour-Latin-horizontal-one-colo
 
 const cycleLang = () => {
   const order = ['de', 'en', 'fr'];
-  lang.value = order[(order.indexOf(lang.value) + 1) % order.length];
+  const next = order[(order.indexOf(lang.value) + 1) % order.length];
+  lang.value = next;
+  const target = localizePath(route.path, next);
+  if (target !== route.path) {
+    router.push({ path: target, query: route.query, hash: route.hash });
+  }
 };
 
 const categories = [
@@ -235,7 +242,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
         </RouterLink>
 
         <a
-          :href="`https://wa.me/${siteStore.contact.whatsappEgDigits}`"
+          :href="buildWhatsAppUrl('', 'eg')"
           target="_blank"
           rel="noopener noreferrer"
           class="ma-bento-card ma-bento-card--wa"

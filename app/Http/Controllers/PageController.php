@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\SiteDataController;
 use App\Models\Destination;
 use App\Models\Faq;
 use App\Models\Guide;
@@ -105,7 +104,9 @@ class PageController extends Controller
             $schemas[] = $this->webPageSchema($canonical, $seo['title'], $seo['description'], $lang, $baseUrl, 'CollectionPage');
             $schemas[] = $this->breadcrumbSchema([
                 ['name' => 'Home', 'url' => $baseUrl.'/'],
-                ['name' => match ($lang) { 'en' => 'Excursions', 'fr' => 'Excursions', default => 'Ausflüge' }, 'url' => $canonical],
+                ['name' => match ($lang) {
+                    'en' => 'Excursions', 'fr' => 'Excursions', default => 'Ausflüge'
+                }, 'url' => $canonical],
             ]);
             $schemas[] = $this->tourListSchema($baseUrl, $lang);
             $ssrHtml = $this->renderExcursionsSsr($lang);
@@ -127,7 +128,7 @@ class PageController extends Controller
                 } elseif ($lang === 'fr') {
                     $seo['title'] = sprintf('%s (dès %d €) | Wow Tour Hurghada', $title, $tour->price_eur);
                 }
-                $seo['description'] = mb_substr($summary, 0, 158);
+                $seo['description'] = $this->truncateMeta($summary, 152);
                 $seo['image'] = $baseUrl.$imagePath;
                 $seo['imageAlt'] = $tour->image_alt[$lang] ?? $tour->image_alt['de'] ?? $title;
                 $seo['preloadImage'] = $imagePath;
@@ -137,7 +138,9 @@ class PageController extends Controller
                 $schemas[] = $this->tourFaqSchema($tour, $lang);
                 $schemas[] = $this->breadcrumbSchema([
                     ['name' => 'Home', 'url' => $baseUrl.'/'],
-                    ['name' => match ($lang) { 'en' => 'Excursions', 'fr' => 'Excursions', default => 'Ausflüge' }, 'url' => $baseUrl.'/ausfluege'],
+                    ['name' => match ($lang) {
+                        'en' => 'Excursions', 'fr' => 'Excursions', default => 'Ausflüge'
+                    }, 'url' => $baseUrl.'/ausfluege'],
                     ['name' => $title, 'url' => $canonical],
                 ]);
                 $ssrHtml = $this->renderTourSsr($tour, $lang);
@@ -156,7 +159,9 @@ class PageController extends Controller
             $schemas[] = $this->webPageSchema($canonical, $seo['title'], $seo['description'], $lang, $baseUrl, 'CollectionPage');
             $schemas[] = $this->breadcrumbSchema([
                 ['name' => 'Home', 'url' => $baseUrl.'/'],
-                ['name' => match ($lang) { 'en' => 'Regions', 'fr' => 'Régions', default => 'Regionen' }, 'url' => $canonical],
+                ['name' => match ($lang) {
+                    'en' => 'Regions', 'fr' => 'Régions', default => 'Regionen'
+                }, 'url' => $canonical],
             ]);
             $schemas[] = $this->destinationListSchema($baseUrl, $lang);
             $ssrHtml = $this->renderRegionsSsr($lang);
@@ -196,7 +201,9 @@ class PageController extends Controller
                     $schemas[] = $this->tourFaqSchema($tour, $lang);
                     $schemas[] = $this->breadcrumbSchema([
                         ['name' => 'Home', 'url' => $baseUrl.'/'],
-                        ['name' => match ($lang) { 'en' => 'Regions', 'fr' => 'Régions', default => 'Regionen' }, 'url' => $baseUrl.'/regionen'],
+                        ['name' => match ($lang) {
+                            'en' => 'Regions', 'fr' => 'Régions', default => 'Regionen'
+                        }, 'url' => $baseUrl.'/regionen'],
                         ['name' => $regionName, 'url' => $baseUrl.'/regionen/'.$dest->slug],
                         ['name' => $tourTitle, 'url' => $canonical],
                     ]);
@@ -215,7 +222,7 @@ class PageController extends Controller
                     'fr' => sprintf('Excursions privées & transferts aéroport depuis %s | Wow Tour', $name),
                     default => sprintf('Private Ausflüge & Flughafentransfer ab %s | Wow Tour', $name),
                 };
-                $seo['description'] = mb_substr($dest->description[$lang] ?? $dest->description['de'], 0, 158);
+                $seo['description'] = $this->truncateMeta($dest->description[$lang] ?? $dest->description['de'], 152);
                 $seo['image'] = $baseUrl.$imagePath;
                 $seo['imageAlt'] = $name.' — Wow Tour';
                 $seo['preloadImage'] = $imagePath;
@@ -223,7 +230,9 @@ class PageController extends Controller
                 $schemas[] = $this->destinationSchema($dest, $baseUrl, $canonical, $lang);
                 $schemas[] = $this->breadcrumbSchema([
                     ['name' => 'Home', 'url' => $baseUrl.'/'],
-                    ['name' => match ($lang) { 'en' => 'Regions', 'fr' => 'Régions', default => 'Regionen' }, 'url' => $baseUrl.'/regionen'],
+                    ['name' => match ($lang) {
+                        'en' => 'Regions', 'fr' => 'Régions', default => 'Regionen'
+                    }, 'url' => $baseUrl.'/regionen'],
                     ['name' => $name, 'url' => $canonical],
                 ]);
                 $ssrHtml = $this->renderRegionDetailSsr($dest, $lang);
@@ -244,7 +253,9 @@ class PageController extends Controller
             $schemas[] = $this->transferFaqSchema($lang);
             $schemas[] = $this->breadcrumbSchema([
                 ['name' => 'Home', 'url' => $baseUrl.'/'],
-                ['name' => match ($lang) { 'en' => 'Airport Transfer', 'fr' => 'Transfert aéroport', default => 'Flughafentransfer' }, 'url' => $canonical],
+                ['name' => match ($lang) {
+                    'en' => 'Airport Transfer', 'fr' => 'Transfert aéroport', default => 'Flughafentransfer'
+                }, 'url' => $canonical],
             ]);
             $ssrHtml = $this->renderTransfersSsr($lang);
         } elseif ($path === 'preisliste') {
@@ -262,7 +273,9 @@ class PageController extends Controller
             $schemas[] = $this->tourListSchema($baseUrl, $lang);
             $schemas[] = $this->breadcrumbSchema([
                 ['name' => 'Home', 'url' => $baseUrl.'/'],
-                ['name' => match ($lang) { 'en' => 'Price List', 'fr' => 'Tarifs', default => 'Preisliste' }, 'url' => $canonical],
+                ['name' => match ($lang) {
+                    'en' => 'Price List', 'fr' => 'Tarifs', default => 'Preisliste'
+                }, 'url' => $canonical],
             ]);
             $ssrHtml = $this->renderPriceListSsr($lang);
         } elseif ($path === 'tipps') {
@@ -281,7 +294,9 @@ class PageController extends Controller
             $schemas[] = $this->guidesArticleSchemas($baseUrl, $canonical, $lang);
             $schemas[] = $this->breadcrumbSchema([
                 ['name' => 'Home', 'url' => $baseUrl.'/'],
-                ['name' => match ($lang) { 'en' => 'Guides & FAQ', 'fr' => 'Conseils & FAQ', default => 'Tipps & FAQ' }, 'url' => $canonical],
+                ['name' => match ($lang) {
+                    'en' => 'Guides & FAQ', 'fr' => 'Conseils & FAQ', default => 'Tipps & FAQ'
+                }, 'url' => $canonical],
             ]);
             $ssrHtml = $this->renderGuidesSsr($lang);
         } elseif (str_starts_with($path, 'tipps/')) {
@@ -298,7 +313,7 @@ class PageController extends Controller
                 $gSummary = $guide['summary'][$lang] ?? $guide['summary']['de'] ?? '';
                 $imagePath = $this->toLightImagePath($guide['image'] ?? null);
                 $seo['title'] = $gTitle.' | Wow Tour';
-                $seo['description'] = mb_substr($gSummary, 0, 158);
+                $seo['description'] = $this->truncateMeta($gSummary, 152);
                 $seo['image'] = $baseUrl.$imagePath;
                 $seo['imageAlt'] = $gTitle;
                 $seo['preloadImage'] = $imagePath;
@@ -317,7 +332,9 @@ class PageController extends Controller
                 ];
                 $schemas[] = $this->breadcrumbSchema([
                     ['name' => 'Home', 'url' => $baseUrl.'/'],
-                    ['name' => match ($lang) { 'en' => 'Guides & FAQ', 'fr' => 'Conseils & FAQ', default => 'Tipps & FAQ' }, 'url' => $baseUrl.'/tipps'],
+                    ['name' => match ($lang) {
+                        'en' => 'Guides & FAQ', 'fr' => 'Conseils & FAQ', default => 'Tipps & FAQ'
+                    }, 'url' => $baseUrl.'/tipps'],
                     ['name' => $gTitle, 'url' => $canonical],
                 ]);
                 $ssrHtml = $this->renderGuideDetailSsr($guide, $lang);
@@ -337,7 +354,9 @@ class PageController extends Controller
             $schemas[] = $this->reviewsSchema($baseUrl, $lang);
             $schemas[] = $this->breadcrumbSchema([
                 ['name' => 'Home', 'url' => $baseUrl.'/'],
-                ['name' => match ($lang) { 'en' => 'Guestbook', 'fr' => 'Livre d’or', default => 'Gästebuch' }, 'url' => $canonical],
+                ['name' => match ($lang) {
+                    'en' => 'Guestbook', 'fr' => 'Livre d’or', default => 'Gästebuch'
+                }, 'url' => $canonical],
             ]);
             $ssrHtml = $this->renderReviewsSsr($lang);
         } elseif (in_array($path, ['ueber-uns', 'kontakt', 'impressum', 'datenschutz'], true)) {
@@ -389,6 +408,7 @@ class PageController extends Controller
             $ssrHtml = match ($path) {
                 'ueber-uns' => $this->renderAboutSsr($lang),
                 'kontakt' => $this->renderContactSsr($lang),
+                'impressum', 'datenschutz' => $this->renderLegalSsr($path, $lang),
                 default => '<main><h1>'.e($seo['title']).'</h1><p>'.e($seo['description']).'</p></main>',
             };
         } else {
@@ -405,7 +425,7 @@ class PageController extends Controller
             'hreflangs' => $hreflangs,
             'schemas' => $schemas,
             'ssrHtml' => $ssrHtml,
-            'initialSiteData' => SiteDataController::buildPayload(),
+            'initialSiteData' => SiteDataController::buildPayload($lang),
             'googleTagId' => config('services.google.tag_id'),
             'googleSiteVerification' => config('services.google.site_verification'),
         ], $status);
@@ -609,6 +629,21 @@ class PageController extends Controller
             ->header('Cache-Control', 'public, max-age=3600');
     }
 
+    private function truncateMeta(string $text, int $max = 152): string
+    {
+        $clean = trim(preg_replace('/\s+/', ' ', $text) ?? $text);
+        if (mb_strlen($clean) <= $max) {
+            return $clean;
+        }
+        $slice = mb_substr($clean, 0, $max);
+        $lastSpace = mb_strrpos($slice, ' ');
+        if ($lastSpace !== false && $lastSpace > 80) {
+            $slice = mb_substr($slice, 0, $lastSpace);
+        }
+
+        return rtrim($slice, ' ,;:-–—').'…';
+    }
+
     private function toLightImagePath(?string $image): string
     {
         if (empty($image)) {
@@ -689,7 +724,7 @@ class PageController extends Controller
             'founder' => [
                 '@type' => 'Person',
                 '@id' => $baseUrl.'/#founder',
-                'name' => 'Ahmed (Wow Tour Hurghada)',
+                'name' => 'Ahmed Shehata',
                 'jobTitle' => 'Founder & Licensed Red Sea Excursion Director',
                 'image' => $baseUrl.'/assets/images/w/WowTour-ahmed-pro.webp',
                 'knowsLanguage' => ['de', 'en', 'fr', 'ar'],
@@ -1122,7 +1157,7 @@ class PageController extends Controller
             e($t->title[$lang] ?? $t->title['de']),
             $t->price_eur
         ))->implode('');
-        $faqHtml = $faqs->map(fn (Faq $f) => '<dt>'.e($f->question[$lang] ?? $f->question['de']).'</dt><dd>'.e($f->answer[$lang] ?? $f->answer['de']).'</dd>')->implode('');
+        $faqHtml = $faqs->map(fn (Faq $f) => '<div class="faq-item"><dt>'.e($f->question[$lang] ?? $f->question['de']).'</dt><dd>'.e($f->answer[$lang] ?? $f->answer['de']).'</dd></div>')->implode('');
 
         return '<main><h1>'.e($h1).'</h1><p>'.e($intro).'</p><nav><a href="/ausfluege">Alle 38 Ausflüge</a> · <a href="/flughafentransfer">Flughafentransfer ab €15</a> · <a href="/preisliste">Preisliste</a> · <a href="/regionen">9 Regionen</a> · <a href="/tipps">Tipps &amp; FAQ</a> · <a href="/gaestebuch">Gästebuch</a> · <a href="/ueber-uns">Über uns</a> · <a href="/kontakt">Kontakt</a></nav><section><h2>Beliebte Ausflüge</h2><ul>'.$items.'</ul></section><section><h2>FAQ</h2><dl>'.$faqHtml.'</dl></section></main>';
     }
@@ -1223,7 +1258,7 @@ class PageController extends Controller
         $guides = Guide::query()->where('is_published', true)->where('type', 'tip')->orderBy('sort_order')->get();
         $faqs = Faq::query()->where('is_published', true)->orderBy('sort_order')->get();
         $html = $guides->map(fn (Guide $g) => '<article id="'.e($g->slug).'"><h2>'.e($g->title[$lang] ?? $g->title['de']).'</h2><p>'.e($g->summary[$lang] ?? $g->summary['de']).'</p></article>')->implode('');
-        $faqHtml = $faqs->map(fn (Faq $f) => '<dt>'.e($f->question[$lang] ?? $f->question['de']).'</dt><dd>'.e($f->answer[$lang] ?? $f->answer['de']).'</dd>')->implode('');
+        $faqHtml = $faqs->map(fn (Faq $f) => '<div class="faq-item"><dt>'.e($f->question[$lang] ?? $f->question['de']).'</dt><dd>'.e($f->answer[$lang] ?? $f->answer['de']).'</dd></div>')->implode('');
 
         return '<main><h1>Ägypten-Ratgeber, Visum-Tipps &amp; FAQ</h1>'.$html.'<section><h2>Häufig gestellte Fragen</h2><dl>'.$faqHtml.'</dl></section></main>';
     }
@@ -1268,5 +1303,20 @@ class PageController extends Controller
     private function renderContactSsr(string $lang): string
     {
         return '<main><h1>Kontakt &amp; Buchungsanfrage — Wow Tour Hurghada (24/7)</h1><p>WhatsApp Ägypten: +20 102 238 8594 · WhatsApp Deutschland: +49 176 87338564 · E-Mail: kontakt@wow-tour.de · Adresse: 16 Makadi Resort, Makadi Bay, Hurghada, Ägypten.</p></main>';
+    }
+
+    private function renderLegalSsr(string $slug, string $lang): string
+    {
+        $guide = Guide::query()->where('slug', $slug)->first();
+        if (! $guide) {
+            return '<main><h1>'.e(ucfirst($slug)).'</h1></main>';
+        }
+        $title = $guide->title[$lang] ?? $guide->title['de'] ?? ucfirst($slug);
+        $summary = $guide->summary[$lang] ?? $guide->summary['de'] ?? '';
+        $sections = collect($guide->sections[$lang] ?? $guide->sections['de'] ?? [])
+            ->map(fn (array $s) => '<section><h2>'.e($s['heading'] ?? '').'</h2><p>'.nl2br(e($s['body'] ?? '')).'</p></section>')
+            ->implode('');
+
+        return '<main><article><h1>'.e($title).'</h1><p>'.e($summary).'</p>'.$sections.'</article></main>';
     }
 }

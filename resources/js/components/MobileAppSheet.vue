@@ -1,10 +1,21 @@
 <script setup>
 import { watch, onUnmounted } from 'vue';
-import { RouterLink } from 'vue-router';
+import { RouterLink, useRoute, useRouter } from 'vue-router';
 import BrandIcon from './BrandIcon.vue';
-import { lang, siteStore } from '../store/siteStore';
+import { buildWhatsAppUrl, lang, localizePath, siteStore } from '../store/siteStore';
 import { UI_COPY } from '../data/uiCopy';
 import { trackEvent } from '../utils/tracking';
+
+const route = useRoute();
+const router = useRouter();
+
+const switchLang = (code) => {
+  lang.value = code;
+  const target = localizePath(route.path, code);
+  if (target !== route.path) {
+    router.push({ path: target, query: route.query, hash: route.hash });
+  }
+};
 
 const props = defineProps({
   open: { type: Boolean, default: false },
@@ -126,7 +137,7 @@ const menuRows = [
             type="button"
             class="app-sheet-lang-btn"
             :aria-pressed="lang === code"
-            @click="lang = code"
+            @click="switchLang(code)"
           >
             {{ code === 'de' ? 'Deutsch' : code === 'en' ? 'English' : 'Français' }}
           </button>
@@ -137,7 +148,7 @@ const menuRows = [
           <RouterLink
             v-for="row in menuRows"
             :key="row.to"
-            :to="row.to"
+            :to="localizePath(row.to)"
             class="app-sheet-row"
             @click="close"
           >
@@ -158,11 +169,11 @@ const menuRows = [
 
         <!-- Bottom Primary Actions -->
         <div class="app-sheet-footer">
-          <RouterLink to="/kontakt" class="btn btn-primary app-sheet-cta" @click="close">
+          <RouterLink :to="localizePath('/kontakt')" class="btn btn-primary app-sheet-cta" @click="close">
             {{ UI_COPY.nav.request[lang] }}
           </RouterLink>
           <a
-            :href="`https://wa.me/${siteStore.contact.whatsappEgDigits}`"
+            :href="buildWhatsAppUrl('', 'eg')"
             target="_blank"
             rel="noopener noreferrer"
             class="app-sheet-wa"

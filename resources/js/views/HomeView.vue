@@ -4,18 +4,24 @@ import { RouterLink } from 'vue-router';
 import BrandIcon from '../components/BrandIcon.vue';
 import LivingSky from '../components/LivingSky.vue';
 import RegionShowcase from '../components/RegionShowcase.vue';
-import { CATEGORY_LABELS, getReviewTourLink, lang, siteStore } from '../store/siteStore';
+import { CATEGORY_LABELS, buildWhatsAppUrl, getReviewTourLink, lang, localizePath, siteStore } from '../store/siteStore';
 import { UI_COPY } from '../data/uiCopy';
+
+const openFaq = ref('faq-shopping');
 
 const heroSlides = [
   {
     image: '/assets/images/w/WowTour-01-hero-desert-sunrise.webp',
     palette: 'dawn',
-    line1: { de: 'We do with love', en: 'We do with love', fr: 'We do with love' },
+    line1: {
+      de: 'Ägypten erleben,',
+      en: 'Experience Egypt,',
+      fr: 'Vivez l’Égypte,',
+    },
     line2: {
-      de: 'Bei uns sind Sie Gast, nicht Kunde.',
-      en: 'Experience Egypt as a guest, not a customer.',
-      fr: 'Chez nous, vous êtes un invité, pas un client.',
+      de: 'als Gast, nicht Kunde.',
+      en: 'as a guest, not a customer.',
+      fr: 'en hôte, pas en client.',
     },
   },
   {
@@ -129,20 +135,20 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
             <p class="hero-lead">{{ UI_COPY.hero.lead[lang] }}</p>
 
             <div class="hero-actions">
-              <RouterLink to="/ausfluege" class="btn btn-sun">
+              <RouterLink :to="localizePath('/ausfluege')" class="btn btn-sun">
                 {{ lang === 'de' ? `Alle ${siteStore.tours.length} Ausflüge entdecken` : lang === 'fr' ? `Découvrir les ${siteStore.tours.length} excursions` : `Explore all ${siteStore.tours.length} excursions` }}
               </RouterLink>
-              <RouterLink to="/kontakt" class="btn btn-ghost-light">
+              <RouterLink :to="localizePath('/kontakt')" class="btn btn-ghost-light">
                 {{ UI_COPY.hero.ctaPrimary[lang] }}
               </RouterLink>
             </div>
 
             <div class="hero-trust-strip tabular">
-              <RouterLink to="/gaestebuch" class="hero-trust-item" style="text-decoration: none">
+              <RouterLink :to="localizePath('/gaestebuch')" class="hero-trust-item" style="text-decoration: none">
                 <span class="hero-trust-dot" />
                 {{ UI_COPY.hero.trust1[lang] }}
               </RouterLink>
-              <RouterLink to="/gaestebuch" class="hero-trust-item" style="text-decoration: none">
+              <RouterLink :to="localizePath('/gaestebuch')" class="hero-trust-item" style="text-decoration: none">
                 <span class="hero-trust-dot" />
                 {{ UI_COPY.hero.trust2[lang] }}
               </RouterLink>
@@ -202,7 +208,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
     <section class="quick-links-wrap" aria-label="Quick navigation">
       <div class="container">
         <div class="quick-links-grid">
-          <RouterLink to="/ausfluege" class="quick-card">
+          <RouterLink :to="localizePath('/ausfluege')" class="quick-card">
             <span class="quick-tile quick-tile--teal-orange">
               <BrandIcon name="compass" :size="26" animate="compass" />
             </span>
@@ -212,7 +218,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
             </div>
           </RouterLink>
 
-          <RouterLink to="/regionen" class="quick-card">
+          <RouterLink :to="localizePath('/regionen')" class="quick-card">
             <span class="quick-tile quick-tile--azure">
               <BrandIcon name="destination" :size="26" animate="pin" />
             </span>
@@ -222,7 +228,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
             </div>
           </RouterLink>
 
-          <RouterLink to="/flughafentransfer" class="quick-card">
+          <RouterLink :to="localizePath('/flughafentransfer')" class="quick-card">
             <span class="quick-tile quick-tile--mocha-orange">
               <BrandIcon name="pickup" :size="26" animate="float" />
             </span>
@@ -234,7 +240,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
             </div>
           </RouterLink>
 
-          <RouterLink to="/preisliste" class="quick-card">
+          <RouterLink :to="localizePath('/preisliste')" class="quick-card">
             <span class="quick-tile quick-tile--orange-mocha">
               <BrandIcon name="all-inclusive" :size="26" animate="breathe" />
             </span>
@@ -244,7 +250,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
             </div>
           </RouterLink>
 
-          <RouterLink to="/kontakt" class="quick-card">
+          <RouterLink :to="localizePath('/kontakt')" class="quick-card">
             <span class="quick-tile quick-tile--teal-azure">
               <BrandIcon name="whatsapp" :size="26" animate="sway" />
             </span>
@@ -272,10 +278,10 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
             <p class="section-sub">{{ UI_COPY.catalog.sub[lang] }}</p>
           </div>
           <div style="display: flex; gap: 12px; flex-wrap: wrap">
-            <RouterLink to="/ausfluege" class="btn btn-nile">
+            <RouterLink :to="localizePath('/ausfluege')" class="btn btn-nile">
               {{ lang === 'de' ? `Alle ${siteStore.tours.length} Ausflüge` : lang === 'fr' ? `Toutes les ${siteStore.tours.length} excursions` : `All ${siteStore.tours.length} Excursions` }}
             </RouterLink>
-            <RouterLink to="/preisliste" class="btn btn-outline">
+            <RouterLink :to="localizePath('/preisliste')" class="btn btn-outline">
               {{ lang === 'de' ? 'Komplette Preisliste' : lang === 'fr' ? 'Liste des tarifs complète' : 'Full Price List' }}
             </RouterLink>
           </div>
@@ -352,7 +358,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
                   <div class="tour-price-incl">{{ tour.price_note[lang] }}</div>
                 </div>
 
-                <RouterLink :to="`/ausfluege/${tour.slug}`" class="btn btn-nile">
+                <RouterLink :to="localizePath(`/ausfluege/${tour.slug}`)" class="btn btn-nile">
                   {{ UI_COPY.catalog.detailsBtn[lang] }}
                 </RouterLink>
               </div>
@@ -386,7 +392,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
               }}
             </p>
           </div>
-          <RouterLink to="/regionen" class="btn btn-outline">
+          <RouterLink :to="localizePath('/regionen')" class="btn btn-outline">
             {{ lang === 'de' ? 'Alle 9 Regionen (+3 weitere)' : lang === 'fr' ? 'Les 9 régions (+3 autres)' : 'All 9 Regions (+3 more)' }}
           </RouterLink>
         </div>
@@ -521,7 +527,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
         </div>
 
         <div class="section-cta-center">
-          <RouterLink to="/gaestebuch" class="btn btn-nile">
+          <RouterLink :to="localizePath('/gaestebuch')" class="btn btn-nile">
             {{
               lang === 'de'
                 ? `Alle ${siteStore.reviewProfiles.totalCount}+ Bewertungen entdecken`
@@ -557,7 +563,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
               </h2>
             </div>
           </div>
-          <RouterLink to="/tipps" class="btn btn-outline">
+          <RouterLink :to="localizePath('/tipps')" class="btn btn-outline">
             {{ lang === 'de' ? 'Alle Tipps & FAQ' : lang === 'fr' ? 'Tous les conseils & FAQ' : 'All Guides & FAQ' }}
           </RouterLink>
         </div>
@@ -576,11 +582,43 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
               <span class="guide-tag">{{ lang === 'de' ? 'Reisetipp' : lang === 'fr' ? 'Guide pratique' : 'Travel Guide' }}</span>
               <h3>{{ guide.title[lang] }}</h3>
               <p style="color: var(--mocha-500); font-size: 0.94rem; line-height: 1.6">{{ guide.summary[lang] }}</p>
-              <RouterLink :to="`/tipps#${guide.slug}`" style="font-weight: 700; color: var(--primary-600); text-decoration: none">
+              <RouterLink :to="localizePath(`/tipps/${guide.slug}`)" style="font-weight: 700; color: var(--primary-600); text-decoration: none">
                 {{ lang === 'de' ? 'Mehr lesen →' : lang === 'fr' ? 'Lire la suite →' : 'Read more →' }}
               </RouterLink>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7b. Visible FAQ Section (Matches FAQPage JSON-LD & Speakable .faq-item) -->
+    <section v-if="siteStore.faqs.length" class="section section--sand-light">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="horizon-rule" style="margin-bottom: 14px" />
+            <h2>{{ UI_COPY.faq.heading[lang] }}</h2>
+          </div>
+          <RouterLink :to="localizePath('/tipps')" class="btn btn-outline">
+            {{ lang === 'de' ? 'Alle Tipps & FAQ' : lang === 'fr' ? 'Tous les conseils & FAQ' : 'All Guides & FAQ' }}
+          </RouterLink>
+        </div>
+
+        <div class="faq-list">
+          <div v-for="faq in siteStore.faqs" :key="faq.slug" class="faq-item">
+            <button
+              type="button"
+              class="faq-trigger"
+              :aria-expanded="openFaq === faq.slug"
+              @click="openFaq = openFaq === faq.slug ? '' : faq.slug"
+            >
+              <span>{{ faq.question[lang] || faq.question.de }}</span>
+              <BrandIcon name="chevron" :size="20" :open="openFaq === faq.slug" />
+            </button>
+            <div v-show="openFaq === faq.slug" class="faq-answer">
+              {{ faq.answer[lang] || faq.answer.de }}
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -603,7 +641,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
         </p>
         <div class="section-cta-center" style="margin-top: 32px">
           <a
-            :href="`https://wa.me/${siteStore.contact.whatsappEgDigits}`"
+            :href="buildWhatsAppUrl()"
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-white-wa"
@@ -613,7 +651,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
             </span>
             WhatsApp 24/7
           </a>
-          <RouterLink to="/kontakt" class="btn btn-ghost-light">
+          <RouterLink :to="localizePath('/kontakt')" class="btn btn-ghost-light">
             {{ UI_COPY.nav.request[lang] }}
           </RouterLink>
         </div>

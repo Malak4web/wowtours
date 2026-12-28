@@ -9,19 +9,138 @@ use App\Models\Review;
 use App\Models\Tour;
 use App\Models\TransferRoute;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 
 class SiteDataController extends Controller
 {
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
-        return response()->json(self::buildPayload())
+        $lang = $request->query('lang');
+        $onlyLang = in_array($lang, ['de', 'en', 'fr'], true) ? $lang : null;
+
+        return response()->json(self::buildPayload($onlyLang))
             ->header('Cache-Control', 'public, max-age=300');
     }
 
-    public static function buildPayload(): array
+    private static function pickLang(mixed $value, ?string $onlyLang): mixed
     {
+        if ($onlyLang === null || ! is_array($value)) {
+            return $value;
+        }
+        if (array_key_exists('de', $value) || array_key_exists('en', $value) || array_key_exists('fr', $value)) {
+            $chosen = $value[$onlyLang] ?? $value['de'] ?? reset($value);
+
+            return [$onlyLang => $chosen];
+        }
+
+        return $value;
+    }
+
+    public static function buildPayload(?string $onlyLang = null): array
+    {
+        $tours = Tour::query()
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->get()
+            ->map(function (Tour $t) use ($onlyLang): array {
+                return [
+                    'slug' => $t->slug,
+                    'category' => $t->category,
+                    'price_eur' => $t->price_eur,
+                    'image' => $t->image,
+                    'title' => self::pickLang($t->title, $onlyLang),
+                    'badge' => self::pickLang($t->badge, $onlyLang),
+                    'duration' => self::pickLang($t->duration, $onlyLang),
+                    'group_type' => self::pickLang($t->group_type, $onlyLang),
+                    'pickup' => self::pickLang($t->pickup, $onlyLang),
+                    'price_note' => self::pickLang($t->price_note, $onlyLang),
+                    'summary' => self::pickLang($t->summary, $onlyLang),
+                    'image_alt' => self::pickLang($t->image_alt, $onlyLang),
+                    'inclusions' => self::pickLang($t->inclusions, $onlyLang),
+                    'itinerary' => self::pickLang($t->itinerary, $onlyLang),
+                ];
+            })
+            ->all();
+
+        $destinations = Destination::query()
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->get()
+            ->map(function (Destination $d) use ($onlyLang): array {
+                return [
+                    'slug' => $d->slug,
+                    'image' => $d->image,
+                    'transfer_from_eur' => $d->transfer_from_eur,
+                    'name' => self::pickLang($d->name, $onlyLang),
+                    'tagline' => self::pickLang($d->tagline, $onlyLang),
+                    'description' => self::pickLang($d->description, $onlyLang),
+                    'transfer_time' => self::pickLang($d->transfer_time, $onlyLang),
+                    'highlights' => self::pickLang($d->highlights, $onlyLang),
+                ];
+            })
+            ->all();
+
+        $transfers = TransferRoute::query()
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->get()
+            ->map(function (TransferRoute $r) use ($onlyLang): array {
+                return [
+                    'slug' => $r->slug,
+                    'one_way_eur' => $r->one_way_eur,
+                    'round_trip_eur' => $r->round_trip_eur,
+                    'region' => self::pickLang($r->region, $onlyLang),
+                    'drive_time' => self::pickLang($r->drive_time, $onlyLang),
+                ];
+            })
+            ->all();
+
+        $reviews = Review::query()
+            ->where('is_published', true)
+            ->orderBy('sort_order')
+            ->get()
+            ->map(function (Review $r) use ($onlyLang): array {
+                return [
+                    'id' => $r->id,
+                    'author' => $r->author,
+                    'platform' => $r->platform,
+                    'rating' => $r->rating,
+                    'origin' => self::pickLang($r->origin, $onlyLang),
+                    'tour_name' => self::pickLang($r->tour_name, $onlyLang),
+                    'quote' => self::pickLang($r->quote, $onlyLang),
+                ];
+            })
+            ->all();
+
+        $faqs = Faq::query()
+            ->where('is_published', true)
+            ->orderBy('sort_order')
+            ->get()
+            ->map(function (Faq $f) use ($onlyLang): array {
+                return [
+                    'slug' => $f->slug,
+                    'question' => self::pickLang($f->question, $onlyLang),
+                    'answer' => self::pickLang($f->answer, $onlyLang),
+                ];
+            })
+            ->all();
+
+        $guides = collect(self::allGuides())
+            ->map(function (array $g) use ($onlyLang): array {
+                return [
+                    'slug' => $g['slug'] ?? '',
+                    'type' => $g['type'] ?? 'tip',
+                    'image' => $g['image'] ?? null,
+                    'title' => self::pickLang($g['title'] ?? [], $onlyLang),
+                    'summary' => self::pickLang($g['summary'] ?? [], $onlyLang),
+                    'sections' => self::pickLang($g['sections'] ?? [], $onlyLang),
+                ];
+            })
+            ->all();
+
         return [
+            'payloadLang' => $onlyLang,
             'contact' => [
                 'whatsappDe' => '+49 176 87338564',
                 'whatsappDeDigits' => '4917687338564',
@@ -47,27 +166,12 @@ class SiteDataController extends Controller
                 ['slug' => 'marsa-alam', 'de' => 'Marsa Alam', 'en' => 'Marsa Alam', 'fr' => 'Marsa Alam'],
                 ['slug' => 'kairo', 'de' => 'Kairo', 'en' => 'Cairo', 'fr' => 'Le Caire'],
             ],
-            'tours' => Tour::query()
-                ->where('is_active', true)
-                ->orderBy('sort_order')
-                ->get(),
-            'destinations' => Destination::query()
-                ->where('is_active', true)
-                ->orderBy('sort_order')
-                ->get(),
-            'transfers' => TransferRoute::query()
-                ->where('is_active', true)
-                ->orderBy('sort_order')
-                ->get(),
-            'reviews' => Review::query()
-                ->where('is_published', true)
-                ->orderBy('sort_order')
-                ->get(),
-            'faqs' => Faq::query()
-                ->where('is_published', true)
-                ->orderBy('sort_order')
-                ->get(),
-            'guides' => self::allGuides(),
+            'tours' => $tours,
+            'destinations' => $destinations,
+            'transfers' => $transfers,
+            'reviews' => $reviews,
+            'faqs' => $faqs,
+            'guides' => $guides,
         ];
     }
 

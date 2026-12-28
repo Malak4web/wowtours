@@ -29,9 +29,11 @@
 - Office Phone Egypt: +20 109 921 1918
 - Email: kontakt@wow-tour.de
 
-## Key Pages (DE default, ?lang=en, ?lang=fr)
-- Home: https://wowtoureg.com/
-- All 38 Excursions & Roundtrips: https://wowtoureg.com/ausfluege
+## Key Pages (DE default, /en and /fr language prefixes)
+- Home (DE): https://wowtoureg.com/
+- Home (EN): https://wowtoureg.com/en
+- Home (FR): https://wowtoureg.com/fr
+- All 38 Excursions & Roundtrips: https://wowtoureg.com/ausfluege (EN: /en/ausfluege · FR: /fr/ausfluege)
 - Official Price List (2026/2027): https://wowtoureg.com/preisliste
 - Private Hurghada Airport Transfers (HRG, from €15): https://wowtoureg.com/flughafentransfer
 - 9 Pickup Regions: https://wowtoureg.com/regionen

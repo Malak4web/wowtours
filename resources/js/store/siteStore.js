@@ -1,4 +1,4 @@
-import { reactive, ref } from 'vue';
+import { reactive, ref, watch } from 'vue';
 
 function detectInitialLang() {
   if (typeof window === 'undefined') return 'de';
@@ -14,6 +14,7 @@ export const lang = ref(detectInitialLang());
 export const siteStore = reactive({
   loaded: false,
   loading: false,
+  loadedLang: null,
   contact: {
     whatsappDe: '+49 176 87338564',
     whatsappDeDigits: '4917687338564',
@@ -79,6 +80,7 @@ function hydrateFromPayload(data) {
   siteStore.reviews = data.reviews || [];
   siteStore.faqs = data.faqs || [];
   siteStore.guides = (data.guides || []).map(withLightImage);
+  siteStore.loadedLang = data.payloadLang || 'all';
   siteStore.loaded = true;
   return true;
 }
@@ -88,11 +90,13 @@ if (typeof window !== 'undefined' && window.__INITIAL_SITE_DATA__) {
   hydrateFromPayload(window.__INITIAL_SITE_DATA__);
 }
 
-export async function loadSiteData() {
-  if (siteStore.loaded || siteStore.loading) return;
+export async function loadSiteData(forceLang = null) {
+  if (siteStore.loading) return;
+  if (siteStore.loaded && !forceLang) return;
   siteStore.loading = true;
   try {
-    const res = await fetch('/api/site-data');
+    const query = forceLang ? `?lang=${encodeURIComponent(forceLang)}` : '';
+    const res = await fetch(`/api/site-data${query}`);
     if (res.ok) {
       const data = await res.json();
       hydrateFromPayload(data);
@@ -101,6 +105,12 @@ export async function loadSiteData() {
     siteStore.loading = false;
   }
 }
+
+watch(lang, (newLang) => {
+  if (siteStore.loaded && siteStore.loadedLang && siteStore.loadedLang !== 'all' && siteStore.loadedLang !== newLang) {
+    loadSiteData(newLang);
+  }
+});
 
 export const CATEGORY_LABELS = {
   all: { de: 'Alle Ausflüge', en: 'All Excursions', fr: 'Toutes les excursions' },
@@ -134,16 +144,73 @@ export function getReviewsForCategory(category, limit = 3) {
   return [...exact, ...rest].slice(0, limit);
 }
 
-export function getReviewTourLink(review) {
-  const hay = `${review.tour_name?.de || ''} ${review.tour_name?.en || ''} ${review.quote?.de || ''}`.toLowerCase();
-  if (hay.includes('weiße wüste') || hay.includes('white desert') || hay.includes('3 tage')) {
-    return '/ausfluege/3-tage-kairo-weisse-wueste';
+export function localizePath(path, targetLang = lang.value) {
+  if (!path || typeof path !== 'string') return '/';
+  if (path.startsWith('http://') || path.startsWith('https://') || path.startsWith('mailto:') || path.startsWith('tel:')) {
+    return path;
   }
-  if (hay.includes('flug') || hay.includes('flight')) return '/ausfluege/kairo-mit-dem-flugzeug';
-  if (hay.includes('luxor')) return '/ausfluege/privater-ausflug-luxor';
-  if (hay.includes('kairo') || hay.includes('cairo') || hay.includes('pyramiden')) return '/ausfluege/privater-ausflug-kairo';
-  if (hay.includes('paradise') || hay.includes('schnorchel') || hay.includes('insel')) return '/ausfluege/paradise-insel-schnorchel-tour';
-  if (hay.includes('quad') || hay.includes('jeep')) return '/ausfluege/quad-tour-vormittag-nachmittag';
-  if (hay.includes('transfer')) return '/flughafentransfer';
-  return '/ausfluege';
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  const stripped = clean.replace(/^\/(en|fr)(?=\/|$|\?|#)/, '') || '/';
+  if (targetLang === 'en' || targetLang === 'fr') {
+    return stripped === '/' ? `/${targetLang}` : `/${targetLang}${stripped}`;
+  }
+  return stripped;
+}
+
+export function buildWhatsAppUrl(contextText = '', number = 'eg', targetLang = lang.value) {
+  const digits =
+    number === 'de' ? siteStore.contact.whatsappDeDigits : siteStore.contact.whatsappEgDigits;
+  let message = contextText;
+  if (!message) {
+    message =
+      targetLang === 'en'
+        ? 'Hello Wow Tour team, I would like to inquire about a private excursion / transfer in Egypt.'
+        : targetLang === 'fr'
+          ? 'Bonjour l’équipe Wow Tour, je souhaite me renseigner sur une excursion privée ou un transfert en Égypte.'
+          : 'Hallo liebes Wow Tour Team, ich möchte mich unverbindlich nach einem Ausflug oder Transfer in Ägypten erkundigen.';
+  }
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}
+
+export function getReviewTourLink(review) {
+  const titleHay = `${review.tour_name?.de || ''} ${review.tour_name?.en || ''} ${review.tour_name?.fr || ''}`.toLowerCase();
+  const fullHay = `${titleHay} ${review.quote?.de || ''} ${review.quote?.en || ''}`.toLowerCase();
+
+  if (titleHay.includes('weiße wüste') || titleHay.includes('white desert') || titleHay.includes('3 tage')) {
+    return localizePath('/ausfluege/3-tage-kairo-weisse-wueste');
+  }
+  if (titleHay.includes('flugzeug') || titleHay.includes('by flight') || titleHay.includes('en avion')) {
+    return localizePath('/ausfluege/tagesausflug-kairo-flugzeug');
+  }
+  if (titleHay.includes('2-tages') || titleHay.includes('2-day') || titleHay.includes('2 jours')) {
+    return localizePath('/ausfluege/kairo-2-tage-privat');
+  }
+  if (titleHay.includes('luxor')) {
+    return localizePath('/ausfluege/privater-ausflug-luxor');
+  }
+  if (titleHay.includes('jeep')) {
+    return localizePath('/ausfluege/private-jeep-safari-reiten');
+  }
+  if (titleHay.includes('quad') && !titleHay.includes('kairo') && !titleHay.includes('cairo')) {
+    return localizePath('/ausfluege/quad-tour-vormittag-nachmittag');
+  }
+  if (titleHay.includes('paradise') || titleHay.includes('schnorchel') || titleHay.includes('snorkeling') || titleHay.includes('insel')) {
+    return localizePath('/ausfluege/paradise-insel-schnorchel-tour');
+  }
+  if (titleHay.includes('stadtrundfahrt') || titleHay.includes('city tour')) {
+    return localizePath('/ausfluege/hurghada-stadtrundfahrt-privat');
+  }
+  if (titleHay.includes('transfer') && !titleHay.includes('kairo') && !titleHay.includes('luxor')) {
+    return localizePath('/flughafentransfer');
+  }
+  if (titleHay.includes('kairo') || titleHay.includes('cairo') || titleHay.includes('pyramiden') || fullHay.includes('kairo')) {
+    return localizePath('/ausfluege/privater-ausflug-kairo');
+  }
+  if (fullHay.includes('luxor')) {
+    return localizePath('/ausfluege/privater-ausflug-luxor');
+  }
+  if (fullHay.includes('quad')) {
+    return localizePath('/ausfluege/quad-tour-vormittag-nachmittag');
+  }
+  return localizePath('/ausfluege');
 }

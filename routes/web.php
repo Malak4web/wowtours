@@ -89,11 +89,53 @@ $legacyRedirects = [
     'sitemap_index.xml' => '/sitemap.xml',
     'page-sitemap.xml' => '/sitemap.xml',
     'wp-sitemap.xml' => '/sitemap.xml',
+
+    // Legacy English / old-site top-level routes
+    'about' => '/ueber-uns',
+    'about-us' => '/ueber-uns',
+    'contact' => '/kontakt',
+    'contact-us' => '/kontakt',
+    'excursions' => '/ausfluege',
+    'packages' => '/ausfluege?cat=multiday',
+    'category' => '/ausfluege',
+    'transfers' => '/flughafentransfer',
+    'airport-transfer' => '/flughafentransfer',
+    'reviews' => '/gaestebuch',
+    'testimonials' => '/gaestebuch',
+    'privacy-policy' => '/datenschutz',
+    'imprint' => '/impressum',
 ];
 
 foreach ($legacyRedirects as $oldSlug => $newTarget) {
     Route::permanentRedirect('/'.$oldSlug, $newTarget);
 }
+
+// Legacy wildcard prefixes (/excursions/*, /packages/*, /category/*) -> 301 Permanent Redirects
+Route::get('/excursions/{slug?}', function (?string $slug = null) {
+    return redirect('/ausfluege', 301);
+})->where('slug', '.*');
+
+Route::get('/packages/{slug?}', function (?string $slug = null) {
+    return redirect('/ausfluege?cat=multiday', 301);
+})->where('slug', '.*');
+
+Route::get('/category/{slug?}', function (?string $slug = null) {
+    $map = [
+        'cairo' => '/ausfluege?cat=cairo',
+        'kairo' => '/ausfluege?cat=cairo',
+        'luxor' => '/ausfluege?cat=luxor',
+        'sea' => '/ausfluege?cat=sea',
+        'snorkeling' => '/ausfluege?cat=sea',
+        'schnorcheln' => '/ausfluege?cat=sea',
+        'desert' => '/ausfluege?cat=desert',
+        'safari' => '/ausfluege?cat=desert',
+        'multiday' => '/ausfluege?cat=multiday',
+        'roundtrips' => '/ausfluege?cat=multiday',
+    ];
+    $key = strtolower(trim((string) $slug, '/'));
+
+    return redirect($map[$key] ?? '/ausfluege', 301);
+})->where('slug', '.*');
 
 Route::get('/{any?}', [PageController::class, 'show'])
     ->where('any', '^(?!api).*$');

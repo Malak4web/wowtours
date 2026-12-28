@@ -113,7 +113,7 @@ const prefillLabel = computed(() => {
                     {{ selectedRoute?.region[lang] }} · {{ selectedRoute?.drive_time[lang] }}
                   </div>
                   <div class="tabular" style="font-size: 2rem; font-weight: 800; line-height: 1.1">
-                    ab €{{ calculatedPrice }}
+                    {{ lang === 'de' ? 'ab' : lang === 'fr' ? 'dès' : 'from' }} €{{ calculatedPrice }}
                   </div>
                 </div>
                 <div style="font-size: 0.88rem; color: rgba(244, 238, 227, 0.9); max-width: 24ch">

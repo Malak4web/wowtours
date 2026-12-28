@@ -14,6 +14,8 @@ const props = defineProps({
 
 const form = reactive({
   guest_name: '',
+  guest_email: '',
+  guest_phone: '',
   region: props.initialRegion || 'Hurghada',
   hotel: '',
   item_requested: props.initialItem || siteStore.preselectedItem || '',
@@ -46,6 +48,7 @@ watch(
 const submitting = ref(false);
 const feedback = ref('');
 const feedbackError = ref(false);
+const lastWhatsappUrl = ref('');
 
 const estimatedTotalEur = computed(() => {
   if (!props.unitPriceEur) return 0;
@@ -61,6 +64,8 @@ const buildInquiryMessage = (refCode) => {
       '',
       `Ausflug / Transfer: ${form.item_requested}`,
       `Name: ${form.guest_name}`,
+      form.guest_email ? `E-Mail: ${form.guest_email}` : '',
+      form.guest_phone ? `Telefon / WhatsApp: ${form.guest_phone}` : '',
       `Hotel: ${form.hotel || '—'} (${form.region})`,
       `Wunschdatum: ${form.preferred_date || 'flexibel'}`,
       `Personen: ${form.guests_count}`,
@@ -78,6 +83,8 @@ const buildInquiryMessage = (refCode) => {
       '',
       `Excursion / Transfert : ${form.item_requested}`,
       `Nom : ${form.guest_name}`,
+      form.guest_email ? `E-mail : ${form.guest_email}` : '',
+      form.guest_phone ? `Téléphone / WhatsApp : ${form.guest_phone}` : '',
       `Hôtel : ${form.hotel || '—'} (${form.region})`,
       `Date souhaitée : ${form.preferred_date || 'flexible'}`,
       `Participants : ${form.guests_count}`,
@@ -94,6 +101,8 @@ const buildInquiryMessage = (refCode) => {
     '',
     `Excursion / Transfer: ${form.item_requested}`,
     `Name: ${form.guest_name}`,
+    form.guest_email ? `Email: ${form.guest_email}` : '',
+    form.guest_phone ? `Phone / WhatsApp: ${form.guest_phone}` : '',
     `Hotel: ${form.hotel || '—'} (${form.region})`,
     `Preferred date: ${form.preferred_date || 'flexible'}`,
     `Guests: ${form.guests_count}`,
@@ -105,11 +114,13 @@ const buildInquiryMessage = (refCode) => {
     .join('\n');
 };
 
-const submitInquiry = async (channel) => {
+const submitInquiry = async (channel = 'form') => {
   feedback.value = '';
   feedbackError.value = false;
+  lastWhatsappUrl.value = '';
 
-  if (!form.guest_name.trim() || !form.item_requested.trim()) {
+  const hasContact = Boolean(form.guest_email.trim() || form.guest_phone.trim());
+  if (!form.guest_name.trim() || !form.item_requested.trim() || (channel === 'form' && !hasContact)) {
     feedbackError.value = true;
     feedback.value = UI_COPY.inquiry.feedbackError[lang.value];
     return;
@@ -128,6 +139,8 @@ const submitInquiry = async (channel) => {
       body: JSON.stringify({
         language: lang.value,
         guest_name: form.guest_name.trim(),
+        guest_email: form.guest_email.trim() || null,
+        guest_phone: form.guest_phone.trim() || null,
         region: form.region,
         hotel: form.hotel.trim() || null,
         item_requested: form.item_requested.trim(),
@@ -154,6 +167,8 @@ const submitInquiry = async (channel) => {
     const result = await res.json();
     const refCode = result.reference_code;
     const message = buildInquiryMessage(refCode);
+    const waUrl = `https://wa.me/${siteStore.contact.whatsappEgDigits}?text=${encodeURIComponent(message)}`;
+    lastWhatsappUrl.value = waUrl;
 
     // Fire Google Ads / GA4 Conversion Events
     trackEvent('generate_lead', {
@@ -164,17 +179,18 @@ const submitInquiry = async (channel) => {
       lead_channel: channel,
       guests_count: Number(form.guests_count) || 2,
     });
-    trackEvent(channel === 'whatsapp' ? 'contact_whatsapp' : 'contact_email', {
-      placement: 'inquiry_form',
-      reference_code: refCode,
-    });
+    if (channel === 'whatsapp' || channel === 'email') {
+      trackEvent(channel === 'whatsapp' ? 'contact_whatsapp' : 'contact_email', {
+        placement: 'inquiry_form',
+        reference_code: refCode,
+      });
+    }
 
     feedback.value = UI_COPY.inquiry.feedbackSaved[lang.value].replace('{ref}', refCode);
 
     if (channel === 'whatsapp') {
-      const url = `https://wa.me/${siteStore.contact.whatsappEgDigits}?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-    } else {
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    } else if (channel === 'email') {
       const subject =
         lang.value === 'de'
           ? `Anfrage Wow Tour (${refCode}): ${form.item_requested}`
@@ -190,13 +206,14 @@ const submitInquiry = async (channel) => {
 </script>
 
 <template>
-  <form class="inquiry-form-card" @submit.prevent="submitInquiry('whatsapp')">
+  <form class="inquiry-form-card" @submit.prevent="submitInquiry('form')">
     <div class="form-grid" :class="{ 'form-grid--compact': compact }">
       <div class="form-field">
         <label>{{ UI_COPY.inquiry.fields.name[lang] }}</label>
         <input
           v-model="form.guest_name"
           type="text"
+          autocomplete="name"
           required
           :placeholder="UI_COPY.inquiry.fields.namePh[lang]"
         />
@@ -209,6 +226,26 @@ const submitInquiry = async (channel) => {
             {{ r[lang] }}
           </option>
         </select>
+      </div>
+
+      <div class="form-field">
+        <label>{{ UI_COPY.inquiry.fields.email[lang] }}</label>
+        <input
+          v-model="form.guest_email"
+          type="email"
+          autocomplete="email"
+          :placeholder="UI_COPY.inquiry.fields.emailPh[lang]"
+        />
+      </div>
+
+      <div class="form-field">
+        <label>{{ UI_COPY.inquiry.fields.phone[lang] }}</label>
+        <input
+          v-model="form.guest_phone"
+          type="tel"
+          autocomplete="tel"
+          :placeholder="UI_COPY.inquiry.fields.phonePh[lang]"
+        />
       </div>
 
       <div class="form-field form-field--full">
@@ -254,7 +291,7 @@ const submitInquiry = async (channel) => {
       <span>
         {{ lang === 'de' ? `Geschätzter Festpreis (${form.guests_count} Pers.)` : lang === 'fr' ? `Tarif estimé (${form.guests_count} pers.)` : `Estimated total (${form.guests_count} guests)` }}
       </span>
-      <strong class="ltr-isolate">ab €{{ estimatedTotalEur }}</strong>
+      <strong class="ltr-isolate">{{ UI_COPY.catalog.fromPrefix[lang] }} €{{ estimatedTotalEur }}</strong>
     </div>
 
     <!-- High-Conversion Risk-Reversal Trust Strip -->
@@ -289,17 +326,17 @@ const submitInquiry = async (channel) => {
 
     <div class="form-actions">
       <button type="submit" class="btn btn-primary" :disabled="submitting">
-        <BrandIcon name="whatsapp" :size="19" />
-        {{ submitting ? UI_COPY.inquiry.fields.saving[lang] : UI_COPY.inquiry.fields.submitWa[lang] }}
+        <BrandIcon name="mail" :size="18" />
+        {{ submitting ? UI_COPY.inquiry.fields.saving[lang] : UI_COPY.inquiry.fields.submitForm[lang] }}
       </button>
       <button
         type="button"
         class="btn btn-outline"
         :disabled="submitting"
-        @click="submitInquiry('email')"
+        @click="submitInquiry('whatsapp')"
       >
-        <BrandIcon name="mail" :size="18" />
-        {{ UI_COPY.inquiry.fields.submitMail[lang] }}
+        <BrandIcon name="whatsapp" :size="19" />
+        {{ UI_COPY.inquiry.fields.submitWa[lang] }}
       </button>
     </div>
 
@@ -308,7 +345,17 @@ const submitInquiry = async (channel) => {
       class="form-feedback"
       :class="{ 'form-feedback--error': feedbackError }"
     >
-      {{ feedback }}
+      <div>{{ feedback }}</div>
+      <div v-if="!feedbackError && lastWhatsappUrl" style="margin-top: 8px">
+        <a
+          :href="lastWhatsappUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="font-weight: 700; color: var(--primary-700); text-decoration: underline"
+        >
+          {{ lang === 'de' ? 'Optional zusätzlich direkt per WhatsApp senden →' : lang === 'fr' ? 'Optionnel : envoyer aussi directement sur WhatsApp →' : 'Optional: also send directly via WhatsApp →' }}
+        </a>
+      </div>
     </div>
   </form>
 </template>

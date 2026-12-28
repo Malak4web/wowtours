@@ -3,7 +3,7 @@ import { computed, onUnmounted, ref, watch } from 'vue';
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 import BrandIcon from '../../components/BrandIcon.vue';
 import InquiryForm from '../../components/InquiryForm.vue';
-import { CATEGORY_LABELS, getReviewsForCategory, lang, siteStore } from '../../store/siteStore';
+import { CATEGORY_LABELS, buildWhatsAppUrl, getReviewsForCategory, lang, localizePath, siteStore } from '../../store/siteStore';
 import { UI_COPY } from '../../data/uiCopy';
 import { trackEvent } from '../../utils/tracking';
 
@@ -13,6 +13,31 @@ const activeTab = ref('overview'); // overview | included | itinerary
 const bookingOpen = ref(false);
 
 const tour = computed(() => siteStore.tours.find((t) => t.slug === route.params.slug));
+
+const tourExclusions = computed(() => {
+  if (!tour.value) return [];
+  const cat = tour.value.category;
+  const code = lang.value;
+  if (cat === 'cairo') {
+    return code === 'en'
+      ? ['Drinks during lunch', 'Optional ticket inside the Great Pyramid of Giza', 'Personal expenses & optional tips']
+      : code === 'fr'
+        ? ['Boissons pendant le déjeuner', 'Billet optionnel dans la Grande Pyramide de Gizeh', 'Dépenses personnelles & pourboires facultatifs']
+        : ['Getränke beim Mittagessen', 'Optionales Ticket für das Innere der Cheops-Pyramide', 'Persönliche Ausgaben & freiwillige Trinkgelder'];
+  }
+  if (cat === 'luxor') {
+    return code === 'en'
+      ? ['Drinks during lunch', 'Optional extra tomb tickets (Tutankhamun / Nefertari)', 'Personal expenses & optional tips']
+      : code === 'fr'
+        ? ['Boissons pendant le déjeuner', 'Billets supplémentaires optionnels (Toutânkhamon / Néfertari)', 'Dépenses personnelles & pourboires facultatifs']
+        : ['Getränke beim Mittagessen', 'Optionale Zusatztickets (z. B. Tutanchamun / Nefertari)', 'Persönliche Ausgaben & freiwillige Trinkgelder'];
+  }
+  return code === 'en'
+    ? ['Drinks not explicitly listed above', 'Personal expenses & optional tips']
+    : code === 'fr'
+      ? ['Boissons non mentionnées ci-dessus', 'Dépenses personnelles & pourboires facultatifs']
+      : ['Nicht ausdrücklich genannte Getränke', 'Persönliche Ausgaben & freiwillige Trinkgelder'];
+});
 
 const relatedTours = computed(() => {
   if (!tour.value) return [];
@@ -44,6 +69,18 @@ onUnmounted(() => {
   document.body.style.overflow = '';
 });
 
+const tourWaUrl = computed(() => {
+  if (!tour.value) return buildWhatsAppUrl('', 'eg');
+  const title = tour.value.title?.[lang.value] || tour.value.title?.de || '';
+  const msg =
+    lang.value === 'en'
+      ? `Hello Wow Tour team, I am interested in "${title}". Could you please send me details & availability?`
+      : lang.value === 'fr'
+        ? `Bonjour l’équipe Wow Tour, je suis intéressé(e) par « ${title} ». Pouvez-vous m’envoyer les disponibilités ?`
+        : `Hallo liebes Wow Tour Team, ich interessiere mich für „${title}“. Können Sie mir bitte ein Angebot senden?`;
+  return buildWhatsAppUrl(msg, 'eg', lang.value);
+});
+
 const goBack = () => {
   if (window.history.length > 1) router.back();
   else router.push('/ausfluege');
@@ -65,7 +102,7 @@ const goBack = () => {
         </button>
 
         <a
-          :href="`https://wa.me/${siteStore.contact.whatsappEgDigits}`"
+          :href="tourWaUrl"
           target="_blank"
           rel="noopener noreferrer"
           class="ma-float-circle ma-float-circle--wa"
@@ -131,6 +168,15 @@ const goBack = () => {
         <div v-for="(inc, idx) in tour.inclusions[lang]" :key="idx" class="ma-check-item">
           <span class="ma-check-ico"><BrandIcon name="all-inclusive" :size="17" /></span>
           <span>{{ inc }}</span>
+        </div>
+        <div v-if="tourExclusions.length" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(32, 22, 19, 0.08)">
+          <div style="font-size: 0.84rem; font-weight: 800; color: var(--mocha-700); margin-bottom: 8px">
+            {{ lang === 'de' ? 'Nicht inklusive' : lang === 'fr' ? 'Non inclus' : 'Not Included' }}
+          </div>
+          <div v-for="(exc, idx) in tourExclusions" :key="idx" class="ma-check-item" style="color: var(--mocha-600)">
+            <span style="width: 17px; text-align: center; flex-shrink: 0" aria-hidden="true">–</span>
+            <span>{{ exc }}</span>
+          </div>
         </div>
       </div>
 
