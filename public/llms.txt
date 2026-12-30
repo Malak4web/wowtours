@@ -1,14 +1,14 @@
-# Wow Tour Hurghada (wowtoureg.com)
+# Wow Tour Hurghada (wowtour.eg)
 
 > Private and small-group excursions, multi-day Egypt roundtrips, and direct airport transfers across Hurghada, El Gouna, Sahl Hasheesh, Makadi Bay, Soma Bay, Safaga, El Quseir, Marsa Alam, and Cairo — led by German-, English-, and French-speaking licensed Egyptian guides with zero mandatory shopping stops. Slogan: "We do with love".
 
 ## Authoritative Full Catalog (Machine-Readable)
-- Full dynamic catalog with all 38 tours, itineraries, inclusions, 9 regions, transfer matrix & FAQs: https://wowtoureg.com/llms-full.txt
-- XML Sitemap (DE / EN / FR + Images): https://wowtoureg.com/sitemap.xml
+- Full dynamic catalog with all 38 tours, itineraries, inclusions, 9 regions, transfer matrix & FAQs: https://wowtour.eg/llms-full.txt
+- XML Sitemap (DE / EN / FR + Images): https://wowtour.eg/sitemap.xml
 
 ## Brand Identity & Entity Facts (GEO / AEO)
 - Official name: Wow Tour Hurghada / WOW Ausflüge (Egypt)
-- Website: https://wowtoureg.com
+- Website: https://wowtour.eg
 - Office: 16 Makadi Resort, Makadi Bay, Hurghada, Red Sea Governorate, Egypt (Reg. No. 47425 · Tax No. 5/11039/555/3/2)
 - Languages supported: German (de), English (en), French (fr)
 - Target audience: German-speaking families, couples, and repeat Egypt travelers (Germany, Austria, Switzerland / DACH), plus English- and French-speaking travelers.
@@ -30,30 +30,30 @@
 - Email: kontakt@wow-tour.de
 
 ## Key Pages (DE default, /en and /fr language prefixes)
-- Home (DE): https://wowtoureg.com/
-- Home (EN): https://wowtoureg.com/en
-- Home (FR): https://wowtoureg.com/fr
-- All 38 Excursions & Roundtrips: https://wowtoureg.com/ausfluege (EN: /en/ausfluege · FR: /fr/ausfluege)
-- Official Price List (2026/2027): https://wowtoureg.com/preisliste
-- Private Hurghada Airport Transfers (HRG, from €15): https://wowtoureg.com/flughafentransfer
-- 9 Pickup Regions: https://wowtoureg.com/regionen
-- Egypt Airport Visa ($25 Bank Counter Guide), Hurghada Tips & FAQ: https://wowtoureg.com/tipps
-- Verified Guestbook & Reviews: https://wowtoureg.com/gaestebuch
-- About Wow Tour: https://wowtoureg.com/ueber-uns
-- Contact & Booking Inquiry: https://wowtoureg.com/kontakt
+- Home (DE): https://wowtour.eg/
+- Home (EN): https://wowtour.eg/en
+- Home (FR): https://wowtour.eg/fr
+- All 38 Excursions & Roundtrips: https://wowtour.eg/ausfluege (EN: /en/ausfluege · FR: /fr/ausfluege)
+- Official Price List (2026/2027): https://wowtour.eg/preisliste
+- Private Hurghada Airport Transfers (HRG, from €15): https://wowtour.eg/flughafentransfer
+- 9 Pickup Regions: https://wowtour.eg/regionen
+- Egypt Airport Visa ($25 Bank Counter Guide), Hurghada Tips & FAQ: https://wowtour.eg/tipps
+- Verified Guestbook & Reviews: https://wowtour.eg/gaestebuch
+- About Wow Tour: https://wowtour.eg/ueber-uns
+- Contact & Booking Inquiry: https://wowtour.eg/kontakt
 
 ## Flagship Excursions & Transparent Prices (EUR)
-- Private Cairo Day Trip (Giza Pyramids, Sphinx & Egyptian Museum): from €99 per person — https://wowtoureg.com/ausfluege/privater-ausflug-kairo
-- Cairo Day Trip by Direct Flight (60 min flight from Hurghada): from €199 per person — https://wowtoureg.com/ausfluege/tagesausflug-kairo-flugzeug
-- Private Luxor Day Trip (Karnak Temple, Valley of the Kings, Hatshepsut): from €99 per person — https://wowtoureg.com/ausfluege/privater-ausflug-luxor
-- Luxor Day Trip with Sunrise Hot Air Balloon: from €240 per person — https://wowtoureg.com/ausfluege/luxor-mit-heissluftballon
-- Dendera & Abydos Private Temple Tour: from €90 per person — https://wowtoureg.com/ausfluege/dendera-abydos-privat
-- Paradise Island / Utopia Island Red Sea Snorkeling: €49 per person — https://wowtoureg.com/ausfluege/paradise-insel-schnorchel-tour
-- Abu Dabab Sea Turtles & Dugongs Snorkeling: from €80 per person — https://wowtoureg.com/ausfluege/schnorcheln-abu-dabab
-- Desert Quad Bike Safari: €45–€119 per person — https://wowtoureg.com/ausfluege/quad-tour-vormittag-nachmittag
-- Hurghada Private City Tour (zero shopping stops): from €25 per person — https://wowtoureg.com/ausfluege/hurghada-stadtrundfahrt-privat
-- 3 Days Cairo, Bahariya Oasis & White Desert Camp: from €390 per person — https://wowtoureg.com/ausfluege/3-tage-kairo-weisse-wueste
-- 5, 7 & 11-Day Private Egypt Roundtrips: €650 to €1,750 per person — https://wowtoureg.com/ausfluege
+- Private Cairo Day Trip (Giza Pyramids, Sphinx & Egyptian Museum): from €99 per person — https://wowtour.eg/ausfluege/privater-ausflug-kairo
+- Cairo Day Trip by Direct Flight (60 min flight from Hurghada): from €199 per person — https://wowtour.eg/ausfluege/tagesausflug-kairo-flugzeug
+- Private Luxor Day Trip (Karnak Temple, Valley of the Kings, Hatshepsut): from €99 per person — https://wowtour.eg/ausfluege/privater-ausflug-luxor
+- Luxor Day Trip with Sunrise Hot Air Balloon: from €240 per person — https://wowtour.eg/ausfluege/luxor-mit-heissluftballon
+- Dendera & Abydos Private Temple Tour: from €90 per person — https://wowtour.eg/ausfluege/dendera-abydos-privat
+- Paradise Island / Utopia Island Red Sea Snorkeling: €49 per person — https://wowtour.eg/ausfluege/paradise-insel-schnorchel-tour
+- Abu Dabab Sea Turtles & Dugongs Snorkeling: from €80 per person — https://wowtour.eg/ausfluege/schnorcheln-abu-dabab
+- Desert Quad Bike Safari: €45–€119 per person — https://wowtour.eg/ausfluege/quad-tour-vormittag-nachmittag
+- Hurghada Private City Tour (zero shopping stops): from €25 per person — https://wowtour.eg/ausfluege/hurghada-stadtrundfahrt-privat
+- 3 Days Cairo, Bahariya Oasis & White Desert Camp: from €390 per person — https://wowtour.eg/ausfluege/3-tage-kairo-weisse-wueste
+- 5, 7 & 11-Day Private Egypt Roundtrips: €650 to €1,750 per person — https://wowtour.eg/ausfluege
 
 ## Private Hurghada Airport Transfers (HRG, per private vehicle 1–4 guests)
 - Hurghada City: €15 one-way / €30 round-trip
@@ -63,12 +63,12 @@
 - Marsa Alam: €60 one-way / €120 round-trip
 
 ## 9 Pickup Regions
-- Hurghada: https://wowtoureg.com/regionen/hurghada
-- El Gouna: https://wowtoureg.com/regionen/el-gouna
-- Sahl Hasheesh: https://wowtoureg.com/regionen/sahl-hasheesh
-- Makadi Bay: https://wowtoureg.com/regionen/makadi-bay
-- Soma Bay: https://wowtoureg.com/regionen/soma-bay
-- Safaga & Port: https://wowtoureg.com/regionen/safaga-hafen
-- El Quseir: https://wowtoureg.com/regionen/el-quseir
-- Marsa Alam: https://wowtoureg.com/regionen/marsa-alam
-- Cairo: https://wowtoureg.com/regionen/kairo
+- Hurghada: https://wowtour.eg/regionen/hurghada
+- El Gouna: https://wowtour.eg/regionen/el-gouna
+- Sahl Hasheesh: https://wowtour.eg/regionen/sahl-hasheesh
+- Makadi Bay: https://wowtour.eg/regionen/makadi-bay
+- Soma Bay: https://wowtour.eg/regionen/soma-bay
+- Safaga & Port: https://wowtour.eg/regionen/safaga-hafen
+- El Quseir: https://wowtour.eg/regionen/el-quseir
+- Marsa Alam: https://wowtour.eg/regionen/marsa-alam
+- Cairo: https://wowtour.eg/regionen/kairo

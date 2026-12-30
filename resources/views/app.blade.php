@@ -41,12 +41,12 @@
     <meta property="og:url" content="{{ $seo['canonical'] ?? url()->current() }}" />
     <meta property="og:title" content="{{ $seo['title'] ?? 'Wow Tour Hurghada' }}" />
     <meta property="og:description" content="{{ $seo['description'] ?? '' }}" />
-    <meta property="og:image" content="{{ $seo['image'] ?? '/assets/images/w/WowTour-01-hero-desert-sunrise.webp' }}" />
+    <meta property="og:image" content="{{ $seo['image'] ?? '/assets/images/w/WowTour-live-giza-group.webp' }}" />
     <meta property="og:image:alt" content="{{ $seo['imageAlt'] ?? $seo['title'] ?? 'Wow Tour Hurghada' }}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{{ $seo['title'] ?? 'Wow Tour Hurghada' }}" />
     <meta name="twitter:description" content="{{ $seo['description'] ?? '' }}" />
-    <meta name="twitter:image" content="{{ $seo['image'] ?? '/assets/images/w/WowTour-01-hero-desert-sunrise.webp' }}" />
+    <meta name="twitter:image" content="{{ $seo['image'] ?? '/assets/images/w/WowTour-live-giza-group.webp' }}" />
     <meta name="twitter:image:alt" content="{{ $seo['imageAlt'] ?? $seo['title'] ?? 'Wow Tour Hurghada' }}" />
 
     <!-- Brand Typography: Alegreya Sans (DE/EN/FR) -->

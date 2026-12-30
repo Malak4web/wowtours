@@ -143,7 +143,7 @@ class DestinationsAndGuidesSeeder extends Seeder
             [
                 'slug' => 'kairo',
                 'sort_order' => 9,
-                'image' => '/assets/images/w/WowTour-03-giza-pyramids.webp',
+                'image' => '/assets/images/w/WowTour-live-giza-welcome.webp',
                 'name' => ['de' => 'Kairo', 'en' => 'Cairo', 'fr' => 'Le Caire'],
                 'tagline' => ['de' => 'Private Ausflüge direkt ab Ihrem Hotel in Kairo', 'en' => 'Private excursions directly from your Cairo hotel', 'fr' => 'Excursions privées directement depuis votre hôtel au Caire'],
                 'description' => ['de' => 'Auch wenn Sie direkt in Kairo oder Gizeh übernachten, begleitet Sie unser Team privat zu den Pyramiden, Sakkara, Dahschur, Alexandria, in die Fayoum-Oase oder Weiße Wüste.', 'en' => 'Staying directly in Cairo or Giza? Our private team guides you to the Pyramids, Saqqara, Dahshur, Alexandria, Fayoum Oasis, and the White Desert.', 'fr' => 'Vous séjournez directement au Caire ou à Gizeh ? Notre équipe vous accompagne en privé aux Pyramides, à Saqqarah, Dahchour, Alexandrie, l’oasis du Fayoum et le Désert Blanc.'],
@@ -516,7 +516,7 @@ class DestinationsAndGuidesSeeder extends Seeder
                         ],
                         [
                             'heading' => 'Kontakt (24/7)',
-                            'body' => "Telefon / WhatsApp Ägypten (24/7): +20 102 238 8594\nWhatsApp Deutschland: +49 176 87338564\nBürotelefon Ägypten: +20 109 921 1918\nE-Mail: kontakt@wow-tour.de / kontakt@wow-ausfluege.de\nWebsite: https://wowtoureg.com",
+                            'body' => "Telefon / WhatsApp Ägypten (24/7): +20 102 238 8594\nWhatsApp Deutschland: +49 176 87338564\nBürotelefon Ägypten: +20 109 921 1918\nE-Mail: kontakt@wow-tour.de / kontakt@wow-ausfluege.de\nWebsite: https://wowtour.eg",
                         ],
                         [
                             'heading' => 'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV',
@@ -538,7 +538,7 @@ class DestinationsAndGuidesSeeder extends Seeder
                         ],
                         [
                             'heading' => 'Contact (24/7)',
-                            'body' => "Phone / WhatsApp Egypt (24/7): +20 102 238 8594\nWhatsApp Germany: +49 176 87338564\nOffice Phone Egypt: +20 109 921 1918\nEmail: kontakt@wow-tour.de / kontakt@wow-ausfluege.de\nWebsite: https://wowtoureg.com",
+                            'body' => "Phone / WhatsApp Egypt (24/7): +20 102 238 8594\nWhatsApp Germany: +49 176 87338564\nOffice Phone Egypt: +20 109 921 1918\nEmail: kontakt@wow-tour.de / kontakt@wow-ausfluege.de\nWebsite: https://wowtour.eg",
                         ],
                         [
                             'heading' => 'Responsible for Editorial Content (§ 18 Abs. 2 MStV)',
@@ -556,7 +556,7 @@ class DestinationsAndGuidesSeeder extends Seeder
                         ],
                         [
                             'heading' => 'Contact (24/7)',
-                            'body' => "Téléphone / WhatsApp Égypte (24/7) : +20 102 238 8594\nWhatsApp Allemagne : +49 176 87338564\nTéléphone bureau Égypte : +20 109 921 1918\nE-mail : kontakt@wow-tour.de / kontakt@wow-ausfluege.de\nSite web : https://wowtoureg.com",
+                            'body' => "Téléphone / WhatsApp Égypte (24/7) : +20 102 238 8594\nWhatsApp Allemagne : +49 176 87338564\nTéléphone bureau Égypte : +20 109 921 1918\nE-mail : kontakt@wow-tour.de / kontakt@wow-ausfluege.de\nSite web : https://wowtour.eg",
                         ],
                         [
                             'heading' => 'Responsable du contenu éditorial (§ 18 Abs. 2 MStV)',

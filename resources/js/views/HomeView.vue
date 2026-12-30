@@ -11,7 +11,7 @@ const openFaq = ref('faq-shopping');
 
 const heroSlides = [
   {
-    image: '/assets/images/w/WowTour-01-hero-desert-sunrise.webp',
+    image: '/assets/images/w/WowTour-live-giza-group.webp',
     palette: 'dawn',
     line1: {
       de: 'Ägypten erleben,',
@@ -25,7 +25,7 @@ const heroSlides = [
     },
   },
   {
-    image: '/assets/images/w/WowTour-03-giza-pyramids.webp',
+    image: '/assets/images/w/WowTour-live-giza-welcome.webp',
     palette: 'gold',
     line1: { de: 'Kairo, Luxor & Abu Simbel', en: 'Cairo, Luxor & Abu Simbel', fr: 'Le Caire, Louxor & Abou Simbel' },
     line2: {
@@ -35,7 +35,7 @@ const heroSlides = [
     },
   },
   {
-    image: '/assets/images/w/WowTour-12-paradise-island-reef.webp',
+    image: '/assets/images/w/WowTour-live-sphinx-welcome.webp',
     palette: 'reef',
     line1: { de: 'Rotes Meer & Wüstensafari', en: 'Red Sea & Desert Safaris', fr: 'Mer Rouge & safaris dans le désert' },
     line2: {
@@ -43,6 +43,33 @@ const heroSlides = [
       en: 'From Hurghada, El Gouna, Makadi & Marsa Alam.',
       fr: 'Depuis Hurghada, El Gouna, Makadi & Marsa Alam.',
     },
+  },
+];
+
+const liveGalleryPhotos = [
+  {
+    src: '/assets/images/w/WowTour-live-giza-welcome.webp',
+    caption: { de: 'Pyramiden von Gizeh · Echte Gäste', en: 'Giza Pyramids · Real Guests', fr: 'Pyramides de Gizeh · Vrais voyageurs' },
+  },
+  {
+    src: '/assets/images/w/WowTour-live-sphinx-welcome.webp',
+    caption: { de: 'Große Sphinx von Gizeh', en: 'Great Sphinx of Giza', fr: 'Grand Sphinx de Gizeh' },
+  },
+  {
+    src: '/assets/images/w/WowTour-live-gem-museum.webp',
+    caption: { de: 'Grand Egyptian Museum (GEM)', en: 'Grand Egyptian Museum (GEM)', fr: 'Grand Musée Égyptien (GEM)' },
+  },
+  {
+    src: '/assets/images/w/WowTour-live-saqqara-pyramid.webp',
+    caption: { de: 'Stufenpyramide von Sakkara', en: 'Step Pyramid of Saqqara', fr: 'Pyramide à degrés de Saqqarah' },
+  },
+  {
+    src: '/assets/images/w/WowTour-live-giza-family.webp',
+    caption: { de: 'Familien-Privattour Kairo', en: 'Private Family Cairo Tour', fr: 'Visite privée en famille au Caire' },
+  },
+  {
+    src: '/assets/images/w/WowTour-live-giza-wall.webp',
+    caption: { de: 'Panorama-Punkt Gizeh', en: 'Giza Panorama Point', fr: 'Point panoramique de Gizeh' },
   },
 ];
 
@@ -167,8 +194,8 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
 
           <aside class="hero-founder-card">
             <img
-              src="/assets/images/w/WowTour-08-hospitality-karkadeh.webp"
-              alt="Ägyptische Gastfreundschaft — We do with love"
+              src="/assets/images/w/WowTour-live-giza-panorama.webp"
+              alt="Echte Wow Tour Gäste an den Pyramiden von Gizeh — We do with love"
               class="hero-founder-avatar"
             />
             <div>
@@ -448,6 +475,42 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5b. Real Live Guest Moments Gallery -->
+    <section class="section section--live-gallery">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="horizon-rule" style="margin-bottom: 14px" />
+            <h2>
+              {{
+                lang === 'de'
+                  ? 'Echte Momente mit unseren Gästen'
+                  : lang === 'fr'
+                    ? 'Moments réels avec nos voyageurs'
+                    : 'Real Moments with Our Guests'
+              }}
+            </h2>
+            <p class="section-sub">
+              {{
+                lang === 'de'
+                  ? '100 % echte Live-Fotos von unseren privaten Ausflügen — keine Stockbilder, sondern echte Erinnerungen.'
+                  : lang === 'fr'
+                    ? '100 % de vraies photos prises lors de nos excursions privées — aucune image générique.'
+                    : '100% real photos captured on our private excursions — authentic memories, zero stock imagery.'
+              }}
+            </p>
+          </div>
+        </div>
+
+        <div class="live-gallery-grid">
+          <figure v-for="(photo, idx) in liveGalleryPhotos" :key="idx" class="live-gallery-card">
+            <img :src="photo.src" :alt="photo.caption[lang]" loading="lazy" decoding="async" />
+            <figcaption>{{ photo.caption[lang] }}</figcaption>
+          </figure>
         </div>
       </div>
     </section>

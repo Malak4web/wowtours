@@ -23,7 +23,12 @@ export const siteStore = reactive({
     phoneOffice: '+20 109 921 1918',
     email: 'kontakt@wow-tour.de',
     emailAlt: 'kontakt@wow-ausfluege.de',
-    domain: 'wow-tour.de',
+    domain: 'wowtour.eg',
+    social: {
+      facebook: 'https://www.facebook.com/WowTourAegypten/',
+      instagram: 'https://www.instagram.com/wow_tour_aegypten/',
+      tiktok: 'https://www.tiktok.com/@wowtoureg',
+    },
     address: '16 Makadi Resort, Makadi Bay, Red Sea, Ägypten',
     register: 'Registernr. 47425 · Steuernr. 5/11039/555/3/2',
     slogan: 'We do with love',

@@ -44,8 +44,8 @@ import { UI_COPY } from '../data/uiCopy';
           <div class="about-portraits">
             <div class="sun-arch">
               <img
-                src="/assets/images/w/WowTour-08-hospitality-karkadeh.webp"
-                alt="Ägyptische Gastfreundschaft bei Wow Tour"
+                src="/assets/images/w/WowTour-live-giza-group.webp"
+                alt="Echte Wow Tour Gäste an den Pyramiden von Gizeh — We do with love"
                 class="about-portrait-main"
               />
             </div>

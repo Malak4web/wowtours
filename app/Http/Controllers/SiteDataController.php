@@ -149,7 +149,12 @@ class SiteDataController extends Controller
                 'phoneOffice' => '+20 109 921 1918',
                 'email' => 'kontakt@wow-tour.de',
                 'emailAlt' => 'kontakt@wow-ausfluege.de',
-                'domain' => 'wowtoureg.com',
+                'domain' => 'wowtour.eg',
+                'social' => [
+                    'facebook' => 'https://www.facebook.com/WowTourAegypten/',
+                    'instagram' => 'https://www.instagram.com/wow_tour_aegypten/',
+                    'tiktok' => 'https://www.tiktok.com/@wowtoureg',
+                ],
                 'address' => '16 Makadi Resort, Makadi Bay, Red Sea, Ägypten',
                 'register' => 'Registernr. 47425 · Steuernr. 5/11039/555/3/2',
                 'slogan' => 'We do with love',
@@ -201,7 +206,7 @@ class SiteDataController extends Controller
                 'slug' => 'kairo-ab-hurghada-auto-vs-flugzeug',
                 'type' => 'tip',
                 'sort_order' => 10,
-                'image' => '/assets/images/w/WowTour-03-giza-pyramids.webp',
+                'image' => '/assets/images/w/WowTour-live-giza-welcome.webp',
                 'title' => [
                     'de' => 'Kairo ab Hurghada: Privatauto vs. Bus vs. Flugzeug (Vergleich 2026)',
                     'en' => 'Cairo from Hurghada: Private Car vs. Bus vs. Flight (2026 Comparison)',

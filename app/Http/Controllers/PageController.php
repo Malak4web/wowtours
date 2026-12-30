@@ -38,7 +38,7 @@ class PageController extends Controller
             $lang = $request->query('lang');
         }
 
-        $baseUrl = rtrim(config('app.url', 'https://wowtoureg.com'), '/');
+        $baseUrl = rtrim(config('app.url', 'https://wowtour.eg'), '/');
         $deUrl = $path === '' ? $baseUrl.'/' : $baseUrl.'/'.$path;
         $enUrl = $path === '' ? $baseUrl.'/en' : $baseUrl.'/en/'.$path;
         $frUrl = $path === '' ? $baseUrl.'/fr' : $baseUrl.'/fr/'.$path;
@@ -55,7 +55,7 @@ class PageController extends Controller
             'x-default' => $deUrl,
         ];
 
-        $defaultImagePath = '/assets/images/w/WowTour-01-hero-desert-sunrise.webp';
+        $defaultImagePath = '/assets/images/w/WowTour-live-giza-group.webp';
         $seo = [
             'title' => match ($lang) {
                 'en' => 'Private Excursions in Egypt & Hurghada from €25 | Wow Tour',
@@ -433,11 +433,11 @@ class PageController extends Controller
 
     public function sitemap(): Response
     {
-        $baseUrl = rtrim(config('app.url', 'https://wowtoureg.com'), '/');
+        $baseUrl = rtrim(config('app.url', 'https://wowtour.eg'), '/');
         $today = now()->toDateString();
 
         $urls = [
-            ['loc' => $baseUrl.'/', 'priority' => '1.0', 'changefreq' => 'weekly', 'image' => $baseUrl.'/assets/images/w/WowTour-01-hero-desert-sunrise.webp', 'imageTitle' => 'Wow Tour Hurghada — Private Ausflüge in Ägypten'],
+            ['loc' => $baseUrl.'/', 'priority' => '1.0', 'changefreq' => 'weekly', 'image' => $baseUrl.'/assets/images/w/WowTour-live-giza-group.webp', 'imageTitle' => 'Wow Tour Hurghada — Private Ausflüge in Ägypten'],
             ['loc' => $baseUrl.'/ausfluege', 'priority' => '0.95', 'changefreq' => 'weekly'],
             ['loc' => $baseUrl.'/flughafentransfer', 'priority' => '0.9', 'changefreq' => 'monthly'],
             ['loc' => $baseUrl.'/preisliste', 'priority' => '0.9', 'changefreq' => 'weekly'],
@@ -543,7 +543,7 @@ class PageController extends Controller
 
     public function llmsFull(): Response
     {
-        $baseUrl = rtrim(config('app.url', 'https://wowtoureg.com'), '/');
+        $baseUrl = rtrim(config('app.url', 'https://wowtour.eg'), '/');
         $tours = Tour::query()->where('is_active', true)->orderBy('sort_order')->get();
         $destinations = Destination::query()->where('is_active', true)->orderBy('sort_order')->get();
         $transfers = TransferRoute::query()->where('is_active', true)->orderBy('sort_order')->get();
@@ -551,7 +551,7 @@ class PageController extends Controller
         $faqs = Faq::query()->where('is_published', true)->orderBy('sort_order')->get();
 
         $lines = [
-            '# Wow Tour Hurghada (wowtoureg.com) — Complete Authoritative Knowledge Base',
+            '# Wow Tour Hurghada (wowtour.eg) — Complete Authoritative Knowledge Base',
             '',
             '> Officially licensed private excursion & transfer agency in Hurghada / Makadi Bay, Egypt (Reg. No. 47425 · Tax No. 5/11039/555/3/2). Serving German (DE), English (EN), and French (FR) guests with 38 private & small-group excursions, multi-day Egypt roundtrips, and direct HRG airport transfers. Guaranteed zero mandatory shopping stops. Rated 5.0/5 on Google (171 reviews), 100% Recommended on Facebook (407 reviews), and 4.9/5 on TripAdvisor (68 reviews).',
             '',
@@ -647,7 +647,7 @@ class PageController extends Controller
     private function toLightImagePath(?string $image): string
     {
         if (empty($image)) {
-            return '/assets/images/w/WowTour-01-hero-desert-sunrise.webp';
+            return '/assets/images/w/WowTour-live-giza-group.webp';
         }
 
         return preg_replace(
@@ -719,7 +719,7 @@ class PageController extends Controller
                 '@type' => 'ImageObject',
                 'url' => $baseUrl.'/assets/logo/WowTour-Latin-horizontal-full-colour.svg',
             ],
-            'image' => $baseUrl.'/assets/images/w/WowTour-01-hero-desert-sunrise.webp',
+            'image' => $baseUrl.'/assets/images/w/WowTour-live-giza-group.webp',
             'slogan' => 'We do with love',
             'founder' => [
                 '@type' => 'Person',

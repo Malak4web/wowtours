@@ -142,6 +142,18 @@ watch(
   }
 );
 
+const langOptions = [
+  { code: 'de', label: 'Deutsch', short: 'DE' },
+  { code: 'en', label: 'English', short: 'EN' },
+  { code: 'fr', label: 'Français', short: 'FR' },
+];
+
+const socialLinks = computed(() => ({
+  facebook: siteStore.contact?.social?.facebook || 'https://www.facebook.com/WowTourAegypten/',
+  instagram: siteStore.contact?.social?.instagram || 'https://www.instagram.com/wow_tour_aegypten/',
+  tiktok: siteStore.contact?.social?.tiktok || 'https://www.tiktok.com/@wowtoureg',
+}));
+
 const switchLang = (code) => {
   lang.value = code;
   const target = localizePath(route.path, code);
@@ -189,6 +201,107 @@ const footerLogo = computed(() => '/assets/logo/WowTour-Latin-horizontal-one-col
   <template v-else>
   <!-- Persistent Multi-Page Header -->
   <header class="site-header" :class="{ 'is-clear': headerClear, 'is-subpage': isSubPage }">
+    <!-- Top Utility Bar: German WhatsApp Number, Social Media Icons & Flag Language Switcher -->
+    <div class="header-topbar">
+      <div class="container header-topbar-inner">
+        <div class="topbar-left">
+          <a
+            :href="buildWhatsAppUrl('', 'de', lang)"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="topbar-phone-pill tabular"
+            aria-label="WhatsApp Deutschland +49 176 87338564"
+            @click="trackEvent('contact_whatsapp', { placement: 'header_topbar_de' })"
+          >
+            <span class="topbar-wa-dot" aria-hidden="true">
+              <BrandIcon name="whatsapp" :size="14" />
+            </span>
+            <svg class="flag-ico" viewBox="0 0 24 16" aria-hidden="true">
+              <rect width="24" height="5.33" fill="#111111" />
+              <rect y="5.33" width="24" height="5.34" fill="#DD0000" />
+              <rect y="10.67" width="24" height="5.33" fill="#FFCE00" />
+            </svg>
+            <span class="ltr-isolate">{{ siteStore.contact.whatsappDe || '+49 176 87338564' }}</span>
+          </a>
+
+          <span class="topbar-divider" aria-hidden="true" />
+
+          <div class="topbar-socials" aria-label="Social Media">
+            <a
+              :href="socialLinks.facebook"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon-btn social-icon-btn--fb"
+              aria-label="Wow Tour auf Facebook"
+              title="Facebook"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4Z" />
+              </svg>
+            </a>
+            <a
+              :href="socialLinks.instagram"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon-btn social-icon-btn--ig"
+              aria-label="Wow Tour auf Instagram"
+              title="Instagram"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+                <circle cx="12" cy="12" r="4.2" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+            <a
+              :href="socialLinks.tiktok"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon-btn social-icon-btn--tt"
+              aria-label="Wow Tour auf TikTok"
+              title="TikTok"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07Z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="lang-switcher lang-switcher--flags" role="group" aria-label="Language switcher">
+            <button
+              v-for="opt in langOptions"
+              :key="opt.code"
+              type="button"
+              class="lang-btn"
+              :aria-pressed="lang === opt.code"
+              @click="switchLang(opt.code)"
+            >
+              <svg v-if="opt.code === 'de'" class="flag-ico" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="5.33" fill="#111111" />
+                <rect y="5.33" width="24" height="5.34" fill="#DD0000" />
+                <rect y="10.67" width="24" height="5.33" fill="#FFCE00" />
+              </svg>
+              <svg v-else-if="opt.code === 'en'" class="flag-ico" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="16" fill="#012169" />
+                <path d="M0 0L24 16M24 0L0 16" stroke="#FFFFFF" stroke-width="3" />
+                <path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.5" />
+                <path d="M12 0V16M0 8H24" stroke="#FFFFFF" stroke-width="5" />
+                <path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="3" />
+              </svg>
+              <svg v-else class="flag-ico" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="8" height="16" fill="#002395" />
+                <rect x="8" width="8" height="16" fill="#FFFFFF" />
+                <rect x="16" width="8" height="16" fill="#ED2939" />
+              </svg>
+              <span class="lang-label">{{ opt.label }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="container header-inner">
       <!-- Native Mobile Back Button on Subpages (< 768px) -->
       <button
@@ -227,19 +340,6 @@ const footerLogo = computed(() => '/assets/logo/WowTour-Latin-horizontal-one-col
       </nav>
 
       <div class="header-actions">
-        <div class="lang-switcher" role="group" aria-label="Language switcher">
-          <button
-            v-for="code in ['de', 'en', 'fr']"
-            :key="code"
-            type="button"
-            class="lang-btn"
-            :aria-pressed="lang === code"
-            @click="switchLang(code)"
-          >
-            {{ code.toUpperCase() }}
-          </button>
-        </div>
-
         <RouterLink :to="localizePath('/kontakt')" class="btn btn-primary header-cta">
           {{ UI_COPY.nav.request[lang] }}
         </RouterLink>
@@ -303,6 +403,25 @@ const footerLogo = computed(() => '/assets/logo/WowTour-Latin-horizontal-one-col
           <p style="max-width: 34ch; font-size: 0.94rem">
             {{ UI_COPY.footer.tagline[lang] }}
           </p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a :href="socialLinks.facebook" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4Z" />
+              </svg>
+            </a>
+            <a :href="socialLinks.instagram" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+                <circle cx="12" cy="12" r="4.2" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+            <a :href="socialLinks.tiktok" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="TikTok">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07Z" />
+              </svg>
+            </a>
+          </div>
         </div>
 
         <div>

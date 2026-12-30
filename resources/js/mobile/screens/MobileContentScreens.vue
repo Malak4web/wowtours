@@ -140,7 +140,7 @@ const legalDoc = computed(() => {
     <!-- ABOUT (/ueber-uns) -->
     <template v-else-if="route.name === 'about'">
       <div class="ma-card ma-stack-sm">
-        <img src="/assets/images/w/WowTour-08-hospitality-karkadeh.webp" alt="We do with love" class="ma-guide-banner" />
+        <img src="/assets/images/w/WowTour-live-giza-group.webp" alt="We do with love" class="ma-guide-banner" />
         <span class="ma-slogan-chip">We do with love</span>
         <h2 class="ma-card-title">{{ UI_COPY.about.heading[lang] }}</h2>
         <p class="ma-detail-prose" style="margin: 0">{{ UI_COPY.about.p1[lang] }}</p>

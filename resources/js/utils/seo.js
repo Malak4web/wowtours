@@ -1,4 +1,4 @@
-const DEFAULT_BASE_URL = 'https://wowtoureg.com';
+const DEFAULT_BASE_URL = 'https://wowtour.eg';
 
 const STATIC_SEO = {
   home: {
@@ -238,7 +238,7 @@ export function syncRouteSeo(route, langCode, siteStore) {
 
   let title = '';
   let description = '';
-  let image = `${origin}/assets/images/w/WowTour-01-hero-desert-sunrise.webp`;
+  let image = `${origin}/assets/images/w/WowTour-live-giza-group.webp`;
 
   if (route.name === 'tour-detail' && route.params.slug) {
     const tour = (siteStore.tours || []).find((t) => t.slug === route.params.slug);
