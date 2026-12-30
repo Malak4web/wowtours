@@ -44,4 +44,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://wowtour.eg/sitemap.xml
+Sitemap: https://wowtoureg.com/sitemap.xml

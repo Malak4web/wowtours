@@ -25,14 +25,6 @@ return new class extends Migration
         DB::table('destinations')
             ->where('slug', 'kairo')
             ->update(['image' => '/assets/images/w/WowTour-live-giza-welcome.webp']);
-
-        $guides = DB::table('guides')->whereIn('slug', ['impressum', 'datenschutz'])->get();
-        foreach ($guides as $guide) {
-            $sections = str_replace('https://wowtoureg.com', 'https://wowtour.eg', (string) $guide->sections);
-            if ($sections !== (string) $guide->sections) {
-                DB::table('guides')->where('id', $guide->id)->update(['sections' => $sections]);
-            }
-        }
     }
 
     public function down(): void

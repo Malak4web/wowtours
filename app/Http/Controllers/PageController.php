@@ -38,7 +38,7 @@ class PageController extends Controller
             $lang = $request->query('lang');
         }
 
-        $baseUrl = rtrim(config('app.url', 'https://wowtour.eg'), '/');
+        $baseUrl = rtrim(config('app.url', 'https://wowtoureg.com'), '/');
         $deUrl = $path === '' ? $baseUrl.'/' : $baseUrl.'/'.$path;
         $enUrl = $path === '' ? $baseUrl.'/en' : $baseUrl.'/en/'.$path;
         $frUrl = $path === '' ? $baseUrl.'/fr' : $baseUrl.'/fr/'.$path;
@@ -433,7 +433,7 @@ class PageController extends Controller
 
     public function sitemap(): Response
     {
-        $baseUrl = rtrim(config('app.url', 'https://wowtour.eg'), '/');
+        $baseUrl = rtrim(config('app.url', 'https://wowtoureg.com'), '/');
         $today = now()->toDateString();
 
         $urls = [
@@ -543,7 +543,7 @@ class PageController extends Controller
 
     public function llmsFull(): Response
     {
-        $baseUrl = rtrim(config('app.url', 'https://wowtour.eg'), '/');
+        $baseUrl = rtrim(config('app.url', 'https://wowtoureg.com'), '/');
         $tours = Tour::query()->where('is_active', true)->orderBy('sort_order')->get();
         $destinations = Destination::query()->where('is_active', true)->orderBy('sort_order')->get();
         $transfers = TransferRoute::query()->where('is_active', true)->orderBy('sort_order')->get();
@@ -551,7 +551,7 @@ class PageController extends Controller
         $faqs = Faq::query()->where('is_published', true)->orderBy('sort_order')->get();
 
         $lines = [
-            '# Wow Tour Hurghada (wowtour.eg) — Complete Authoritative Knowledge Base',
+            '# Wow Tour Hurghada (wowtoureg.com) — Complete Authoritative Knowledge Base',
             '',
             '> Officially licensed private excursion & transfer agency in Hurghada / Makadi Bay, Egypt (Reg. No. 47425 · Tax No. 5/11039/555/3/2). Serving German (DE), English (EN), and French (FR) guests with 38 private & small-group excursions, multi-day Egypt roundtrips, and direct HRG airport transfers. Guaranteed zero mandatory shopping stops. Rated 5.0/5 on Google (171 reviews), 100% Recommended on Facebook (407 reviews), and 4.9/5 on TripAdvisor (68 reviews).',
             '',

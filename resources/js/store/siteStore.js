@@ -23,7 +23,7 @@ export const siteStore = reactive({
     phoneOffice: '+20 109 921 1918',
     email: 'kontakt@wow-tour.de',
     emailAlt: 'kontakt@wow-ausfluege.de',
-    domain: 'wowtour.eg',
+    domain: 'wowtoureg.com',
     social: {
       facebook: 'https://www.facebook.com/WowTourAegypten/',
       instagram: 'https://www.instagram.com/wow_tour_aegypten/',

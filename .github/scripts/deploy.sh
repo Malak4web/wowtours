@@ -325,12 +325,6 @@ if [ "$IS_FIRST_DEPLOY" = "true" ]; then
 
   echo "==> Generating APP_KEY..."
   "$PHP_BIN" artisan key:generate --force
-else
-  # Ensure legacy wowtoureg.com APP_URL is updated to wowtour.eg on existing production .env
-  if grep -qE '^APP_URL=https?://(www\.)?wowtoureg\.com/?$' "${DEPLOY_PATH}/.env"; then
-    echo "==> Updating legacy APP_URL in .env to https://wowtour.eg..."
-    sed -i -E 's|^APP_URL=https?://(www\.)?wowtoureg\.com/?$|APP_URL=https://wowtour.eg|' "${DEPLOY_PATH}/.env"
-  fi
 fi
 
 echo "==> Running package discovery..."
