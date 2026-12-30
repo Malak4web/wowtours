@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Tour;
+use App\Support\TourCatalogDetails;
 use Illuminate\Database\Seeder;
 
 class ToursSeeder extends Seeder
@@ -926,7 +927,13 @@ class ToursSeeder extends Seeder
             ],
         ];
 
+        $details = TourCatalogDetails::all();
+
         foreach ($tours as $tour) {
+            $slug = $tour['slug'];
+            if (isset($details[$slug])) {
+                $tour = array_merge($tour, $details[$slug]);
+            }
             Tour::create($tour);
         }
     }

@@ -16,13 +16,19 @@ class Tour extends Model
         'badge',
         'title',
         'summary',
+        'overview',
         'duration',
         'pickup',
         'group_type',
         'price_eur',
         'price_note',
+        'price_tiers',
+        'child_policy',
+        'pickup_note',
         'inclusions',
+        'exclusions',
         'itinerary',
+        'good_to_know',
         'is_active',
     ];
 
@@ -35,12 +41,18 @@ class Tour extends Model
             'badge' => 'array',
             'title' => 'array',
             'summary' => 'array',
+            'overview' => 'array',
             'duration' => 'array',
             'pickup' => 'array',
             'group_type' => 'array',
             'price_note' => 'array',
+            'price_tiers' => 'array',
+            'child_policy' => 'array',
+            'pickup_note' => 'array',
             'inclusions' => 'array',
+            'exclusions' => 'array',
             'itinerary' => 'array',
+            'good_to_know' => 'array',
         ];
     }
 }

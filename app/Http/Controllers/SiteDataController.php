@@ -37,6 +37,38 @@ class SiteDataController extends Controller
         return $value;
     }
 
+    private static function pickPriceTiers(mixed $tiers, ?string $onlyLang): array
+    {
+        if (! is_array($tiers)) {
+            return [];
+        }
+
+        return array_map(function (array $tier) use ($onlyLang): array {
+            $item = [
+                'label' => self::pickLang($tier['label'] ?? [], $onlyLang),
+                'price_eur' => $tier['price_eur'] ?? null,
+                'highlight' => (bool) ($tier['highlight'] ?? false),
+            ];
+            if (isset($tier['price_text'])) {
+                $item['price_text'] = self::pickLang($tier['price_text'], $onlyLang);
+            }
+
+            return $item;
+        }, $tiers);
+    }
+
+    private static function pickChildPolicy(mixed $policy, ?string $onlyLang): ?array
+    {
+        if (! is_array($policy)) {
+            return null;
+        }
+
+        return [
+            'free_label' => self::pickLang($policy['free_label'] ?? [], $onlyLang),
+            'half_label' => self::pickLang($policy['half_label'] ?? [], $onlyLang),
+        ];
+    }
+
     public static function buildPayload(?string $onlyLang = null): array
     {
         $tours = Tour::query()
@@ -55,10 +87,16 @@ class SiteDataController extends Controller
                     'group_type' => self::pickLang($t->group_type, $onlyLang),
                     'pickup' => self::pickLang($t->pickup, $onlyLang),
                     'price_note' => self::pickLang($t->price_note, $onlyLang),
+                    'price_tiers' => self::pickPriceTiers($t->price_tiers, $onlyLang),
+                    'child_policy' => self::pickChildPolicy($t->child_policy, $onlyLang),
+                    'pickup_note' => self::pickLang($t->pickup_note, $onlyLang),
                     'summary' => self::pickLang($t->summary, $onlyLang),
+                    'overview' => self::pickLang($t->overview, $onlyLang),
                     'image_alt' => self::pickLang($t->image_alt, $onlyLang),
                     'inclusions' => self::pickLang($t->inclusions, $onlyLang),
+                    'exclusions' => self::pickLang($t->exclusions, $onlyLang),
                     'itinerary' => self::pickLang($t->itinerary, $onlyLang),
+                    'good_to_know' => self::pickLang($t->good_to_know, $onlyLang),
                 ];
             })
             ->all();
@@ -213,24 +251,24 @@ class SiteDataController extends Controller
                     'fr' => 'Le Caire depuis Hurghada : voiture privée vs bus vs avion (comparatif 2026)',
                 ],
                 'summary' => [
-                    'de' => 'Direkter Vergleich für Ihren Kairo-Ausflug ab Hurghada: Fahrzeit, Preise (ab €99 Privatwagen, ab €199 Flug), Komfort und warum Privattouren ohne Verkaufsstopps 3 Stunden sparen.',
-                    'en' => 'Direct comparison for your Cairo day trip from Hurghada: travel time, prices (from €99 private car, from €199 flight), comfort, and why zero-shopping private tours save 3 hours.',
-                    'fr' => 'Comparatif direct pour votre excursion au Caire depuis Hurghada : durée, tarifs (dès 99 € en voiture privée, dès 199 € en avion), confort et gain de temps sans arrêts shopping.',
+                    'de' => 'Direkter Vergleich für Ihren Kairo-Ausflug ab Hurghada: Fahrzeit, Preise (ab €99 Privatwagen, ab €250 Flug), Komfort und warum Privattouren ohne Verkaufsstopps 3 Stunden sparen.',
+                    'en' => 'Direct comparison for your Cairo day trip from Hurghada: travel time, prices (from €99 private car, from €250 flight), comfort, and why zero-shopping private tours save 3 hours.',
+                    'fr' => 'Comparatif direct pour votre excursion au Caire depuis Hurghada : durée, tarifs (dès 99 € en voiture privée, dès 250 € en avion), confort et gain de temps sans arrêts shopping.',
                 ],
                 'sections' => [
                     'de' => [
                         ['heading' => 'Privater PKW / Minibus ab €99 (Beste Preis-Leistung)', 'body' => 'Direkte Abholung an Ihrer Hotellobby ohne 60 Minuten Hotelsammeln. Fahrzeit ca. 5,5 Stunden pro Strecke im modernen klimatisierten Fahrzeug mit Pausen nach Wunsch, eigenem deutschsprachigen Ägyptologen und garantiert null Verkaufsstopps.'],
-                        ['heading' => 'Kairo mit dem Flugzeug ab €199 (Maximale Zeit vor Ort)', 'body' => 'Nur 60 Minuten Flugzeit ab Flughafen Hurghada (HRG) nach Kairo (CAI). Ideal für Familien mit Kindern, Senioren oder alle, die entspannt um 05:00 Uhr starten und abends ausgeruht zurück im Resort sein möchten.'],
-                        ['heading' => 'Warum große Reisebusse oft enttäuschen', 'body' => 'Günstige Bus-Massenausflüge sammeln oft 60–90 Minuten lang Gäste in 15 Hotels ein und verlieren zusätzlich 2–3 Stunden in Parfümerien und Papyrus-Fabriken. Mit einer privaten Tour von Wow Tour verbringen Sie diese wertvolle Zeit direkt bei den Pyramiden von Gizeh und im Ägyptischen Museum.'],
+                        ['heading' => 'Kairo mit dem Flugzeug ab €250 (Maximale Zeit vor Ort)', 'body' => 'Nur 50–60 Minuten Flugzeit ab Flughafen Hurghada (HRG) nach Kairo (CAI). Ideal für Familien mit Kindern, Senioren oder alle, die entspannt starten und abends ausgeruht zurück im Resort sein möchten.'],
+                        ['heading' => 'Warum große Reisebusse oft enttäuschen', 'body' => 'Günstige Bus-Massenausflüge sammeln oft 60–90 Minuten lang Gäste in 15 Hotels ein und verlieren zusätzlich 2–3 Stunden in Parfümerien und Papyrus-Fabriken. Mit einer privaten Tour von Wow Tour verbringen Sie diese wertvolle Zeit direkt bei den Pyramiden von Gizeh und im Grand Egyptian Museum (GEM).'],
                     ],
                     'en' => [
                         ['heading' => 'Private Car / Minibus from €99 (Best Value)', 'body' => 'Direct hotel-lobby pick-up with zero hotel-hopping. Approx. 5.5 hours each way in a modern air-conditioned vehicle, private licensed Egyptologist guide, flexible stops, and guaranteed zero shopping detours.'],
-                        ['heading' => 'Cairo by Direct Flight from €199 (Maximum Comfort)', 'body' => 'Only a 60-minute domestic flight from Hurghada (HRG) to Cairo (CAI). Perfect for families with children or travelers who want a relaxed full day at the Pyramids and Grand Egyptian Museum.'],
+                        ['heading' => 'Cairo by Direct Flight from €250 (Maximum Comfort)', 'body' => 'Only a 50–60 minute domestic flight from Hurghada (HRG) to Cairo (CAI). Perfect for families with children or travelers who want a relaxed full day at the Pyramids and Grand Egyptian Museum.'],
                         ['heading' => 'Why Mass Tour Buses Cost You Hours', 'body' => 'Large coach tours spend up to 90 minutes picking up other hotels plus 2–3 hours at commission perfume and papyrus shops. A private Wow Tour puts 100% of your day into Cairo’s monuments.'],
                     ],
                     'fr' => [
                         ['heading' => 'Voiture privée / Minibus dès 99 € (Meilleur rapport qualité-prix)', 'body' => 'Prise en charge directe devant votre hôtel sans tournée des hôtels. Environ 5 h 30 de route en véhicule privé climatisé avec égyptologue francophone et zéro arrêt commercial.'],
-                        ['heading' => 'Le Caire en avion dès 199 € (Confort maximal)', 'body' => 'Seulement 60 minutes de vol direct depuis Hurghada (HRG). Idéal pour les familles et ceux qui souhaitent profiter pleinement des Pyramides et du Musée sans longue route.'],
+                        ['heading' => 'Le Caire en avion dès 250 € (Confort maximal)', 'body' => 'Seulement 50–60 minutes de vol direct depuis Hurghada (HRG). Idéal pour les familles et ceux qui souhaitent profiter pleinement des Pyramides et du Grand Musée Égyptien sans longue route.'],
                         ['heading' => 'Pourquoi éviter les grands bus touristiques', 'body' => 'Les excursions en grand bus perdent souvent 3 à 4 heures entre le ramassage des hôtels et les arrêts obligatoires en parfumerie ou papyrus.'],
                     ],
                 ],

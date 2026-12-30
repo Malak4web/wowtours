@@ -112,6 +112,43 @@ const otherRegions = computed(() =>
               </dl>
             </aside>
 
+            <!-- Tiered Pricing Table on Local Region Pages -->
+            <div v-if="(tour.price_tiers || []).length" class="tour-pricing-card">
+              <div class="tour-pricing-head">
+                <div>
+                  <h2 class="tour-pricing-title">
+                    {{ lang === 'de' ? 'Preise pro Person' : lang === 'fr' ? 'Tarifs par personne' : 'Price per person' }}
+                  </h2>
+                  <p class="tour-pricing-sub">{{ tour.price_note[lang] || tour.price_note.de }}</p>
+                </div>
+                <span class="tour-best-price-seal">
+                  {{ lang === 'de' ? 'BESTPREIS' : lang === 'fr' ? 'MEILLEUR PRIX' : 'BEST PRICE' }}
+                </span>
+              </div>
+              <div class="tour-tiers-wrap">
+                <table class="tour-tiers-table tabular">
+                  <thead>
+                    <tr>
+                      <th>{{ lang === 'de' ? 'Gruppengröße / Option' : lang === 'fr' ? 'Groupe / Option' : 'Group size / Option' }}</th>
+                      <th style="text-align: right">{{ lang === 'de' ? 'Preis pro Person' : lang === 'fr' ? 'Prix / pers.' : 'Price per person' }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="(tier, idx) in tour.price_tiers" :key="idx" :class="{ 'is-best': tier.highlight }">
+                      <td>{{ tier.label?.[lang] || tier.label?.de }}</td>
+                      <td class="tour-tier-price">
+                        <template v-if="tier.price_eur">€{{ tier.price_eur }}<span v-if="tier.highlight" class="tour-tier-star">★</span></template>
+                        <template v-else>{{ tier.price_text?.[lang] || tier.price_text?.de || 'WhatsApp' }}</template>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p v-if="tour.pickup_note?.[lang] || tour.pickup_note?.de" class="tour-pickup-note">
+                {{ tour.pickup_note[lang] || tour.pickup_note.de }}
+              </p>
+            </div>
+
             <div class="drawer-inclusions">
               <h3 style="margin-bottom: 10px">{{ UI_COPY.drawer.includedTitle[lang] }}</h3>
               <div v-for="(inc, idx) in tour.inclusions[lang] || tour.inclusions.de" :key="idx" class="drawer-check-row">

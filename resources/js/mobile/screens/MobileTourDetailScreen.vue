@@ -14,30 +14,35 @@ const bookingOpen = ref(false);
 
 const tour = computed(() => siteStore.tours.find((t) => t.slug === route.params.slug));
 
+const tourOverview = computed(() => {
+  if (!tour.value) return '';
+  return tour.value.overview?.[lang.value] || tour.value.overview?.de || tour.value.summary?.[lang.value] || tour.value.summary?.de || '';
+});
+
+const tourPriceTiers = computed(() => tour.value?.price_tiers || []);
+
 const tourExclusions = computed(() => {
   if (!tour.value) return [];
-  const cat = tour.value.category;
-  const code = lang.value;
-  if (cat === 'cairo') {
-    return code === 'en'
-      ? ['Drinks during lunch', 'Optional ticket inside the Great Pyramid of Giza', 'Personal expenses & optional tips']
-      : code === 'fr'
-        ? ['Boissons pendant le déjeuner', 'Billet optionnel dans la Grande Pyramide de Gizeh', 'Dépenses personnelles & pourboires facultatifs']
-        : ['Getränke beim Mittagessen', 'Optionales Ticket für das Innere der Cheops-Pyramide', 'Persönliche Ausgaben & freiwillige Trinkgelder'];
-  }
-  if (cat === 'luxor') {
-    return code === 'en'
-      ? ['Drinks during lunch', 'Optional extra tomb tickets (Tutankhamun / Nefertari)', 'Personal expenses & optional tips']
-      : code === 'fr'
-        ? ['Boissons pendant le déjeuner', 'Billets supplémentaires optionnels (Toutânkhamon / Néfertari)', 'Dépenses personnelles & pourboires facultatifs']
-        : ['Getränke beim Mittagessen', 'Optionale Zusatztickets (z. B. Tutanchamun / Nefertari)', 'Persönliche Ausgaben & freiwillige Trinkgelder'];
-  }
-  return code === 'en'
-    ? ['Drinks not explicitly listed above', 'Personal expenses & optional tips']
-    : code === 'fr'
-      ? ['Boissons non mentionnées ci-dessus', 'Dépenses personnelles & pourboires facultatifs']
-      : ['Nicht ausdrücklich genannte Getränke', 'Persönliche Ausgaben & freiwillige Trinkgelder'];
+  const dbExc = tour.value.exclusions?.[lang.value] || tour.value.exclusions?.de;
+  return Array.isArray(dbExc) ? dbExc : [];
 });
+
+const tourGoodToKnow = computed(() => {
+  if (!tour.value) return [];
+  const dbGtk = tour.value.good_to_know?.[lang.value] || tour.value.good_to_know?.de;
+  return Array.isArray(dbGtk) ? dbGtk : [];
+});
+
+const tourChildPolicy = computed(() => {
+  const cp = tour.value?.child_policy;
+  if (!cp) return null;
+  return {
+    free: cp.free_label?.[lang.value] || cp.free_label?.de || '',
+    half: cp.half_label?.[lang.value] || cp.half_label?.de || '',
+  };
+});
+
+const tourPickupNote = computed(() => tour.value?.pickup_note?.[lang.value] || tour.value?.pickup_note?.de || '');
 
 const relatedTours = computed(() => {
   if (!tour.value) return [];
@@ -149,18 +154,50 @@ const goBack = () => {
       </div>
 
       <div v-if="activeTab === 'overview'" class="ma-tab-pane">
-        <p class="ma-detail-prose">{{ tour.summary[lang] }}</p>
+        <p class="ma-detail-prose">{{ tourOverview }}</p>
         <div class="ma-guarantee-box">
           <BrandIcon name="no-shopping" :size="18" />
           <span>
             {{
               lang === 'de'
-                ? 'Garantiert 0 Verkaufsstopps · Barzahlung erst bei Abholung'
+                ? 'Garantiert 0 Verkaufsstopps · Barzahlung erst bei Abholung · Kostenlos stornierbar (24h)'
                 : lang === 'fr'
-                  ? 'Garanti 0 arrêt commercial · Paiement en espèces sur place'
-                  : 'Guaranteed 0 shopping stops · Pay cash upon pick-up'
+                  ? 'Garanti 0 arrêt commercial · Paiement en espèces sur place · Annulation gratuite (24h)'
+                  : 'Guaranteed 0 shopping stops · Pay cash upon pick-up · Free cancellation (24h)'
             }}
           </span>
+        </div>
+
+        <!-- Mobile Tiered Price Table -->
+        <div v-if="tourPriceTiers.length" class="ma-tiers-card">
+          <div class="ma-tiers-head">
+            <strong>{{ lang === 'de' ? 'Preise pro Person' : lang === 'fr' ? 'Tarifs par personne' : 'Price per person' }}</strong>
+            <span class="ma-tiers-badge">{{ lang === 'de' ? 'Bestpreis' : lang === 'fr' ? 'Meilleur prix' : 'Best price' }}</span>
+          </div>
+          <div class="ma-tiers-list tabular">
+            <div v-for="(tier, idx) in tourPriceTiers" :key="idx" class="ma-tier-row" :class="{ 'is-best': tier.highlight }">
+              <span>{{ tier.label?.[lang] || tier.label?.de }}</span>
+              <strong>
+                <template v-if="tier.price_eur">€{{ tier.price_eur }}<span v-if="tier.highlight"> ★</span></template>
+                <template v-else>{{ tier.price_text?.[lang] || tier.price_text?.de || 'WhatsApp' }}</template>
+              </strong>
+            </div>
+          </div>
+          <div v-if="tourChildPolicy && (tourChildPolicy.free || tourChildPolicy.half)" class="ma-child-row">
+            <span v-if="tourChildPolicy.free" class="ma-child-pill ma-child-pill--free">{{ tourChildPolicy.free }}</span>
+            <span v-if="tourChildPolicy.half" class="ma-child-pill ma-child-pill--half">{{ tourChildPolicy.half }}</span>
+          </div>
+          <p v-if="tourPickupNote" class="ma-pickup-note">{{ tourPickupNote }}</p>
+        </div>
+
+        <!-- Mobile Good to Know -->
+        <div v-if="tourGoodToKnow.length" class="ma-gtk-box">
+          <div class="ma-gtk-head">
+            💡 {{ lang === 'de' ? 'Gut zu wissen' : lang === 'fr' ? 'Bon à savoir' : 'Good to know' }}
+          </div>
+          <ul class="ma-gtk-list">
+            <li v-for="(tip, idx) in tourGoodToKnow" :key="idx">{{ tip }}</li>
+          </ul>
         </div>
       </div>
 

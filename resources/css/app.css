@@ -5336,6 +5336,325 @@ html[dir='rtl'] .app-sheet-chevron svg {
   }
 }
 
+/* === Rich Tour Detail Sections (Trust Pillars, Tiered Pricing Table, Included/Excluded, Good to Know) === */
+.tour-trust-pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.tour-trust-pillar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--mocha-800);
+  line-height: 1.3;
+  box-shadow: 0 3px 10px rgba(24, 17, 15, 0.04);
+}
+
+.tour-trust-pillar-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(14, 44, 53, 0.08);
+  color: var(--primary-600);
+  flex-shrink: 0;
+}
+
+.tour-detail-card {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+}
+
+.tour-section-heading {
+  font-size: 1.48rem;
+  margin: 0 0 14px;
+  color: var(--mocha-900);
+}
+
+.itinerary-step-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.itinerary-time-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(38, 164, 166, 0.14);
+  color: var(--primary-700, #166c6e);
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.tour-pricing-card {
+  background: #ffffff;
+  border: 1.5px solid #164452;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(14, 44, 53, 0.08);
+}
+
+.tour-pricing-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 22px;
+  background: linear-gradient(90deg, #0e2c35 0%, #194d5c 100%);
+  color: #ffffff;
+}
+
+.tour-pricing-title {
+  margin: 0;
+  font-size: 1.32rem;
+  color: #ffffff;
+}
+
+.tour-pricing-sub {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.tour-best-price-seal {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f5b942 0%, #d98d1a 100%);
+  color: #1c1208;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.tour-tiers-wrap {
+  overflow-x: auto;
+}
+
+.tour-tiers-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.96rem;
+}
+
+.tour-tiers-table thead th {
+  padding: 11px 22px;
+  background: #f2f6f8;
+  color: var(--mocha-700);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tour-tiers-table tbody td {
+  padding: 12px 22px;
+  border-bottom: 1px solid rgba(32, 22, 19, 0.07);
+  color: var(--mocha-900);
+  font-weight: 600;
+}
+
+.tour-tiers-table tbody tr.is-best {
+  background: linear-gradient(90deg, rgba(245, 185, 66, 0.22) 0%, rgba(245, 185, 66, 0.1) 100%);
+}
+
+.tour-tiers-table tbody tr.is-best td {
+  font-weight: 800;
+  color: #0e2c35;
+}
+
+.tour-tier-price {
+  text-align: right;
+  font-weight: 800 !important;
+  font-size: 1.04rem;
+  white-space: nowrap;
+}
+
+.tour-tier-star {
+  color: #d98d1a;
+  margin-left: 4px;
+}
+
+.tour-child-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 22px 6px;
+}
+
+.tour-child-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.tour-child-pill--free {
+  background: rgba(38, 164, 166, 0.14);
+  color: #0f5c5e;
+}
+
+.tour-child-pill--half {
+  background: rgba(234, 136, 36, 0.16);
+  color: #9a4d09;
+}
+
+.tour-pickup-note {
+  margin: 8px 22px 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.tour-group-wa-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding: 12px 22px;
+  background: #f7faf9;
+  border-top: 1px solid rgba(32, 22, 19, 0.08);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--mocha-800);
+}
+
+.tour-group-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.tour-group-wa-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.95);
+  color: #ffffff;
+}
+
+.tour-inc-exc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tour-box {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+}
+
+.tour-box-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 18px;
+  color: #ffffff;
+}
+
+.tour-box-head h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  color: #ffffff;
+}
+
+.tour-box-head--included {
+  background: linear-gradient(90deg, #16805a 0%, #1fa372 100%);
+}
+
+.tour-box-head--excluded {
+  background: linear-gradient(90deg, #b83333 0%, #d44747 100%);
+}
+
+.tour-box-body {
+  padding: 16px 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.tour-check-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 0.74rem;
+  font-weight: 900;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.tour-check-mark--yes {
+  background: rgba(31, 163, 114, 0.16);
+  color: #16805a;
+}
+
+.tour-check-mark--no {
+  background: rgba(212, 71, 71, 0.14);
+  color: #b83333;
+}
+
+.tour-good-to-know {
+  background: #fffcf5;
+  border: 1px solid rgba(217, 141, 26, 0.28);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+}
+
+.tour-gtk-title {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mocha-900);
+}
+
+.tour-gtk-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 760px) {
+  .tour-inc-exc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 900px) {
   .proof-cards-grid {
     grid-template-columns: 1fr;

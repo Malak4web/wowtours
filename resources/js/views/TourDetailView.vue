@@ -3,7 +3,7 @@ import { computed, onUnmounted, ref, watch } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import BrandIcon from '../components/BrandIcon.vue';
 import InquiryForm from '../components/InquiryForm.vue';
-import { CATEGORY_LABELS, getReviewsForCategory, lang, localizePath, siteStore } from '../store/siteStore';
+import { CATEGORY_LABELS, buildWhatsAppUrl, getReviewsForCategory, lang, localizePath, siteStore } from '../store/siteStore';
 import { UI_COPY } from '../data/uiCopy';
 import { trackEvent } from '../utils/tracking';
 
@@ -40,79 +40,109 @@ const relatedTours = computed(() => {
     .slice(0, 3);
 });
 
+const tourOverview = computed(() => {
+  if (!tour.value) return '';
+  return tour.value.overview?.[lang.value] || tour.value.overview?.de || tour.value.summary?.[lang.value] || tour.value.summary?.de || '';
+});
+
+const tourPriceTiers = computed(() => tour.value?.price_tiers || []);
+
 const tourExclusions = computed(() => {
   if (!tour.value) return [];
-  const cat = tour.value.category;
-  const code = lang.value;
-  if (cat === 'cairo') {
-    return code === 'en'
-      ? [
-          'Drinks during lunch',
-          'Optional ticket to enter inside the Great Pyramid of Giza',
-          'Personal expenses & optional tips for driver and guide',
-        ]
-      : code === 'fr'
-        ? [
-            'Boissons pendant le déjeuner',
-            'Billet optionnel pour entrer dans la Grande Pyramide de Gizeh',
-            'Dépenses personnelles & pourboires facultatifs',
-          ]
-        : [
-            'Getränke beim Mittagessen',
-            'Optionales Ticket für das Innere der Cheops-Pyramide',
-            'Persönliche Ausgaben & freiwillige Trinkgelder für Fahrer und Guide',
-          ];
-  }
-  if (cat === 'luxor') {
-    return code === 'en'
-      ? [
-          'Drinks during lunch',
-          'Optional extra tickets (e.g. Tomb of Tutankhamun / Nefertari)',
-          'Personal expenses & optional tips for driver and guide',
-        ]
-      : code === 'fr'
-        ? [
-            'Boissons pendant le déjeuner',
-            'Billets supplémentaires optionnels (ex. tombe de Toutânkhamon / Néfertari)',
-            'Dépenses personnelles & pourboires facultatifs',
-          ]
-        : [
-            'Getränke beim Mittagessen',
-            'Optionale Zusatztickets (z. B. Grab des Tutanchamun / Nefertari)',
-            'Persönliche Ausgaben & freiwillige Trinkgelder für Fahrer und Guide',
-          ];
-  }
-  if (cat === 'sea') {
-    return code === 'en'
-      ? [
-          'Personal expenses & optional tips for the boat crew',
-          'Optional underwater photos / videos or wetsuit rental',
-        ]
-      : code === 'fr'
-        ? [
-            'Dépenses personnelles & pourboires facultatifs pour l’équipage',
-            'Photos / vidéos sous-marines optionnelles ou location de combinaison',
-          ]
-        : [
-            'Persönliche Ausgaben & freiwillige Trinkgelder für die Bootscrew',
-            'Optionale Unterwasserfotos/-videos oder Neoprenanzug-Verleih',
-          ];
-  }
-  return code === 'en'
-    ? [
-        'Drinks not explicitly listed above',
-        'Personal expenses & optional tips for driver and guide',
-      ]
-    : code === 'fr'
-      ? [
-          'Boissons non explicitement mentionnées ci-dessus',
-          'Dépenses personnelles & pourboires facultatifs',
-        ]
-      : [
-          'Nicht ausdrücklich genannte Getränke',
-          'Persönliche Ausgaben & freiwillige Trinkgelder für Fahrer und Guide',
-        ];
+  const dbExc = tour.value.exclusions?.[lang.value] || tour.value.exclusions?.de;
+  if (Array.isArray(dbExc) && dbExc.length) return dbExc;
+  return [];
 });
+
+const tourGoodToKnow = computed(() => {
+  if (!tour.value) return [];
+  const dbGtk = tour.value.good_to_know?.[lang.value] || tour.value.good_to_know?.de;
+  if (Array.isArray(dbGtk) && dbGtk.length) return dbGtk;
+  return [];
+});
+
+const tourChildPolicy = computed(() => {
+  const cp = tour.value?.child_policy;
+  if (!cp) return null;
+  return {
+    free: cp.free_label?.[lang.value] || cp.free_label?.de || '',
+    half: cp.half_label?.[lang.value] || cp.half_label?.de || '',
+  };
+});
+
+const tourPickupNote = computed(() => {
+  return tour.value?.pickup_note?.[lang.value] || tour.value?.pickup_note?.de || '';
+});
+
+const tourWaGroupUrl = computed(() => {
+  const title = tour.value?.title?.[lang.value] || tour.value?.title?.de || 'Wow Tour';
+  const msg =
+    lang.value === 'en'
+      ? `Hello Wow Tour team, I would like a custom quote for "${title}" (1 person or 11+ guests).`
+      : lang.value === 'fr'
+        ? `Bonjour l’équipe Wow Tour, je souhaite un devis personnalisé pour « ${title} » (1 personne ou plus de 11 personnes).`
+        : `Hallo liebes Wow Tour Team, ich hätte gern ein individuelles Angebot für „${title}“ (1 Person oder mehr als 11 Personen).`;
+  return buildWhatsAppUrl(msg, 'de', lang.value);
+});
+
+const trustHighlights = computed(() => [
+  {
+    icon: 'small-groups',
+    text:
+      lang.value === 'de'
+        ? 'Privat-Tour, nur Sie & Ihr Guide'
+        : lang.value === 'fr'
+          ? 'Tour privé, vous et votre guide'
+          : 'Private tour, just you & your guide',
+  },
+  {
+    icon: 'guide',
+    text:
+      lang.value === 'de'
+        ? 'Deutschsprachiger, lizenzierter Guide'
+        : lang.value === 'fr'
+          ? 'Guide diplômé francophone / germanophone'
+          : 'Licensed German & English-speaking guide',
+  },
+  {
+    icon: 'no-shopping',
+    text:
+      lang.value === 'de'
+        ? 'Garantiert 0 Verkaufsstopps'
+        : lang.value === 'fr'
+          ? 'Garanti 0 arrêt shopping'
+          : 'Guaranteed 0 shopping stops',
+  },
+  {
+    icon: 'all-inclusive',
+    text:
+      lang.value === 'de'
+        ? 'Barzahlung bei Abholung, keine Vorkasse'
+        : lang.value === 'fr'
+          ? 'Paiement sur place, sans acompte'
+          : 'Pay cash on pick-up, no prepayment',
+  },
+  {
+    icon: 'on-time',
+    text:
+      lang.value === 'de'
+        ? 'Kostenlose Stornierung bis 24h vorher'
+        : lang.value === 'fr'
+          ? 'Annulation gratuite jusqu’à 24h avant'
+          : 'Free cancellation up to 24h before',
+  },
+]);
+
+const splitItineraryStep = (step) => {
+  const idx = step.indexOf(':');
+  if (idx > 0 && idx <= 26) {
+    return {
+      time: step.slice(0, idx).trim(),
+      body: step.slice(idx + 1).trim(),
+    };
+  }
+  return { time: '', body: step };
+};
 
 const tourReviews = computed(() => {
   if (!tour.value) return [];
@@ -211,45 +241,161 @@ const tourReviews = computed(() => {
               </div>
             </aside>
 
-            <div>
-              <h2 style="font-size: 1.6rem; margin-bottom: 12px">
+            <!-- 5 Core Trust Highlights Strip -->
+            <div class="tour-trust-pillars">
+              <div v-for="(item, idx) in trustHighlights" :key="idx" class="tour-trust-pillar">
+                <span class="tour-trust-pillar-ico">
+                  <BrandIcon :name="item.icon" :size="18" />
+                </span>
+                <span>{{ item.text }}</span>
+              </div>
+            </div>
+
+            <!-- Detailed Overview -->
+            <div class="tour-detail-card">
+              <h2 class="tour-section-heading">
                 {{ lang === 'de' ? 'Überblick & Besonderheiten' : lang === 'fr' ? 'Aperçu & points forts' : 'Overview & Highlights' }}
               </h2>
-              <p style="font-size: 1.08rem; color: var(--ink-secondary); line-height: 1.65">
-                {{ tour.summary[lang] }}
+              <p style="font-size: 1.05rem; color: var(--ink-secondary); line-height: 1.7; margin: 0">
+                {{ tourOverview }}
               </p>
             </div>
 
-            <div class="drawer-inclusions">
-              <h3 style="margin-bottom: 10px">{{ UI_COPY.drawer.includedTitle[lang] }}</h3>
-              <div v-for="(inc, idx) in tour.inclusions[lang]" :key="idx" class="drawer-check-row">
-                <span style="color: var(--nile-green); flex-shrink: 0; margin-top: 2px">
-                  <BrandIcon name="all-inclusive" :size="18" />
-                </span>
-                <span>{{ inc }}</span>
-              </div>
-            </div>
-
-            <div v-if="tourExclusions.length" class="drawer-inclusions" style="background: rgba(32, 22, 19, 0.025)">
-              <h3 style="margin-bottom: 10px">
-                {{ lang === 'de' ? 'Nicht inklusive (Transparent)' : lang === 'fr' ? 'Non inclus (en toute transparence)' : 'Not Included (Full Transparency)' }}
-              </h3>
-              <div v-for="(exc, idx) in tourExclusions" :key="idx" class="drawer-check-row">
-                <span style="color: var(--mocha-500); flex-shrink: 0; margin-top: 2px" aria-hidden="true">–</span>
-                <span style="color: var(--ink-secondary)">{{ exc }}</span>
-              </div>
-            </div>
-
-            <div>
-              <h2 style="font-size: 1.6rem; margin-bottom: 18px">
+            <!-- Step-by-Step Timeline Itinerary -->
+            <div class="tour-detail-card">
+              <h2 class="tour-section-heading">
                 {{ UI_COPY.drawer.itineraryTitle[lang] }}
               </h2>
               <ol class="itinerary-timeline">
                 <li v-for="(step, idx) in tour.itinerary[lang]" :key="idx" class="itinerary-step">
                   <span class="itinerary-num tabular">{{ idx + 1 }}</span>
-                  <span style="color: var(--night-ink)">{{ step }}</span>
+                  <div class="itinerary-step-content">
+                    <span v-if="splitItineraryStep(step).time" class="itinerary-time-badge tabular">
+                      {{ splitItineraryStep(step).time }}
+                    </span>
+                    <span style="color: var(--night-ink)">{{ splitItineraryStep(step).body }}</span>
+                  </div>
                 </li>
               </ol>
+            </div>
+
+            <!-- Official Tiered Price Per Person Table (Matching wow-tour.de) -->
+            <div v-if="tourPriceTiers.length" class="tour-pricing-card">
+              <div class="tour-pricing-head">
+                <div>
+                  <h2 class="tour-pricing-title">
+                    {{ lang === 'de' ? 'Preise pro Person' : lang === 'fr' ? 'Tarifs par personne' : 'Price per person' }}
+                  </h2>
+                  <p class="tour-pricing-sub">
+                    {{ tour.price_note[lang] }}
+                  </p>
+                </div>
+                <span class="tour-best-price-seal">
+                  {{ lang === 'de' ? 'BESTPREIS' : lang === 'fr' ? 'MEILLEUR PRIX' : 'BEST PRICE' }}
+                </span>
+              </div>
+
+              <div class="tour-tiers-wrap">
+                <table class="tour-tiers-table tabular">
+                  <thead>
+                    <tr>
+                      <th>{{ lang === 'de' ? 'Gruppengröße / Option' : lang === 'fr' ? 'Taille du groupe / Option' : 'Group size / Option' }}</th>
+                      <th style="text-align: right">{{ lang === 'de' ? 'Preis pro Person' : lang === 'fr' ? 'Prix par personne' : 'Price per person' }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="(tier, idx) in tourPriceTiers" :key="idx" :class="{ 'is-best': tier.highlight }">
+                      <td>{{ tier.label?.[lang] || tier.label?.de }}</td>
+                      <td class="tour-tier-price">
+                        <template v-if="tier.price_eur">
+                          €{{ tier.price_eur }}
+                          <span v-if="tier.highlight" class="tour-tier-star" aria-label="Best price">★</span>
+                        </template>
+                        <template v-else>
+                          {{ tier.price_text?.[lang] || tier.price_text?.de || 'WhatsApp' }}
+                        </template>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div v-if="tourChildPolicy && (tourChildPolicy.free || tourChildPolicy.half)" class="tour-child-badges">
+                <span v-if="tourChildPolicy.free" class="tour-child-pill tour-child-pill--free">
+                  {{ tourChildPolicy.free }}
+                </span>
+                <span v-if="tourChildPolicy.half" class="tour-child-pill tour-child-pill--half">
+                  {{ tourChildPolicy.half }}
+                </span>
+              </div>
+
+              <p v-if="tourPickupNote" class="tour-pickup-note">
+                {{ tourPickupNote }}
+              </p>
+
+              <div class="tour-group-wa-row">
+                <span>
+                  {{
+                    lang === 'de'
+                      ? '1 Person oder mehr als 11 Personen?'
+                      : lang === 'fr'
+                        ? '1 personne ou plus de 11 personnes ?'
+                        : '1 person or more than 11 guests?'
+                  }}
+                </span>
+                <a
+                  :href="tourWaGroupUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="tour-group-wa-btn"
+                  @click="trackEvent('contact_whatsapp', { placement: 'tour_price_table' })"
+                >
+                  <BrandIcon name="whatsapp" :size="16" />
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <!-- Two-Column Side-by-Side Included vs Not Included -->
+            <div class="tour-inc-exc-grid">
+              <div class="tour-box tour-box--included">
+                <div class="tour-box-head tour-box-head--included">
+                  <BrandIcon name="all-inclusive" :size="18" />
+                  <h3>{{ UI_COPY.drawer.includedTitle[lang] }}</h3>
+                </div>
+                <div class="tour-box-body">
+                  <div v-for="(inc, idx) in tour.inclusions[lang]" :key="idx" class="drawer-check-row">
+                    <span class="tour-check-mark tour-check-mark--yes" aria-hidden="true">✓</span>
+                    <span>{{ inc }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div v-if="tourExclusions.length" class="tour-box tour-box--excluded">
+                <div class="tour-box-head tour-box-head--excluded">
+                  <BrandIcon name="close" :size="16" />
+                  <h3>
+                    {{ lang === 'de' ? 'Nicht inklusive' : lang === 'fr' ? 'Non inclus' : 'Not included' }}
+                  </h3>
+                </div>
+                <div class="tour-box-body">
+                  <div v-for="(exc, idx) in tourExclusions" :key="idx" class="drawer-check-row">
+                    <span class="tour-check-mark tour-check-mark--no" aria-hidden="true">✕</span>
+                    <span style="color: var(--ink-secondary)">{{ exc }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Good to Know Checklist -->
+            <div v-if="tourGoodToKnow.length" class="tour-good-to-know">
+              <h3 class="tour-gtk-title">
+                <span aria-hidden="true">💡</span>
+                {{ lang === 'de' ? 'Gut zu wissen & Mitzubringen' : lang === 'fr' ? 'Bon à savoir & à prévoir' : 'Good to know & what to bring' }}
+              </h3>
+              <ul class="tour-gtk-list">
+                <li v-for="(tip, idx) in tourGoodToKnow" :key="idx">{{ tip }}</li>
+              </ul>
             </div>
           </div>
 
