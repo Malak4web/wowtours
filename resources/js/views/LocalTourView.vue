@@ -216,7 +216,7 @@ const otherRegions = computed(() =>
                 </span>
                 <strong style="font-size: 1.5rem; color: var(--nile-green)">{{ UI_COPY.catalog.fromPrefix[lang] }} €{{ tour.price_eur }}</strong>
               </div>
-              <InquiryForm :initial-item="prefilledSubject" :initial-region="regionName" :unit-price-eur="tour.price_eur" compact />
+              <InquiryForm :tour="tour" :initial-item="prefilledSubject" :initial-region="regionName" :unit-price-eur="tour.price_eur" compact />
             </div>
           </aside>
         </div>

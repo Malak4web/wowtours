@@ -400,21 +400,47 @@ const tourReviews = computed(() => {
           </div>
 
           <aside class="tour-detail-sticky">
-            <div class="drawer-price-bar" style="margin-bottom: 18px">
-              <div>
-                <div class="tabular" style="font-size: 1.85rem; font-weight: 800">
-                  {{ UI_COPY.catalog.fromPrefix[lang] }} €{{ tour.price_eur }}
+            <!-- Availability & Book CTA Card (Matches Client Design) -->
+            <div class="avail-cta-card">
+              <div class="avail-cta-price-col">
+                <div class="avail-cta-price tabular">
+                  <span class="avail-cta-from">{{ UI_COPY.catalog.fromPrefix[lang] }}</span>
+                  <strong>{{ lang === 'de' ? `${tour.price_eur} €` : `€${tour.price_eur}` }}</strong>
+                  <span class="avail-cta-per">{{ lang === 'de' ? 'pro Person' : lang === 'fr' ? 'par personne' : 'per person' }}</span>
                 </div>
-                <div style="font-size: 0.9rem; color: rgba(244, 238, 227, 0.92)">
-                  {{ tour.price_note[lang] }}
+                <div class="avail-cta-note">
+                  <span class="avail-cta-check" aria-hidden="true">✓</span>
+                  <span>{{ tour.price_note[lang] }}</span>
                 </div>
               </div>
-              <span style="font-weight: 700; color: var(--morning-sun); font-size: 0.9rem">
-                We do with love
-              </span>
+
+              <div class="avail-cta-actions">
+                <button type="button" class="avail-cta-btn" @click="bookingSheetOpen = true">
+                  <span>
+                    {{
+                      lang === 'de'
+                        ? 'Verfügbarkeit prüfen & buchen'
+                        : lang === 'fr'
+                          ? 'Vérifier la disponibilité & réserver'
+                          : 'Check availability & book'
+                    }}
+                  </span>
+                  <span class="avail-cta-chev" aria-hidden="true">›</span>
+                </button>
+                <a
+                  :href="tourWaGroupUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="avail-wa-circle"
+                  aria-label="WhatsApp"
+                  @click="trackEvent('contact_whatsapp', { placement: 'tour_sticky_cta' })"
+                >
+                  <BrandIcon name="whatsapp" :size="22" />
+                </a>
+              </div>
             </div>
 
-            <InquiryForm :initial-item="tour.title[lang]" :unit-price-eur="tour.price_eur" compact />
+            <InquiryForm :tour="tour" :initial-item="tour.title[lang]" :unit-price-eur="tour.price_eur" compact />
           </aside>
         </div>
       </div>
@@ -530,8 +556,17 @@ const tourReviews = computed(() => {
         <strong class="tabular">€{{ tour.price_eur }}</strong>
         <span class="mobile-book-note">{{ tour.price_note[lang] }}</span>
       </div>
-      <button type="button" class="btn btn-primary mobile-book-btn" @click="bookingSheetOpen = true">
-        {{ lang === 'de' ? 'Jetzt anfragen' : lang === 'fr' ? 'Demander maintenant' : 'Inquire Now' }}
+      <button type="button" class="avail-cta-btn avail-cta-btn--sm" @click="bookingSheetOpen = true">
+        <span>
+          {{
+            lang === 'de'
+              ? 'Verfügbarkeit prüfen & buchen'
+              : lang === 'fr'
+                ? 'Vérifier & réserver'
+                : 'Check availability & book'
+          }}
+        </span>
+        <span class="avail-cta-chev" aria-hidden="true">›</span>
       </button>
     </div>
 
@@ -559,7 +594,7 @@ const tourReviews = computed(() => {
             </button>
           </div>
           <div class="app-sheet-booking-body">
-            <InquiryForm :initial-item="tour.title[lang]" :unit-price-eur="tour.price_eur" compact />
+            <InquiryForm :tour="tour" :initial-item="tour.title[lang]" :unit-price-eur="tour.price_eur" compact />
           </div>
         </div>
       </div>

@@ -271,16 +271,37 @@ const goBack = () => {
       </div>
     </div>
 
-    <!-- Dedicated Fixed Bottom Booking Dock (Replaces 5-tab dock cleanly) -->
+    <!-- Dedicated Fixed Bottom Booking Dock (Matches Client Availability CTA) -->
     <div class="ma-book-dock">
       <div class="ma-book-dock-price">
         <span class="ma-book-dock-lbl">{{ UI_COPY.catalog.fromPrefix[lang] }}</span>
-        <strong class="tabular">€{{ tour.price_eur }}</strong>
+        <strong class="tabular">{{ lang === 'de' ? `${tour.price_eur} €` : `€${tour.price_eur}` }}</strong>
         <span class="ma-book-dock-note">{{ tour.price_note[lang] }}</span>
       </div>
-      <button type="button" class="ma-book-dock-cta" @click="bookingOpen = true">
-        {{ lang === 'de' ? 'Jetzt anfragen' : lang === 'fr' ? 'Réserver / Demander' : 'Book / Inquire' }}
-      </button>
+      <div class="ma-book-dock-actions">
+        <button type="button" class="ma-book-dock-cta ma-book-dock-cta--green" @click="bookingOpen = true">
+          <span>
+            {{
+              lang === 'de'
+                ? 'Verfügbarkeit prüfen & buchen'
+                : lang === 'fr'
+                  ? 'Vérifier & réserver'
+                  : 'Check availability & book'
+            }}
+          </span>
+          <span aria-hidden="true">›</span>
+        </button>
+        <a
+          :href="tourWaUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ma-book-wa-circle"
+          aria-label="WhatsApp"
+          @click="trackEvent('contact_whatsapp', { placement: 'mobile_book_dock' })"
+        >
+          <BrandIcon name="whatsapp" :size="20" />
+        </a>
+      </div>
     </div>
 
     <!-- Native Booking Bottom Sheet -->
@@ -295,7 +316,7 @@ const goBack = () => {
             </div>
             <button type="button" class="app-sheet-close" aria-label="Close" @click="bookingOpen = false">×</button>
           </div>
-          <InquiryForm :initial-item="tour.title[lang]" :unit-price-eur="tour.price_eur" compact />
+          <InquiryForm :tour="tour" :initial-item="tour.title[lang]" :unit-price-eur="tour.price_eur" compact />
         </div>
       </div>
     </Teleport>

@@ -96,7 +96,7 @@ const requestItem = (label) => {
               <div class="mobile-price-action">
                 <span class="mobile-price-val">{{ lang === 'de' ? 'ab' : lang === 'fr' ? 'dès' : 'from' }} €{{ t.price_eur }}</span>
                 <button type="button" class="transfer-select-btn" @click="requestItem(t.title[lang])">
-                  {{ lang === 'de' ? 'Anfragen' : lang === 'fr' ? 'Demander' : 'Request' }}
+                  {{ lang === 'de' ? 'Verfügbarkeit prüfen' : lang === 'fr' ? 'Vérifier & réserver' : 'Check availability' }}
                 </button>
               </div>
             </div>
@@ -126,7 +126,7 @@ const requestItem = (label) => {
                   </td>
                   <td>
                     <button type="button" class="transfer-select-btn" @click="requestItem(t.title[lang])">
-                      {{ lang === 'de' ? 'Anfragen' : lang === 'fr' ? 'Demander' : 'Request' }}
+                      {{ lang === 'de' ? 'Verfügbarkeit prüfen' : lang === 'fr' ? 'Vérifier & réserver' : 'Check availability' }}
                     </button>
                   </td>
                 </tr>

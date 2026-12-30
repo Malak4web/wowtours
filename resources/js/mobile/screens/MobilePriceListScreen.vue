@@ -73,7 +73,7 @@ onUnmounted(() => {
         <div class="ma-price-right">
           <span class="ma-price-eur">€{{ t.price_eur }}</span>
           <button type="button" class="ma-price-btn" @click="openRequest(t)">
-            {{ lang === 'de' ? 'Anfragen' : lang === 'fr' ? 'Réserver' : 'Book' }}
+            {{ lang === 'de' ? 'Verfügbarkeit' : lang === 'fr' ? 'Vérifier' : 'Availability' }}
           </button>
         </div>
       </div>
