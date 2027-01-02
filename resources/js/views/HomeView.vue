@@ -1,12 +1,13 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { RouterLink } from 'vue-router';
+import { RouterLink, useRouter } from 'vue-router';
 import BrandIcon from '../components/BrandIcon.vue';
 import LivingSky from '../components/LivingSky.vue';
 import RegionShowcase from '../components/RegionShowcase.vue';
 import { CATEGORY_LABELS, buildWhatsAppUrl, getReviewTourLink, lang, localizePath, matchesTourCategory, siteStore } from '../store/siteStore';
 import { UI_COPY } from '../data/uiCopy';
 
+const router = useRouter();
 const openFaq = ref('faq-shopping');
 
 const heroSlides = [
@@ -339,6 +340,8 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
             :key="tour.slug"
             class="tour-card"
             :class="{ 'tour-card--featured': activeCat === 'all' && index === 0 }"
+            style="cursor: pointer"
+            @click="router.push(localizePath(`/ausfluege/${tour.slug}`))"
           >
             <div class="tour-media">
               <img
@@ -391,7 +394,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
                   <div class="tour-price-incl">{{ tour.price_note[lang] }}</div>
                 </div>
 
-                <RouterLink :to="localizePath(`/ausfluege/${tour.slug}`)" class="btn btn-nile">
+                <RouterLink :to="localizePath(`/ausfluege/${tour.slug}`)" class="btn btn-nile" @click.stop>
                   {{ UI_COPY.catalog.detailsBtn[lang] }}
                 </RouterLink>
               </div>

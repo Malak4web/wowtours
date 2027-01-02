@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onUnmounted, ref, watch } from 'vue';
-import { RouterLink, useRoute } from 'vue-router';
+import { RouterLink, useRoute, useRouter } from 'vue-router';
 import BrandIcon from '../components/BrandIcon.vue';
 import InquiryForm from '../components/InquiryForm.vue';
 import { CATEGORY_LABELS, buildWhatsAppUrl, getReviewsForCategory, lang, localizePath, siteStore } from '../store/siteStore';
@@ -8,6 +8,7 @@ import { UI_COPY } from '../data/uiCopy';
 import { trackEvent } from '../utils/tracking';
 
 const route = useRoute();
+const router = useRouter();
 const bookingSheetOpen = ref(false);
 const seaVideoRef = ref(null);
 const seaVideoPaused = ref(false);
@@ -570,7 +571,13 @@ const tourReviews = computed(() => {
         </div>
 
         <div class="tours-grid">
-          <article v-for="rel in relatedTours" :key="rel.slug" class="tour-card">
+          <article
+            v-for="rel in relatedTours"
+            :key="rel.slug"
+            class="tour-card"
+            style="cursor: pointer"
+            @click="router.push(localizePath(`/ausfluege/${rel.slug}`))"
+          >
             <div class="tour-media">
               <img :src="rel.image" :alt="rel.image_alt[lang]" loading="lazy" decoding="async" />
               <span class="tour-badge">{{ rel.badge[lang] }}</span>
@@ -582,7 +589,7 @@ const tourReviews = computed(() => {
                 <div class="tour-price-value tabular">
                   {{ UI_COPY.catalog.fromPrefix[lang] }} €{{ rel.price_eur }}
                 </div>
-                <RouterLink :to="localizePath(`/ausfluege/${rel.slug}`)" class="btn btn-nile">
+                <RouterLink :to="localizePath(`/ausfluege/${rel.slug}`)" class="btn btn-nile" @click.stop>
                   {{ UI_COPY.catalog.detailsBtn[lang] }}
                 </RouterLink>
               </div>

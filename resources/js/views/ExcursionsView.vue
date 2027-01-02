@@ -1,11 +1,12 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
-import { RouterLink, useRoute } from 'vue-router';
+import { RouterLink, useRoute, useRouter } from 'vue-router';
 import BrandIcon from '../components/BrandIcon.vue';
-import { CATEGORY_LABELS, lang, matchesTourCategory, siteStore } from '../store/siteStore';
+import { CATEGORY_LABELS, lang, localizePath, matchesTourCategory, siteStore } from '../store/siteStore';
 import { UI_COPY } from '../data/uiCopy';
 
 const route = useRoute();
+const router = useRouter();
 const category = ref(typeof route.query.cat === 'string' ? route.query.cat : 'all');
 const search = ref(typeof route.query.q === 'string' ? route.query.q : '');
 const sortBy = ref('default');
@@ -110,7 +111,13 @@ const filteredTours = computed(() => {
         </div>
 
         <div v-else class="tours-grid tours-grid--catalog">
-          <article v-for="tour in filteredTours.slice(0, visibleCount)" :key="tour.slug" class="tour-card">
+          <article
+            v-for="tour in filteredTours.slice(0, visibleCount)"
+            :key="tour.slug"
+            class="tour-card"
+            style="cursor: pointer"
+            @click="router.push(localizePath(`/ausfluege/${tour.slug}`))"
+          >
             <div class="tour-media">
               <img :src="tour.image" :alt="tour.image_alt[lang]" loading="lazy" decoding="async" />
               <span class="tour-badge">{{ tour.badge[lang] }}</span>
@@ -139,7 +146,7 @@ const filteredTours = computed(() => {
                   <div class="tour-price-incl">{{ tour.price_note[lang] }}</div>
                 </div>
 
-                <RouterLink :to="`/ausfluege/${tour.slug}`" class="btn btn-nile">
+                <RouterLink :to="localizePath(`/ausfluege/${tour.slug}`)" class="btn btn-nile" @click.stop>
                   {{ UI_COPY.catalog.detailsBtn[lang] }}
                 </RouterLink>
               </div>
