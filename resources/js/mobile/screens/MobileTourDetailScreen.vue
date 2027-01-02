@@ -94,9 +94,21 @@ const goBack = () => {
 
 <template>
   <div v-if="tour" class="ma-detail">
-    <!-- Edge-to-Edge Hero Image with Floating Glass Controls -->
+    <!-- Edge-to-Edge Hero Image or Real Red Sea Video with Floating Glass Controls -->
     <div class="ma-detail-hero">
-      <img :src="tour.image" :alt="tour.title[lang]" class="ma-detail-hero-img" />
+      <video
+        v-if="tour.category === 'sea'"
+        src="/assets/videos/wowtour-red-sea-dolphins.mp4"
+        :poster="tour.image"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        class="ma-detail-hero-img"
+        style="filter: saturate(1.16) contrast(1.06) brightness(1.03)"
+      />
+      <img v-else :src="tour.image" :alt="tour.title[lang]" class="ma-detail-hero-img" />
       <div class="ma-detail-hero-scrim" />
 
       <div class="ma-detail-float-bar">

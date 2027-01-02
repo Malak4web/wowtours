@@ -69,7 +69,7 @@ export const siteStore = reactive({
 });
 
 // The twelve brand photos also exist as light WebP copies; bust 1-year .webp cache on updated live photos.
-const IMG_CACHE_V = '20270102b';
+const IMG_CACHE_V = '20270102c';
 const withLightImage = (item) => {
   let img = item.image?.replace(/^\/assets\/images\/(WowTour-(?:0\d|1[0-2])-[\w-]+)\.jpg$/, '/assets/images/w/$1.webp');
   if (img && img.includes('/assets/images/w/WowTour-live-') && !img.includes('?v=')) {

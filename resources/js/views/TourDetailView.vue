@@ -9,6 +9,20 @@ import { trackEvent } from '../utils/tracking';
 
 const route = useRoute();
 const bookingSheetOpen = ref(false);
+const seaVideoRef = ref(null);
+const seaVideoPaused = ref(false);
+
+const toggleSeaVideo = () => {
+  const v = seaVideoRef.value;
+  if (!v) return;
+  if (v.paused) {
+    v.play().catch(() => {});
+    seaVideoPaused.value = false;
+  } else {
+    v.pause();
+    seaVideoPaused.value = true;
+  }
+};
 
 watch(bookingSheetOpen, (val) => {
   document.body.style.overflow = val ? 'hidden' : '';
@@ -184,8 +198,37 @@ const tourReviews = computed(() => {
       <div class="container">
         <div class="tour-detail-layout">
           <div style="display: grid; gap: 32px">
-            <div style="border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-subtle)">
-              <img :src="tour.image" :alt="tour.image_alt[lang]" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block" fetchpriority="high" decoding="async" />
+            <div style="position: relative; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-subtle); background: #041d26">
+              <template v-if="tour.category === 'sea'">
+                <video
+                  ref="seaVideoRef"
+                  src="/assets/videos/wowtour-red-sea-dolphins.mp4"
+                  :poster="tour.image"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  style="width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; filter: saturate(1.16) contrast(1.06) brightness(1.03)"
+                />
+                <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(4,29,38,0.18) 0%, transparent 35%, transparent 68%, rgba(4,29,38,0.45) 100%)" />
+                <span style="position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(15,79,76,0.78); backdrop-filter: blur(8px); color: #fff; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.02em">
+                  <span style="width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80" />
+                  {{ lang === 'de' ? 'Echte Aufnahme · Rotes Meer' : lang === 'fr' ? 'Vidéo réelle · Mer Rouge' : 'Real Footage · Red Sea' }}
+                </span>
+                <button
+                  type="button"
+                  :aria-label="seaVideoPaused ? 'Play video' : 'Pause video'"
+                  style="position: absolute; bottom: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: rgba(4,29,38,0.62); backdrop-filter: blur(8px); color: #fff; display: grid; place-items: center; cursor: pointer"
+                  @click="toggleSeaVideo"
+                >
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+                    <path v-if="seaVideoPaused" d="M3 1.5v11l9-5.5z" />
+                    <path v-else d="M2.5 1.5h3v11h-3zM8.5 1.5h3v11h-3z" />
+                  </svg>
+                </button>
+              </template>
+              <img v-else :src="tour.image" :alt="tour.image_alt[lang]" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block" fetchpriority="high" decoding="async" />
             </div>
 
             <!-- AEO / GEO Quick Facts Box & Private vs. Group Comparison -->
