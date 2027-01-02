@@ -78,7 +78,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
     <!-- 1. Immersive Curved Brand Canvas Header (Zero Website Nav!) -->
     <section class="ma-hero-canvas">
       <img
-        src="/assets/images/w/WowTour-live-giza-group.webp"
+        src="/assets/images/w/WowTour-live-giza-group.webp?v=20270102b"
         alt=""
         aria-hidden="true"
         class="ma-hero-bg"

@@ -11,7 +11,7 @@ const openFaq = ref('faq-shopping');
 
 const heroSlides = [
   {
-    image: '/assets/images/w/WowTour-live-giza-group.webp',
+    image: '/assets/images/w/WowTour-live-giza-group.webp?v=20270102b',
     palette: 'dawn',
     line1: {
       de: 'Ägypten erleben,',
@@ -25,7 +25,7 @@ const heroSlides = [
     },
   },
   {
-    image: '/assets/images/w/WowTour-live-giza-welcome.webp',
+    image: '/assets/images/w/WowTour-live-giza-welcome.webp?v=20270102b',
     palette: 'gold',
     line1: { de: 'Kairo, Luxor & Abu Simbel', en: 'Cairo, Luxor & Abu Simbel', fr: 'Le Caire, Louxor & Abou Simbel' },
     line2: {
@@ -35,7 +35,7 @@ const heroSlides = [
     },
   },
   {
-    image: '/assets/images/w/WowTour-live-sphinx-welcome.webp',
+    image: '/assets/images/w/WowTour-live-sphinx-welcome.webp?v=20270102b',
     palette: 'reef',
     line1: { de: 'Rotes Meer & Wüstensafari', en: 'Red Sea & Desert Safaris', fr: 'Mer Rouge & safaris dans le désert' },
     line2: {
@@ -48,27 +48,27 @@ const heroSlides = [
 
 const liveGalleryPhotos = [
   {
-    src: '/assets/images/w/WowTour-live-giza-welcome.webp',
+    src: '/assets/images/w/WowTour-live-giza-welcome.webp?v=20270102b',
     caption: { de: 'Pyramiden von Gizeh · Echte Gäste', en: 'Giza Pyramids · Real Guests', fr: 'Pyramides de Gizeh · Vrais voyageurs' },
   },
   {
-    src: '/assets/images/w/WowTour-live-sphinx-welcome.webp',
+    src: '/assets/images/w/WowTour-live-sphinx-welcome.webp?v=20270102b',
     caption: { de: 'Große Sphinx von Gizeh', en: 'Great Sphinx of Giza', fr: 'Grand Sphinx de Gizeh' },
   },
   {
-    src: '/assets/images/w/WowTour-live-gem-museum.webp',
+    src: '/assets/images/w/WowTour-live-gem-museum.webp?v=20270102b',
     caption: { de: 'Grand Egyptian Museum (GEM)', en: 'Grand Egyptian Museum (GEM)', fr: 'Grand Musée Égyptien (GEM)' },
   },
   {
-    src: '/assets/images/w/WowTour-live-saqqara-pyramid.webp',
+    src: '/assets/images/w/WowTour-live-saqqara-pyramid.webp?v=20270102b',
     caption: { de: 'Stufenpyramide von Sakkara', en: 'Step Pyramid of Saqqara', fr: 'Pyramide à degrés de Saqqarah' },
   },
   {
-    src: '/assets/images/w/WowTour-live-giza-family.webp',
+    src: '/assets/images/w/WowTour-live-giza-family.webp?v=20270102b',
     caption: { de: 'Familien-Privattour Kairo', en: 'Private Family Cairo Tour', fr: 'Visite privée en famille au Caire' },
   },
   {
-    src: '/assets/images/w/WowTour-live-giza-wall.webp',
+    src: '/assets/images/w/WowTour-live-giza-wall.webp?v=20270102b',
     caption: { de: 'Panorama-Punkt Gizeh', en: 'Giza Panorama Point', fr: 'Point panoramique de Gizeh' },
   },
 ];
@@ -200,7 +200,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
 
           <aside class="hero-founder-card">
             <img
-              src="/assets/images/w/WowTour-live-giza-panorama.webp"
+              src="/assets/images/w/WowTour-live-giza-panorama.webp?v=20270102b"
               alt="Echte Wow Tour Gäste an den Pyramiden von Gizeh — We do with love"
               class="hero-founder-avatar"
             />
