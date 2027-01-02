@@ -11,7 +11,10 @@ const props = defineProps({
   initialRegion: { type: String, default: '' },
   unitPriceEur: { type: Number, default: 0 },
   compact: { type: Boolean, default: false },
+  hideHeader: { type: Boolean, default: false },
 });
+
+const dateFocused = ref(false);
 
 const form = reactive({
   guest_name: '',
@@ -88,8 +91,8 @@ function parseTierRange(label) {
   if (fromMatch) {
     return { min: Number(fromMatch[1]), max: 99, isGroupSized: true };
   }
-  // Exact like "2 Personen" or "1 Person"
-  const exactMatch = s.match(/\b(\d+)\s*(?:pers|person|personen|personnes)\b/);
+  // Exact like "2 Personen" or "2 persons" or "1 Person"
+  const exactMatch = s.match(/\b(\d+)\s*(?:pers|person|persons|personen|personnes)\b/);
   if (exactMatch) {
     const n = Number(exactMatch[1]);
     return { min: n, max: n === 1 ? 99 : n, isGroupSized: n > 1 };
@@ -273,9 +276,15 @@ const submitInquiry = async (channel = 'form') => {
   lastWhatsappUrl.value = '';
 
   const hasContact = Boolean(form.guest_email.trim() || form.guest_phone.trim());
-  if (!form.guest_name.trim() || !form.item_requested.trim() || !hasContact) {
+  if (!form.guest_name.trim() || !form.item_requested.trim() || !form.hotel.trim() || !hasContact) {
     feedbackError.value = true;
-    feedback.value = UI_COPY.inquiry.feedbackError[lang.value];
+    feedback.value = !form.hotel.trim()
+      ? (lang.value === 'de'
+          ? 'Bitte geben Sie Ihren Hotelnamen für die Abholung an.'
+          : lang.value === 'fr'
+            ? 'Veuillez indiquer le nom de votre hôtel pour la prise en charge.'
+            : 'Please enter your hotel name for pick-up.')
+      : UI_COPY.inquiry.feedbackError[lang.value];
     return;
   }
 
@@ -360,7 +369,7 @@ const submitInquiry = async (channel = 'form') => {
 <template>
   <form class="booking-form-card" @submit.prevent="submitInquiry('form')">
     <!-- Booking Card Header -->
-    <div v-if="resolvedTour || initialItem" class="bf-header">
+    <div v-if="(resolvedTour || initialItem) && !hideHeader" class="bf-header">
       <h3 class="bf-title">{{ resolvedTour ? (resolvedTour.title?.[lang] || resolvedTour.title?.de) : form.item_requested }}</h3>
       <p class="bf-sub">
         <BrandIcon name="guide" :size="15" />
@@ -369,12 +378,24 @@ const submitInquiry = async (channel = 'form') => {
             lang === 'de'
               ? 'Private Tour mit deutschsprachigem Guide'
               : lang === 'fr'
-                ? 'Tour privé avec guide francophone / germanophone'
-                : 'Private tour with a German / English-speaking guide'
+                ? 'Tour privé avec guide francophone'
+                : 'Private tour with an English-speaking guide'
           }}
         </span>
       </p>
     </div>
+    <p v-else-if="(resolvedTour || initialItem) && hideHeader" class="bf-sub" style="margin: 0">
+      <BrandIcon name="guide" :size="15" />
+      <span>
+        {{
+          lang === 'de'
+            ? 'Private Tour mit deutschsprachigem Guide'
+            : lang === 'fr'
+              ? 'Tour privé avec guide francophone'
+              : 'Private tour with an English-speaking guide'
+        }}
+      </span>
+    </p>
 
     <!-- Tour Selector (shown when no tour pre-bound, e.g. Contact page) -->
     <div v-if="!tour && !initialItem" class="form-field">
@@ -395,7 +416,13 @@ const submitInquiry = async (channel = 'form') => {
       <label>
         {{ lang === 'de' ? 'Wunschdatum *' : lang === 'fr' ? 'Date souhaitée *' : 'Preferred date *' }}
       </label>
-      <input v-model="form.preferred_date" type="date" />
+      <input
+        v-model="form.preferred_date"
+        :type="dateFocused || form.preferred_date ? 'date' : 'text'"
+        :placeholder="lang === 'de' ? 'Datum wählen' : lang === 'fr' ? 'Choisir une date' : 'Select date'"
+        @focus="dateFocused = true"
+        @blur="dateFocused = false"
+      />
     </div>
 
     <!-- Guests 3-Counter Row: Adults | Children 6–12 | Children under 6 -->
@@ -486,13 +513,14 @@ const submitInquiry = async (channel = 'form') => {
       </span>
     </div>
 
-    <!-- Hotel Name -->
+    <!-- Hotel Name (required) -->
     <div class="form-field">
-      <label>{{ lang === 'de' ? 'Hotelname' : lang === 'fr' ? 'Nom de l’hôtel' : 'Hotel name' }}</label>
+      <label>{{ lang === 'de' ? 'Hotelname *' : lang === 'fr' ? 'Nom de l’hôtel *' : 'Hotel name *' }}</label>
       <input
         v-model="form.hotel"
         type="text"
-        :placeholder="lang === 'de' ? 'z. B. Makadi Bay Resort' : lang === 'fr' ? 'ex. Makadi Bay Resort' : 'e.g. Makadi Bay Resort'"
+        required
+        :placeholder="lang === 'de' ? 'z. B. Hilton Hurghada Plaza' : lang === 'fr' ? 'ex. Hilton Hurghada Plaza' : 'e.g. Hilton Hurghada Plaza'"
       />
     </div>
 
@@ -531,9 +559,9 @@ const submitInquiry = async (channel = 'form') => {
       />
     </div>
 
-    <!-- Notes -->
+    <!-- Notes (optional) -->
     <div class="form-field">
-      <label>{{ lang === 'de' ? 'Hinweise' : lang === 'fr' ? 'Remarques' : 'Notes' }}</label>
+      <label>{{ lang === 'de' ? 'Hinweise (optional)' : lang === 'fr' ? 'Remarques (optionnel)' : 'Notes (optional)' }}</label>
       <textarea
         v-model="form.notes"
         rows="2"
@@ -602,13 +630,23 @@ const submitInquiry = async (channel = 'form') => {
       </button>
     </div>
 
-    <!-- German Phone Direct Link -->
-    <a
-      :href="`tel:${siteStore.contact.whatsappDeDigits || '4917687338564'}`"
-      class="bf-direct-phone tabular"
-    >
-      📞 <span class="ltr-isolate">{{ siteStore.contact.whatsappDe || '+49 176 87338564' }}</span>
-    </a>
+    <!-- German & Egyptian Direct Phone / WhatsApp Links -->
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px">
+      <a
+        :href="`tel:${siteStore.contact.whatsappDeDigits || '4917687338564'}`"
+        class="bf-direct-phone tabular"
+      >
+        📞 🇩🇪 <span class="ltr-isolate">{{ siteStore.contact.whatsappDe || '+49 176 87338564' }}</span>
+      </a>
+      <a
+        :href="`https://wa.me/${siteStore.contact.whatsappEgDigits || '201022388594'}`"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bf-direct-phone tabular"
+      >
+        📞 🇪🇬 <span class="ltr-isolate">{{ siteStore.contact.whatsappEg || '+20 102 238 8594' }}</span>
+      </a>
+    </div>
 
     <!-- Warm Gold Verified Reviews Pill -->
     <div class="bf-reviews-pill tabular">

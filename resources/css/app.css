@@ -3610,7 +3610,26 @@ html[dir='rtl'] .app-sheet-chevron svg {
 }
 
 .app-sheet-booking-body {
-  padding-bottom: 8px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.app-sheet-booking-body .booking-form-card {
+  padding: 16px;
+  border: none;
+  box-shadow: none;
+}
+
+.app-sheet-booking-body .bf-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  background: #ffffff;
+  padding: 10px 0 4px;
+  border-top: 1px solid rgba(20, 42, 52, 0.08);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 
 @media (max-width: 768px) {
@@ -6062,7 +6081,12 @@ html[dir='rtl'] .app-sheet-chevron svg {
   }
 
   .bf-trust-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .bf-trust-item {
+    font-size: 0.72rem;
   }
 }
 

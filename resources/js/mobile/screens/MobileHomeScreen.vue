@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 import BrandIcon from '../../components/BrandIcon.vue';
-import { CATEGORY_LABELS, buildWhatsAppUrl, lang, localizePath, siteStore } from '../../store/siteStore';
+import { CATEGORY_LABELS, buildWhatsAppUrl, lang, localizePath, matchesTourCategory, siteStore } from '../../store/siteStore';
 import { trackEvent } from '../../utils/tracking';
 
 const route = useRoute();
@@ -34,10 +34,9 @@ const selectLang = (code) => {
 
 const categories = [
   { key: 'all', icon: 'compass' },
-  { key: 'cairo', icon: 'destination' },
-  { key: 'luxor', icon: 'sparkle' },
-  { key: 'sea', icon: 'heart' },
+  { key: 'culture', icon: 'destination' },
   { key: 'desert', icon: 'on-time' },
+  { key: 'sea', icon: 'heart' },
   { key: 'multiday', icon: 'book' },
 ];
 
@@ -68,7 +67,7 @@ const featuredTours = computed(() => {
     const selected = picks.map((s) => map.get(s)).filter(Boolean);
     return selected.length ? selected : siteStore.tours.slice(0, 6);
   }
-  return siteStore.tours.filter((t) => t.category === activeCat.value).slice(0, 8);
+  return siteStore.tours.filter((t) => matchesTourCategory(t, activeCat.value)).slice(0, 8);
 });
 
 const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip').slice(0, 3));
@@ -123,24 +122,44 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
           </div>
         </div>
 
-        <!-- Mobile Top Bar: German WhatsApp Number + Social Media Icons -->
-        <div class="ma-hero-contact-strip">
-          <a
-            :href="buildWhatsAppUrl('', 'de', lang)"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="ma-hero-phone-pill tabular"
-            aria-label="WhatsApp Deutschland +49 176 87338564"
-            @click="trackEvent('contact_whatsapp', { placement: 'mobile_header_de' })"
-          >
-            <span class="ma-wa-badge" aria-hidden="true"><BrandIcon name="whatsapp" :size="13" /></span>
-            <svg class="ma-flag-ico" viewBox="0 0 24 16" aria-hidden="true">
-              <rect width="24" height="5.33" fill="#111111" />
-              <rect y="5.33" width="24" height="5.34" fill="#DD0000" />
-              <rect y="10.67" width="24" height="5.33" fill="#FFCE00" />
-            </svg>
-            <span class="ltr-isolate">{{ siteStore.contact.whatsappDe || '+49 176 87338564' }}</span>
-          </a>
+        <!-- Mobile Top Bar: German + Egyptian WhatsApp Numbers + Social Media Icons -->
+        <div class="ma-hero-contact-strip" style="flex-wrap: wrap; gap: 6px">
+          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
+            <a
+              :href="buildWhatsAppUrl('', 'de', lang)"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ma-hero-phone-pill tabular"
+              aria-label="WhatsApp Deutschland +49 176 87338564"
+              @click="trackEvent('contact_whatsapp', { placement: 'mobile_header_de' })"
+            >
+              <span class="ma-wa-badge" aria-hidden="true"><BrandIcon name="whatsapp" :size="13" /></span>
+              <svg class="ma-flag-ico" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="5.33" fill="#111111" />
+                <rect y="5.33" width="24" height="5.34" fill="#DD0000" />
+                <rect y="10.67" width="24" height="5.33" fill="#FFCE00" />
+              </svg>
+              <span class="ltr-isolate">{{ siteStore.contact.whatsappDe || '+49 176 87338564' }}</span>
+            </a>
+
+            <a
+              :href="buildWhatsAppUrl('', 'eg', lang)"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ma-hero-phone-pill tabular"
+              aria-label="Vor Ort Anruf/WhatsApp Ägypten +20 102 238 8594"
+              @click="trackEvent('contact_whatsapp', { placement: 'mobile_header_eg' })"
+            >
+              <span class="ma-wa-badge" aria-hidden="true"><BrandIcon name="whatsapp" :size="13" /></span>
+              <svg class="ma-flag-ico" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="5.33" fill="#CE1126" />
+                <rect y="5.33" width="24" height="5.34" fill="#FFFFFF" />
+                <rect y="10.67" width="24" height="5.33" fill="#000000" />
+                <circle cx="12" cy="8" r="1.4" fill="#C09300" />
+              </svg>
+              <span class="ltr-isolate">{{ siteStore.contact.whatsappEg || '+20 102 238 8594' }}</span>
+            </a>
+          </div>
 
           <div class="ma-hero-socials" aria-label="Social Media">
             <a :href="socialLinks.facebook" target="_blank" rel="noopener noreferrer" class="ma-social-pill" aria-label="Facebook">
@@ -177,12 +196,28 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
           <p class="ma-hero-sub">
             {{
               lang === 'de'
-                ? 'Private Ausflüge ab €25 · 0 Verkaufsstopps · Bar vor Ort'
+                ? 'Private Ausflüge · 0 Verkaufsstopps · Bar vor Ort'
                 : lang === 'fr'
-                  ? 'Excursions privées dès 25 € · 0 arrêt commercial · Paiement sur place'
-                  : 'Private tours from €25 · Zero shopping stops · Pay on pick-up'
+                  ? 'Excursions privées · 0 arrêt commercial · Paiement sur place'
+                  : 'Private tours · Zero shopping stops · Pay on pick-up'
             }}
           </p>
+          <RouterLink
+            to="/gaestebuch"
+            class="ma-hero-rating-pill tabular"
+            style="display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,0.16); backdrop-filter: blur(8px); color: #fff; font-size: 0.8rem; font-weight: 700; text-decoration: none"
+          >
+            <span style="color: #FFCE00; letter-spacing: 1px">★★★★★</span>
+            <span>
+              {{
+                lang === 'de'
+                  ? `5,0 (${siteStore.reviewProfiles.totalCount}+ Bewertungen)`
+                  : lang === 'fr'
+                    ? `5,0 (${siteStore.reviewProfiles.totalCount}+ avis)`
+                    : `5.0 (${siteStore.reviewProfiles.totalCount}+ reviews)`
+              }}
+            </span>
+          </RouterLink>
         </div>
       </div>
     </section>
@@ -264,7 +299,7 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
           }}
         </h2>
         <RouterLink to="/ausfluege" class="ma-sec-link">
-          {{ lang === 'de' ? (siteStore.tours.length ? `Alle ${siteStore.tours.length}` : 'Alle') : lang === 'fr' ? (siteStore.tours.length ? `Toutes (${siteStore.tours.length})` : 'Toutes') : (siteStore.tours.length ? `All ${siteStore.tours.length}` : 'All') }}
+          {{ lang === 'de' ? 'Alle' : lang === 'fr' ? 'Toutes' : 'All' }}
           <svg class="ma-rtl-flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="m9 18 6-6-6-6" />
           </svg>
@@ -360,8 +395,14 @@ const tipGuides = computed(() => siteStore.guides.filter((g) => g.type === 'tip'
     <section class="ma-sec">
       <div class="ma-sec-head">
         <h2 class="ma-sec-title">{{ lang === 'de' ? '5,0 ★ Gästebuch' : lang === 'fr' ? '5,0 ★ Avis clients' : '5.0 ★ Guest Reviews' }}</h2>
-        <RouterLink to="/gaestebuch" class="ma-sec-link">
-          {{ lang === 'de' ? 'Alle' : lang === 'fr' ? 'Tous' : 'All' }}
+        <RouterLink to="/gaestebuch" class="ma-sec-link tabular">
+          {{
+            lang === 'de'
+              ? `${siteStore.reviewProfiles.totalCount}+ Bewertungen`
+              : lang === 'fr'
+                ? `${siteStore.reviewProfiles.totalCount}+ avis`
+                : `${siteStore.reviewProfiles.totalCount}+ reviews`
+          }}
           <svg class="ma-rtl-flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="m9 18 6-6-6-6" />
           </svg>

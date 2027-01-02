@@ -224,6 +224,26 @@ const footerLogo = computed(() => '/assets/logo/WowTour-Latin-horizontal-one-col
             <span class="ltr-isolate">{{ siteStore.contact.whatsappDe || '+49 176 87338564' }}</span>
           </a>
 
+          <a
+            :href="buildWhatsAppUrl('', 'eg', lang)"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="topbar-phone-pill tabular"
+            aria-label="Vor Ort Anruf/WhatsApp Ägypten +20 102 238 8594"
+            @click="trackEvent('contact_whatsapp', { placement: 'header_topbar_eg' })"
+          >
+            <span class="topbar-wa-dot" aria-hidden="true">
+              <BrandIcon name="whatsapp" :size="14" />
+            </span>
+            <svg class="flag-ico" viewBox="0 0 24 16" aria-hidden="true">
+              <rect width="24" height="5.33" fill="#CE1126" />
+              <rect y="5.33" width="24" height="5.34" fill="#FFFFFF" />
+              <rect y="10.67" width="24" height="5.33" fill="#000000" />
+              <circle cx="12" cy="8" r="1.4" fill="#C09300" />
+            </svg>
+            <span class="ltr-isolate">{{ lang === 'de' ? 'Vor Ort:' : 'Egypt:' }} {{ siteStore.contact.whatsappEg || '+20 102 238 8594' }}</span>
+          </a>
+
           <span class="topbar-divider" aria-hidden="true" />
 
           <div class="topbar-socials" aria-label="Social Media">

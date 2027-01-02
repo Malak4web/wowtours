@@ -127,9 +127,9 @@ class TourCatalogDetails
                     ],
                 ],
                 'duration' => [
-                    'de' => 'Tagestour (ca. 18–20 Std.)',
-                    'en' => 'Full day (approx. 18–20 hrs)',
-                    'fr' => 'Journée complète (env. 18–20 h)',
+                    'de' => 'Tagestour (ca. 20 Std.)',
+                    'en' => 'Full day (approx. 20 hrs)',
+                    'fr' => 'Journée complète (env. 20 h)',
                 ],
                 'pickup' => [
                     'de' => 'Abholung ca. 01:30–03:00 Uhr · Täglich',

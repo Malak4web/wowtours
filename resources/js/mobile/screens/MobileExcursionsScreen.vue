@@ -2,19 +2,19 @@
 import { computed, ref } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import BrandIcon from '../../components/BrandIcon.vue';
-import { CATEGORY_LABELS, lang, siteStore } from '../../store/siteStore';
+import { CATEGORY_LABELS, lang, matchesTourCategory, siteStore } from '../../store/siteStore';
 
 const route = useRoute();
 const category = ref(typeof route.query.cat === 'string' ? route.query.cat : 'all');
 const search = ref('');
 const sortBy = ref('default');
 
-const categories = ['all', 'cairo', 'luxor', 'sea', 'desert', 'city', 'multiday'];
+const categories = ['all', 'culture', 'desert', 'sea', 'multiday'];
 
 const filteredTours = computed(() => {
   let list = siteStore.tours;
   if (category.value !== 'all') {
-    list = list.filter((t) => t.category === category.value);
+    list = list.filter((t) => matchesTourCategory(t, category.value));
   }
   const q = search.value.trim().toLowerCase();
   if (q) {
@@ -64,8 +64,8 @@ const filteredTours = computed(() => {
       </div>
 
       <div class="ma-sort-row">
-        <span class="ma-count-label tabular">
-          {{ filteredTours.length }} {{ lang === 'de' ? 'Ausflüge' : lang === 'fr' ? 'Excursions' : 'Tours' }}
+        <span class="ma-count-label">
+          {{ CATEGORY_LABELS[category]?.[lang] || (lang === 'de' ? 'Alle' : lang === 'fr' ? 'Toutes' : 'All') }}
         </span>
         <div class="ma-sort-pills">
           <button type="button" class="ma-sort-chip" :class="{ 'is-active': sortBy === 'default' }" @click="sortBy = 'default'">

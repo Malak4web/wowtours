@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import BrandIcon from '../components/BrandIcon.vue';
-import { CATEGORY_LABELS, lang, siteStore } from '../store/siteStore';
+import { CATEGORY_LABELS, lang, matchesTourCategory, siteStore } from '../store/siteStore';
 import { UI_COPY } from '../data/uiCopy';
 
 const route = useRoute();
@@ -10,7 +10,7 @@ const category = ref(typeof route.query.cat === 'string' ? route.query.cat : 'al
 const search = ref(typeof route.query.q === 'string' ? route.query.q : '');
 const sortBy = ref('default');
 
-const categories = ['all', 'cairo', 'luxor', 'sea', 'desert', 'city', 'multiday'];
+const categories = ['all', 'culture', 'desert', 'sea', 'multiday'];
 
 // First paint shows the visible rows; the rest follow once the page has settled.
 const visibleCount = ref(6);
@@ -23,7 +23,7 @@ onMounted(() => {
 const filteredTours = computed(() => {
   let list = siteStore.tours;
   if (category.value !== 'all') {
-    list = list.filter((t) => t.category === category.value);
+    list = list.filter((t) => matchesTourCategory(t, category.value));
   }
   const q = search.value.trim().toLowerCase();
   if (q) {

@@ -437,7 +437,7 @@ class DestinationsAndGuidesSeeder extends Seeder
                 'slug' => 'aegypten-visum-am-flughafen',
                 'type' => 'tip',
                 'sort_order' => 1,
-                'image' => '/assets/images/w/WowTour-01-hero-desert-sunrise.webp',
+                'image' => '/assets/images/w/WowTour-guide-airport-visa.jpg',
                 'title' => ['de' => 'Ägypten-Visum am Flughafen Hurghada — Tipps zur Einreise', 'en' => 'Egypt Airport Visa in Hurghada — Arrival Guide', 'fr' => 'Visa pour l’Égypte à l’aéroport d’Hurghada — Guide d’arrivée'],
                 'summary' => ['de' => 'Alles Wichtige rund um das Touristenvisum am Flughafen Hurghada: offizieller Bankschalter, Kosten (25 USD), Gültigkeit und schneller Ablauf ohne Wartezeit.', 'en' => 'Everything you need to know about the tourist visa at Hurghada Airport: official bank counter, 25 USD fee, validity, and smooth arrival.', 'fr' => 'Tout ce qu’il faut savoir sur le visa touristique à l’aéroport d’Hurghada : guichet bancaire officiel, tarif (25 USD), validité et arrivée fluide.'],
                 'sections' => [
@@ -485,7 +485,7 @@ class DestinationsAndGuidesSeeder extends Seeder
                 'slug' => 'senzo-mall',
                 'type' => 'tip',
                 'sort_order' => 3,
-                'image' => '/assets/images/w/WowTour-09-khan-el-khalili.webp',
+                'image' => '/assets/images/w/WowTour-guide-senzo-mall.jpg',
                 'title' => ['de' => 'Senzo Mall Hurghada — Entspannt einkaufen mit Festpreisen', 'en' => 'Senzo Mall Hurghada — Relaxed Fixed-Price Shopping', 'fr' => 'Senzo Mall Hurghada — Shopping détendu à prix fixes'],
                 'summary' => ['de' => 'Das größte moderne Einkaufszentrum im Süden Hurghadas mit Supermarkt, Apotheken, Cafés und Festpreisen — ideal für Familien auf dem Weg zwischen Hurghada und Makadi Bay.', 'en' => 'Hurghada’s largest modern shopping center with supermarket, pharmacies, cafés, and fixed prices — conveniently located between Hurghada and Makadi Bay.', 'fr' => 'Le plus grand centre commercial moderne du sud d’Hurghada, avec supermarché, pharmacies, cafés et prix fixes — idéalement situé entre Hurghada et Makadi Bay.'],
                 'sections' => [

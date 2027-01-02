@@ -114,6 +114,9 @@ const prefillLabel = computed(() => {
                   </div>
                   <div class="tabular" style="font-size: 2rem; font-weight: 800; line-height: 1.1">
                     {{ lang === 'de' ? 'ab' : lang === 'fr' ? 'dès' : 'from' }} €{{ calculatedPrice }}
+                    <span style="font-size: 0.9rem; font-weight: 600; opacity: 0.9">
+                      {{ lang === 'de' ? 'pro Fahrzeug' : lang === 'fr' ? 'par véhicule' : 'per car' }}
+                    </span>
                   </div>
                 </div>
                 <div style="font-size: 0.88rem; color: rgba(244, 238, 227, 0.9); max-width: 24ch">

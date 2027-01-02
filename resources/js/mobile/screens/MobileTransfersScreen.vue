@@ -58,6 +58,7 @@ onUnmounted(() => {
       <div class="ma-calc-price tabular">
         <small>{{ lang === 'de' ? 'ab' : lang === 'fr' ? 'dès' : 'from' }}</small>
         <strong>€{{ calculatedPrice }}</strong>
+        <small style="margin-inline-start: 4px">{{ lang === 'de' ? 'pro Fahrzeug' : lang === 'fr' ? 'par véhicule' : 'per car' }}</small>
       </div>
 
       <div class="ma-calc-note">

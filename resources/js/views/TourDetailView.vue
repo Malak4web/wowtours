@@ -585,7 +585,6 @@ const tourReviews = computed(() => {
           <div class="app-sheet-header">
             <div>
               <div class="app-sheet-title">{{ tour.title[lang] }}</div>
-              <div class="app-sheet-sub tabular">{{ UI_COPY.catalog.fromPrefix[lang] }} €{{ tour.price_eur }} · {{ tour.price_note[lang] }}</div>
             </div>
             <button type="button" class="app-sheet-close" :aria-label="lang === 'fr' ? 'Fermer' : 'Close'" @click="bookingSheetOpen = false">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -594,7 +593,7 @@ const tourReviews = computed(() => {
             </button>
           </div>
           <div class="app-sheet-booking-body">
-            <InquiryForm :tour="tour" :initial-item="tour.title[lang]" :unit-price-eur="tour.price_eur" compact />
+            <InquiryForm :tour="tour" :initial-item="tour.title[lang]" :unit-price-eur="tour.price_eur" compact hide-header />
           </div>
         </div>
       </div>

@@ -118,14 +118,29 @@ watch(lang, (newLang) => {
 });
 
 export const CATEGORY_LABELS = {
-  all: { de: 'Alle Ausflüge', en: 'All Excursions', fr: 'Toutes les excursions' },
+  all: { de: 'Alle', en: 'All', fr: 'Toutes' },
+  culture: { de: 'Kulturausflüge', en: 'Cultural Tours', fr: 'Excursions culturelles' },
+  desert: { de: 'Safari & Wüste', en: 'Safari & Desert', fr: 'Safari & Désert' },
+  sea: { de: 'Meeresausflüge', en: 'Sea & Snorkeling', fr: 'Mer & Snorkeling' },
+  multiday: { de: 'Rundreisen', en: 'Multi-Day Roundtrips', fr: 'Circuits (mehrtägig)' },
+  // Legacy category aliases kept for deep-links & badges
   cairo: { de: 'Kairo & Pyramiden', en: 'Cairo & Pyramids', fr: 'Le Caire & Pyramides' },
   luxor: { de: 'Luxor, Dendera & Assuan', en: 'Luxor, Dendera & Aswan', fr: 'Louxor, Dendérah & Assouan' },
-  sea: { de: 'Rotes Meer & Schnorcheln', en: 'Red Sea & Snorkeling', fr: 'Mer Rouge & Snorkeling' },
-  desert: { de: 'Wüste & Quad', en: 'Desert & Quad', fr: 'Désert & Quad' },
   city: { de: 'Hurghada & El Gouna', en: 'Hurghada & El Gouna', fr: 'Hurghada & El Gouna' },
-  multiday: { de: 'Rundreisen (3–11 Tage)', en: 'Roundtrips (3–11 Days)', fr: 'Circuits (3–11 jours)' },
 };
+
+export function matchesTourCategory(tour, filterCat) {
+  if (!filterCat || filterCat === 'all') return true;
+  if (filterCat === 'culture') {
+    return ['cairo', 'luxor', 'city'].includes(tour.category);
+  }
+  if (filterCat === 'multiday') {
+    if (tour.category === 'multiday') return true;
+    const dur = `${tour.slug || ''} ${tour.duration?.de || ''} ${tour.duration?.en || ''}`.toLowerCase();
+    return /\b([2-9]|1\d)\s*(tage|days|tagestour)/.test(dur);
+  }
+  return tour.category === filterCat;
+}
 
 export function classifyReviewCategory(review) {
   const hay = `${review.tour_name?.de || ''} ${review.tour_name?.en || ''} ${review.quote?.de || ''}`.toLowerCase();

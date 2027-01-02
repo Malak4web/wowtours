@@ -312,11 +312,12 @@ const goBack = () => {
           <div class="app-sheet-header">
             <div>
               <div class="app-sheet-title">{{ tour.title[lang] }}</div>
-              <div class="app-sheet-sub tabular">{{ UI_COPY.catalog.fromPrefix[lang] }} €{{ tour.price_eur }} · {{ tour.price_note[lang] }}</div>
             </div>
             <button type="button" class="app-sheet-close" aria-label="Close" @click="bookingOpen = false">×</button>
           </div>
-          <InquiryForm :tour="tour" :initial-item="tour.title[lang]" :unit-price-eur="tour.price_eur" compact />
+          <div class="app-sheet-booking-body">
+            <InquiryForm :tour="tour" :initial-item="tour.title[lang]" :unit-price-eur="tour.price_eur" compact hide-header />
+          </div>
         </div>
       </div>
     </Teleport>
